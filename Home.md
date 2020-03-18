@@ -1,6 +1,6 @@
 Welcome to the ahr wiki!
 
-![ahr logo](images/ahr-logo.png =250x)
+![ahr logo](images/ahr-logo.png =250)
 
 
 
