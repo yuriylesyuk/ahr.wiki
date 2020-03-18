@@ -1,11 +1,26 @@
 # AHR Apigee Hybrid Runtime Control Utility
-[[images/ahr-logo.png|width=100px|alt=AHR Logo]]
+[[images/ahr-logo.png|width=200px|alt=AHR Logo]]
 
 
 
 
 
 ---
-* AHR the logo aludes to another AHR, Aryl Hydrocarbon Receptor. 
-[You AhR What You Eat: Linking Diet and Immunity](https://www.sciencedirect.com/science/article/pii/S0092867411012001)
+
+
+\* AHR the logo aludes to another AHR, Aryl Hydrocarbon Receptor, protein that in humans is encoded by the AHR gene.
+See "You AhR What You Eat: Linking Diet and Immunity" [\[1\]](https://www.sciencedirect.com/science/article/pii/S0092867411012001)
+
+There is a number of traits that parallel between ahr the utility and ahr the protein.
+
+
+It is useful during CI/CD Ops development. 
+"In terms of evolution, the oldest physiological role of Ahr is in development."
+
+It complements kubectl, istioctl, and apigeectl in its adaptive function.
+"The adaptive response is manifested as the induction of xenobiotic metabolizing enzymes"
+
+It helps dealing with toxic aspects of bugs and errors while troubleshooting and debugging.
+"Extensions of the adaptive response are the toxic responses elicited by Ahr activation." [\[2\]](https://en.wikipedia.org/wiki/Aryl_hydrocarbon_receptor)
+
 
