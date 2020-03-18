@@ -4,9 +4,9 @@
   * [Single-Zone cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
   * [Multi-Zone cluster, Large footprint](Multi-Zone-cluster,-Large-footprint)
   * [Dual DC cluster, Large footprint](Dual-DC-cluster,-Large-footprint)
-    * [Clusters
+    * [Create Clusters](Dual-DC-cluster,-Large-footprint#create-clusters)
     * [Cassandra](Dual-DC-cluster,-Large-footprint#Cassandra) 
-    * Runtimes]
+    * [Runtimes](Dual-DC-cluster,-Large-footprint#runtimes) 
     * [API Ingress Troubleshooting](API-Ingress-Troubleshooting)
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
 
