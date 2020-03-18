@@ -8,4 +8,4 @@ Use Cases
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
 
 Troubleshooting Flows
-  * [Synchronizer: re-create with different id](Synchronizer:-re-create-with-different-id)
+  * [Synchronizer: re-create with different id](Synchronizer-re-create-with-different-id)
