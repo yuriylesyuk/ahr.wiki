@@ -2,7 +2,7 @@ Welcome to the ahr wiki!
 [[images/ahr-logo.png | width=100px | alt=Bridge]]
 
 
-![ahr logo](images/ahr-logo.png?v=4&s=100)
+![ahr logo](images/ahr-logo.png|width=100px)
 
 
 
