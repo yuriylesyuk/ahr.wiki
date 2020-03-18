@@ -6,4 +6,4 @@ Use Cases
   * [Multi-Zone cluster, Large footprint](Multi-Zone-cluster,-Large-footprint)
   * [Dual DC cluster, Large footprint](mz-cluster-l-runtime.md)
 
-  * [Remove cluster](Remove-cluster)
+  * [Delete Hybrid Installation](Delete-Hybrid-Installation)
