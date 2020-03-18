@@ -1,5 +1,4 @@
 ## [[images/ahr-logo.png|width=30px|alt=AHR Logo]] AHR-*-CTL
-Sidebar
 
 Use Cases
   * [Single-Zone cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
@@ -7,3 +6,6 @@ Use Cases
   * [Dual DC cluster, Large footprint](mz-cluster-l-runtime.md)
 
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
+
+Troubleshooting Flows
+  * [Synchronizer: re-create with different id](Synchronizer:-re-create-with-different-id)
