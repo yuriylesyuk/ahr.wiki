@@ -1,4 +1,4 @@
-## [[images/ahr-logo.png|width=30px|alt=AHR Logo]] AHR-*-CTL
+## [ [[images/ahr-logo.png|width=30px|alt=AHR Logo]] AHR-*-CTL ](Home)
 
 ### Scenarios
   * [Single-Zone cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
