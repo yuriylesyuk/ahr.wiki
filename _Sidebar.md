@@ -1,2 +1,2 @@
-[[images/ahr-logo.png|width=60px|alt=AHR Logo]] AHR cli
+[[images/ahr-logo.png|width=40px|alt=AHR Logo]] AHR CLI
 Sidebar
