@@ -14,13 +14,13 @@ See "You AhR What You Eat: Linking Diet and Immunity" [\[1\]](https://www.scienc
 There is a number of traits that draw the parallel between ahr the utility and ahr the protein.
 
 
-It is useful during CI/CD Ops development. 
+* It is useful during CI/CD Ops development. 
 "In terms of evolution, the oldest physiological role of Ahr is in development."
 
-It complements kubectl, istioctl, and apigeectl in its adaptive function.
+* It complements kubectl, istioctl, and apigeectl in its adaptive function.
 "The adaptive response is manifested as the induction of xenobiotic metabolizing enzymes"
 
-It helps dealing with toxic aspects of bugs and errors while troubleshooting and debugging.
+* It helps dealing with toxic aspects of bugs and errors while troubleshooting and debugging.
 "Extensions of the adaptive response are the toxic responses elicited by Ahr activation." [\[2\]](https://en.wikipedia.org/wiki/Aryl_hydrocarbon_receptor)
 
 
