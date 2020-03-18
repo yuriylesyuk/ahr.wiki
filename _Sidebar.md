@@ -3,7 +3,7 @@
 ### Scenarios
   * [Single-Zone cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
   * [Multi-Zone cluster, Large footprint](Multi-Zone-cluster,-Large-footprint)
-  * [Dual DC cluster, Large footprint](mz-cluster-l-runtime.md)
+  * [Dual DC cluster, Large footprint](Dual-DC-cluster,-Large-footprint)
     * [Clusters, Cassandra, Runtimes]
     * [API Ingress Troubleshooting](API-Ingress-Troubleshooting)
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
