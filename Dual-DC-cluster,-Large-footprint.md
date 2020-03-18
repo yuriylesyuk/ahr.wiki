@@ -86,7 +86,7 @@ ahr-cluster-ctl create
 source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
 
-## create runtimes
+
 
 ## create dc1 cluster config json and the cluster
 (
@@ -206,7 +206,7 @@ ID=89c853733329be87ca69552b50a281bf3ca498b911b455dc49a4c1de6ad50a74
 ##!! nodetool removenode 
 NOTE: nodetool decommission to a live node, or nodetool removenode (to any other machine) to remove a dead one.
 
-## Cassandra: 
+## Cassandra Ring
 kubectl run -i --tty --restart=Never --rm --image google/apigee-hybrid-cassandra-client:1.0.0 cqlsh
 
 
@@ -248,7 +248,9 @@ apigeectl -c cassandra apply -f $HYBRID_CONFIG_FILE)
 
 
 
-## create service accounts
+## Create Runtimes
+
+### create service accounts
 
 (
 source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
