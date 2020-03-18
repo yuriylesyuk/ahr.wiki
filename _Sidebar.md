@@ -12,4 +12,4 @@
 
 ### Troubleshooting Flows
   * [Synchronizer: re-create with different id](Synchronizer-re-create-with-different-id)
-  * [](Pod-to-pod Connectivity)
+  * [Pod-to-pod Connectivity](Pod-to-pod Connectivity)
