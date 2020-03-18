@@ -3,5 +3,5 @@ Sidebar
 
 Use Cases
   * [Single-Zone cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
-  * [Multi-Zone cluster, Large footprint](mz-cluster-l-runtime.md)
+  * [Multi-Zone cluster, Large footprint](Multi-Zone-cluster,-Large-footprint)
   * [Dual DC cluster, Large footprint](mz-cluster-l-runtime.md)
