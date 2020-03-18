@@ -8,7 +8,7 @@
 ---
 
 
-\* AHR the logo aludes to another AHR, Aryl Hydrocarbon Receptor, protein that in humans is encoded by the AHR gene.
+\* AHR-the-utility logo alludes to another AHR, Aryl Hydrocarbon Receptor, protein that in humans is encoded by the AHR gene.
 See "You AhR What You Eat: Linking Diet and Immunity" [\[1\]](https://www.sciencedirect.com/science/article/pii/S0092867411012001)
 
 There is a number of traits that draw the parallel between ahr the utility and ahr the protein.
