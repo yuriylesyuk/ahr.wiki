@@ -1,5 +1,5 @@
 # AHR Apigee Hybrid Runtime Control Utility
-[[images/ahr-logo.png|width=160px|alt=AHR Logo]]
+[[images/ahr-logo.png|width=140px|alt=AHR Logo]]
 
 
 
