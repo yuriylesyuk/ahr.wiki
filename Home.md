@@ -10,20 +10,21 @@ The current goal is to
 
 # TODO:
 
-[ ] WIP (yl): CLUSTER_CONFIG_FILE-->CLUSTER_CONFIG
+[x] WIP (yl): CLUSTER_CONFIG_FILE-->CLUSTER_CONFIG
 
-[ ] WIP (yl): HYBRID_CONFIG_FILE-->RUNTIME_CONFIG
+[x] WIP (yl): HYBRID_CONFIG_FILE-->RUNTIME_CONFIG
 
-[ ] ahr-runtime-ctl home --> ahr-runtime-ctl env
-
-[ ] dc-all as common to dc#
+[x] dc-all as common to dc#
 
 [ ] CASSANDRA_STORAGE_CAPACITY=15Gi :: Verify if node storage cap fits 
+
+[ ] ahr-runtime-ctl home --> ahr-runtime-ctl env
 
 [ ] delete cassandra storage as part of delete operation
 
 [ ] DOCO: the goal is not to substitute kubectl, apigeectl, or gcloud. the goal is to augment their functionality.
 
+[ ] remove other roles when deleting SAs(?)
 
 [ ] Mac instructions
 
