@@ -24,10 +24,11 @@ Cluster Type: `Multi-Zonal`
 
 
 
-| | config | region | data x 3 | runtime x 3 |
+| | config | region/zones | data x 3 | runtime x 3 |
 |-|-|-|-|-|
-| dc1-cluster | dc2-cluster-s-1.1.0.sh | us-east1 b, c, d | n1-standard-4  | n1-standard-4 |
-| dc2-cluster | dc2-cluster-s-1.1.0.sh | asia-east1 a, b, c | n1-standard-4 | n1-standard-4 |
+| common | dc-all.sh |  | n1-standard-4  | n1-standard-4 |
+| dc1-cluster | dc1-cluster-s-1.1.0.sh | us-east1 b, c, d |   |  |
+| dc2-cluster | dc2-cluster-s-1.1.0.sh | asia-east1 a, b, c |  |  |
 
 
 
