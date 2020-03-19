@@ -29,8 +29,8 @@ n1-standard-4
 
 
 TODO: Refactorings
-CLUSTER_CONFIG_FILE-->CLUSTER_CONFIG
-HYBRID_CONFIG_FILE-->RUNTIME_CONFIG
+CLUSTER_CONFIG-->CLUSTER_CONFIG
+RUNTIME_CONFIG-->RUNTIME_CONFIG
 ahr-runtime-ctl home --> ahr-runtime-ctl env
 dc-all as common to dc#
 CASSANDRA_STORAGE_CAPACITY=15Gi :: Verify if node storage cap fits 
@@ -64,7 +64,7 @@ source ~/apigee-hybrid/ahr/bin/ahr-env
 (
 source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
 
-ahr-cluster-ctl template $CLUSTER_TEMPLATE > $CLUSTER_CONFIG_FILE;
+ahr-cluster-ctl template $CLUSTER_TEMPLATE > $CLUSTER_CONFIG;
 
 ahr-cluster-ctl create
 )
@@ -74,7 +74,7 @@ ahr-cluster-ctl create
 (
 source $HYBRID_INSTALL_HOME/dc2-cluster-l-1.1.0.sh;
 
-ahr-cluster-ctl template $CLUSTER_TEMPLATE > $CLUSTER_CONFIG_FILE;
+ahr-cluster-ctl template $CLUSTER_TEMPLATE > $CLUSTER_CONFIG;
 
 ahr-cluster-ctl create
 )
@@ -93,7 +93,7 @@ source <(ahr-runtime-ctl home)
 source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
 
-ahr-runtime-ctl template $RUNTIME_TEMPLATE > $HYBRID_CONFIG_FILE;
+ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
 
 ahr-verify
 
@@ -107,19 +107,19 @@ ahr-runtime-ctl get
 
 # init
 cd $APIGEECTL_HOME
-apigeectl init -f $HYBRID_CONFIG_FILE
+apigeectl init -f $RUNTIME_CONFIG
 
 
 ## Cassandra: apply
 (cd $APIGEECTL_HOME
-apigeectl -c cassandra apply -f $HYBRID_CONFIG_FILE)
+apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
 
 
 
 
 ## Cassandra: delete
 (cd $APIGEECTL_HOME
-apigeectl -c cassandra delete -f $HYBRID_CONFIG_FILE
+apigeectl -c cassandra delete -f $RUNTIME_CONFIG
 kubectl delete pvc -l app=apigee-cassandra
 )
 
@@ -165,7 +165,7 @@ kubectl --context=dc1-cluster get secret apigee-ca --namespace=cert-manager --ex
 source $HYBRID_INSTALL_HOME/dc2-cluster-l-1.1.0.sh
 source <(ahr-runtime-ctl home)
 
-ahr-runtime-ctl template $RUNTIME_TEMPLATE > $HYBRID_CONFIG_FILE;
+ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
 
 #ahr-runtime-ctl install
 )
@@ -180,12 +180,12 @@ EOF
 # init
 source $HYBRID_INSTALL_HOME/dc2-cluster-l-1.1.0.sh;
 cd $APIGEECTL_HOME
-apigeectl init -f $HYBRID_CONFIG_FILE
+apigeectl init -f $RUNTIME_CONFIG
 
 
 ## Cassandra: apply
 (cd $APIGEECTL_HOME
-apigeectl -c cassandra apply -f $HYBRID_CONFIG_FILE)
+apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
 
 ## Debug: Name does not resolve
 ERROR io.apigee.common.format.ErrorMessages - getFormattedMessage() : Unable to locate a resource bundle for error code apigee-cassandra-0.apigee-cassandra.apigee.svc.cluster.local,10.44.5.9: Name does not resolve
@@ -240,7 +240,7 @@ kubectl --context=dc2-cluster exec apigee-cassandra-2 -n apigee  -- nodetool reb
 [ ] delete pod/apigee-cps-setup-emea-cs-hybrid-demo2
 [ ] re-apply; check: apigee-cps-setup-emea-cs-hybrid-demo2 in dc2-cluster
 (cd $APIGEECTL_HOME
-apigeectl -c cassandra apply -f $HYBRID_CONFIG_FILE)
+apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
 
 
 
@@ -255,7 +255,7 @@ apigeectl -c cassandra apply -f $HYBRID_CONFIG_FILE)
 (
 source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
-ahr-runtime-ctl template $RUNTIME_TEMPLATE > $HYBRID_CONFIG_FILE;
+ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
 
 ahr-verify
 
@@ -267,7 +267,7 @@ ahr-runtime-ctl install
 (
 source $HYBRID_INSTALL_HOME/dc2-cluster-l-1.1.0.sh
 source <(ahr-runtime-ctl home)
-ahr-runtime-ctl template $RUNTIME_TEMPLATE > $HYBRID_CONFIG_FILE;
+ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
 
 ahr-verify
 

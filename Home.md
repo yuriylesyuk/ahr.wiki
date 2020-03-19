@@ -10,13 +10,13 @@ The current goal is to
 
 # TODO:
 
-[-] WIP (yl): CLUSTER_CONFIG_FILE-->CLUSTER_CONFIG
+[-] WIP (yl): CLUSTER_CONFIG-->CLUSTER_CONFIG
 
 > [x] ahr
 
 > [ ] ahr/wiki
 
-[x] WIP (yl): HYBRID_CONFIG_FILE-->RUNTIME_CONFIG
+[x] WIP (yl): RUNTIME_CONFIG-->RUNTIME_CONFIG
 
 [x] dc-all as common to dc#
 

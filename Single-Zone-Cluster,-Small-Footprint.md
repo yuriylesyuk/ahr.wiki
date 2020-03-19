@@ -7,7 +7,7 @@ vi hybrid-demo6-sz-s-1.1.sh
 export PROJECT=emea-cs-hybrid-demo6
 export REGION=europe-west1
 
-export CLUSTER_CONFIG_FILE=cluster-sz.json
+export CLUSTER_CONFIG=cluster-sz.json
 
 export CLUSTER_VERSION=1.13
 
@@ -35,14 +35,14 @@ source <(ahr-runtime-ctl home)
 
 ## Generate Cluster json and create cluster
 ```
-ahr-cluster-ctl template $AHR_HOME/templates/cluster-single-zone-one-nodepool-template.json > $CLUSTER_CONFIG_FILE
+ahr-cluster-ctl template $AHR_HOME/templates/cluster-single-zone-one-nodepool-template.json > $CLUSTER_CONFIG
 
 ahr-cluster-ctl create
 ```
 
 ## Generate Runtime Configuration yaml file and Install Runtim
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-template.yaml > $HYBRID_CONFIG_FILE
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-template.yaml > $RUNTIME_CONFIG
 
 ahr-runtime-ctl install
 ```

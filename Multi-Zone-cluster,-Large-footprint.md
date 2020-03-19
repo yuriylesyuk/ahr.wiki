@@ -41,9 +41,9 @@ The key sections to customise are:
   * HYBRID_INSTALL_DIR -- your project directtory; this directory;
 * GCP Project settings;
 * Runtime Cluster definitions;
-  * CLUSTER_CONFIG_FILE -- this will be used as file name for generated template for runtime cluster.
+  * CLUSTER_CONFIG -- this will be used as file name for generated template for runtime cluster.
 * Runtime Hybrid configuration
-  * HYBRID_CONFIG_FILE -- file that will contain your custom setting (aka 'overrides' file).
+  * RUNTIME_CONFIG -- file that will contain your custom setting (aka 'overrides' file).
 
   * *_SA variables -- names for key json files that will contain service account Google credentials file.
 
@@ -80,7 +80,7 @@ ahr-verify
 
 ?. Generate Cluster file
 ```
-ahr-cluster-ctl template $AHR_HOME/templates/cluster-multi-zone-template.json > $CLUSTER_CONFIG_FILE
+ahr-cluster-ctl template $AHR_HOME/templates/cluster-multi-zone-template.json > $CLUSTER_CONFIG
 ```
 
 ?. Create Cluster
@@ -91,7 +91,7 @@ ahr-cluster-ctl create
 
 ?. Generate Runtime Configuration  file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-large-template.yaml > $HYBRID_CONFIG_FILE
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-large-template.yaml > $RUNTIME_CONFIG
 ```
 ?. Install Hybrid Runtime
 ```

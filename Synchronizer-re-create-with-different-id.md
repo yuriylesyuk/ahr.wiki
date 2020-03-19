@@ -19,7 +19,7 @@ source hybrid-demo6-1.1.sh
 
 ?. Regenerate hybrid config file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-large-template.yaml > $HYBRID_CONFIG_FILE
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-large-template.yaml > $RUNTIME_CONFIG
 ```
 
 ?. Create synchronizer Service Account
@@ -52,7 +52,7 @@ EOF
 ```
 (
 cd $APIGEECTL_HOME
-apigeectl -c synchronizer delete -f $HYBRID_CONFIG_FILE
-apigeectl -c synchronizer apply -f $HYBRID_CONFIG_FILE
+apigeectl -c synchronizer delete -f $RUNTIME_CONFIG
+apigeectl -c synchronizer apply -f $RUNTIME_CONFIG
 )
 ```
