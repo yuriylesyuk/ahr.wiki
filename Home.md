@@ -2,6 +2,12 @@
 [[images/ahr-logo.png|width=140px|alt=AHR Logo]]
 --
 
+The current goal is to 
+
+- do a couple of structural refactorings and stabilze ahr-*-ctl interfaces;
+- then proof-read and fine-tune dual-dc instructions;
+- then refactor singe-zone and multi-zone to the latest command syntax.
+
 # TODO:
 
 [ ] WIP (yl): CLUSTER_CONFIG_FILE-->CLUSTER_CONFIG
