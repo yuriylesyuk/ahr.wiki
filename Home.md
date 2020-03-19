@@ -10,11 +10,11 @@ The current goal is to
 
 # TODO:
 
-[-] WIP (yl): CLUSTER_CONFIG_FILE-->CLUSTER_CONFIG
+[x] CLUSTER_CONFIG_FILE-->CLUSTER_CONFIG
 
 > [x] ahr
 
-> [ ] ahr/wiki
+> [x] ahr/wiki
 
 [x] WIP (yl): HYBRID_CONFIG_FILE-->RUNTIME_CONFIG
 
