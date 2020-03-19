@@ -18,9 +18,10 @@
 
 [ ] DOCO: the goal is not to substitute kubectl, apigeectl, or gcloud. the goal is to augment their functionality.
 
-[ ] mac instructions
- 
-  [ ] envusubstr
+
+[ ] Mac instructions
+
+   [ ] add envsubst via brew getext(?)
 
 
 
