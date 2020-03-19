@@ -31,10 +31,12 @@ Cluster Type: `Multi-Zonal`
 
 
 
-> NOTE: ahr scripts require yq for yaml file processing.
-?. yq
-curl -L https://github.com/mikefarah/yq/releases/download/3.2.1/yq_linux_amd64 -o ~/bin/yq
-chmod +x ~/bin/yq
+> **NOTE:** ahr scripts require yq for yaml file processing.
+> To install yq on linux:
+> 
+> `curl -L https://github.com/mikefarah/yq/releases/download/3.2.1/yq_linux_amd64 -o ~/bin/yq`
+> 
+> `chmod +x ~/bin/yq`
 
 ## Configure environments
 
