@@ -1,50 +1,42 @@
-Tasks
 
-## Create Clusters
+# Plan topology and layout
 
-?. Plan topology and layout
+The main tasks to create a dual data centre are: 
 
-CloudShell directory: ~/apigee-hybrid/dual-dc-hybrid
-
-Project: emea-cs-hybrid-demo2
-
-Cluster Type: Multi-Zonal
-
+- Plan your cluster, hybrid topology layout, and required infrastructure components;
+- Create clusters;
+- Create multi-DC Cassandra ring;
+- Install Runtimes in each data centre;
+- Configure GTM.
 
 
-config
-region
-data x 3
-runtime x 3
-dc1-cluster
-dc2-cluster-s-1.1.0.sh
-us-east1 b, c, d
-n1-standard-4
-n1-standard-4
-dc2-cluster
-dc2-cluster-s-1.1.0.sh
-asia-east1 a, b, c
-n1-standard-4
-n1-standard-4
+## Topology and Configuration
+
+CloudShell directory: 
+```
+cd ~/apigee-hybrid/dual-dc-hybrid
+```
+
+Project: `emea-cs-hybrid-demo2`
+
+Cluster Type: `Multi-Zonal`
 
 
-TODO: Refactorings
-CLUSTER_CONFIG-->CLUSTER_CONFIG
-RUNTIME_CONFIG-->RUNTIME_CONFIG
-ahr-runtime-ctl home --> ahr-runtime-ctl env
-dc-all as common to dc#
-CASSANDRA_STORAGE_CAPACITY=15Gi :: Verify if node storage cap fits 
-delete cassandra storage as part of delete operation
-DOCO: the goal is not to substitute kubectl, apigeectl, or gcloud. the goal is to augment their functionality.
 
+
+| | config | region | data x 3 | runtime x 3 |
+|-|-|-|-|-|
+| dc1-cluster | dc2-cluster-s-1.1.0.sh | us-east1 b, c, d | n1-standard-4  | n1-standard-4 |
+| dc2-cluster | dc2-cluster-s-1.1.0.sh | asia-east1 a, b, c | n1-standard-4 | n1-standard-4 |
+
+
+
+> NOTE: ahr scripts require yq for yaml file processing.
 ?. yq
-
 curl -L https://github.com/mikefarah/yq/releases/download/3.2.1/yq_linux_amd64 -o ~/bin/yq
 chmod +x ~/bin/yq
 
-?. Configure environments
-
-#-------------------------------------------------------
+## Configure environments
 
 # define kubectl config
 export KUBECONFIG=$PWD/config-dual-dc
