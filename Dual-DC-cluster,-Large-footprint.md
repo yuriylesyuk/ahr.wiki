@@ -35,6 +35,14 @@ TODO: [ ] those are generic ahr usage instructions. move to a separate page.
 
 ?. Clone ahr and source ahr environment
 
+
+> **NOTE:** ahr scripts require yq for yaml file processing.
+> To install yq on linux:
+> 
+> `curl -L https://github.com/mikefarah/yq/releases/download/3.2.1/yq_linux_amd64 -o ~/bin/yq`
+> 
+> `chmod +x ~/bin/yq`
+
 ```
 mkdir -p ~/apigee-hybrid
 cd ~/apigee-hybrid
@@ -43,31 +51,30 @@ git clone https://github.com/yuriylesyuk/ahr
 export AHR_HOME=~/apigee-hybrid/ahr
 ```
 
+?. Create a project directory: 
+```
+export HYBRID_HOME=~/apigee-hybrid/dual-dc-hybrid-110
+mkdir -p $HYBRID_HOME
+cd $HYBRID_HOME
+
+```
 
 
 ?. Copy examples of dual dc environment variable files.
 
 ```
-cp $AHR_HOME/examples/dc-all.sh 
+cp $AHR_HOME/examples/dc-all.sh $HYBRID_HOME
+cp $AHR_HOME/examples/dc1-cluster-l-1.1.0.sh $HYBRID_HOME
+cp $AHR_HOME/examples/dc2-cluster-l-1.1.0.sh $HYBRID_HOME
+```
+
+?. Runtime Configuration
+```
+vi $HYBRID_HOME/dc-all.sh
 ```
 
 
-?. Create a project directory: 
-```
-export HYBRID_HOME=~/apigee-hybrid/dual-dc-hybrid-110
-mkdir $HYBRID_INSTALL_HOME
 
-```
-
-
-
-
-> **NOTE:** ahr scripts require yq for yaml file processing.
-> To install yq on linux:
-> 
-> `curl -L https://github.com/mikefarah/yq/releases/download/3.2.1/yq_linux_amd64 -o ~/bin/yq`
-> 
-> `chmod +x ~/bin/yq`
 
 ## Configure environments
 
