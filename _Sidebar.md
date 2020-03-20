@@ -1,4 +1,5 @@
 ## [ [[images/ahr-logo.png|width=30px|alt=AHR Logo]] AHR-*-CTL ](Home)
+[How to use AHR](how-to-use-ahr)
 
 ### Scenarios
   * [Single-Zone cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
