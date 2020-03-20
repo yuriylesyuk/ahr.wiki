@@ -25,7 +25,7 @@ Cluster Type: `Multi-Zonal`
 | dc1-cluster | dc1-cluster-s-1.1.0.sh | us-east1 b, c, d |   |  |
 | dc2-cluster | dc2-cluster-s-1.1.0.sh | asia-east1 a, b, c |  |  |
 
-> **NOTE:** Keep an eye on total core count as well as mem requirements. COMING: resource calculator...
+> **NOTE:** Keep an eye on total core count as well as mem requirements. COMING SOON: resource calculator...
 
 ## Environment Configuration Bootstrap
 
@@ -91,6 +91,7 @@ TODO:? [ ] Expand??
 > export MART_IP=35.197.194.6
 > 
 > TODO: configure lb first!
+> 
 > for each DC
 >    regions and zones 
 >    runtime IPs 
@@ -182,11 +183,15 @@ ahr-sa-ctl create all
 ```
 (
 source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh
+source <(ahr-runtime-ctl home)
+
 ahr-verify
 )
 
 (
 source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh
+source <(ahr-runtime-ctl home)
+
 ahr-verify
 )
 
@@ -198,39 +203,103 @@ ahr-verify
 > ```
 > if you want to check all known violations.
 
-## create dc1 cluster config json and the cluster
+## Create dc1 and dc2 cluster runtime config yaml
+```
 (
 source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
 
 ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
-
-ahr-verify
-
-ahr-runtime-ctl install
 )
 
-# Cassandra Ring
-#-------------------------------------------------------
-ahr-runtime-ctl get
+(
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh;
+source <(ahr-runtime-ctl home)
 
-# init
+ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
+)
+```
+
+## Get hybrid code
+```
+ahr-runtime-ctl get
+```
+
+## Installing Supporting Components
+
+```
+# dc1
+(
+source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
+source <(ahr-runtime-ctl home)
+
+# unfortunately, apigeectl is location-sensitive. We must run the command while 
+# in the $APIGEECTL_HOME
 cd $APIGEECTL_HOME
 apigeectl init -f $RUNTIME_CONFIG
-
-
-## Cassandra: apply
-(cd $APIGEECTL_HOME
-apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
-
-
-
-
-## Cassandra: delete
-(cd $APIGEECTL_HOME
-apigeectl -c cassandra delete -f $RUNTIME_CONFIG
-kubectl delete pvc -l app=apigee-cassandra
 )
+
+# dc2
+(
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh;
+source <(ahr-runtime-ctl home)
+
+# unfortunately, apigeectl is location-sensitive. We must run the command while 
+# in the $APIGEECTL_HOME
+cd $APIGEECTL_HOME
+apigeectl init -f $RUNTIME_CONFIG
+)
+```
+
+[[images/dc1-init-workloads.png]]
+
+# Cassandra Ring
+
+
+To setup Cassandra Ring, we follow those steps:
+
+* Install Cassandra in DC1
+* Boot up a new region DC2 with an external seed from DC1
+* Change seed host in DC2 back to its local cluster
+* Reconfigure replication and rebuild nodes
+
+
+?. Install Cassandra in dc1
+
+```
+(
+source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh
+source <(ahr-runtime-ctl home)
+
+cd $APIGEECTL_HOME
+apigeectl -c cassandra apply -f $RUNTIME_CONFIG
+)
+```
+
+
+> **TIP:** If you need to delete Cassandra component, don't forget about PVCs.
+> ```
+> (cd $APIGEECTL_HOME
+> apigeectl -c cassandra delete -f $RUNTIME_CONFIG
+> kubectl delete pvc -l app=apigee-cassandra
+> )
+
+?. Check Cassandra ring status
+```
+kubectl --context dc1-cluster -n apigee exec -it apigee-cassandra-0 -- nodetool status
+```
+Output:
+```
+Datacenter: dc-1
+================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address    Load       Tokens       Owns (effective)  Host ID                               Rack
+UN  10.44.0.5  90.72 KiB  256          100.0%            bcbee035-2984-4e09-bec3-d117fbbbf80d  ra-1
+UN  10.44.3.3  94.15 KiB  256          100.0%            744e362b-d911-470d-8cd0-ff5dec0da4d8  ra-1
+UN  10.44.5.3  112.3 KiB  256          100.0%            43c8ed0a-bf87-44da-ac6d-fc5ece8298f5  ra-1
+```
+
 
 ## dc2
 
@@ -354,7 +423,8 @@ apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
 
 
 
-
+---
+---
 
 
 ## Create Runtimes
