@@ -55,8 +55,6 @@ export AHR_HOME=~/apigee-hybrid/ahr
 ```
 export HYBRID_HOME=~/apigee-hybrid/dual-dc-hybrid-110
 mkdir -p $HYBRID_HOME
-cd $HYBRID_HOME
-
 ```
 
 
@@ -86,7 +84,6 @@ Three main groups of variables are:
 TODO:? [ ] Expand??
 > Changes in this case:
 > ```
-> export HYBRID_HOME=~/apigee-hybrid/dual-dc-hybrid-110
 > export PROJECT=emea-cs-hybrid-demo6
 > 
 > # as we plan to use apigeeconnect, in this version mart ip and hostname must be defined but will not be used.
@@ -101,69 +98,109 @@ TODO:? [ ] Expand??
 
 
 
-### Define kubectl config
+### Define working environement configuration
 
-?. We keep things nice and tipy, we keep cluster credentials config file in the project directory.
+?. We keep things nice and tidy, and define cluster credentials config file in the project directory.
 ```
 export KUBECONFIG=$PWD/config-dual-dc
 ```
 
+?. Configure kubectl aliases and autocomplete, ahr-*-ctl path, and current project setting.
+```
+source $HYBRID_HOME/dc-all.sh
+source $AHR_HOME/bin/ahr-env
+```
+Check that project reflect correct project.
 
-### setup session environment
-
+?. OPTIONAL: You can cd to a project directory, however to keep things CI/CD-friendly, all file invocations are using full paths, and therefore current-location independent.
 
 ```
-export HYBRID_INSTALL_HOME=~/apigee-hybrid/dual-dc-hybrid
-cd $HYBRID_INSTALL_HOME
-
-export PROJECT=emea-cs-hybrid-demo2
-
-source ~/apigee-hybrid/ahr/bin/ahr-env
+cd $HYBRID_HOME
 ```
-
 
 ## create dc1 cluster config json and the cluster
+
+```
 (
-source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
+source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
 
 ahr-cluster-ctl template $CLUSTER_TEMPLATE > $CLUSTER_CONFIG;
 
 ahr-cluster-ctl create
 )
-
+```
 
 # create dc2 cluster config json and the cluster
 (
-source $HYBRID_INSTALL_HOME/dc2-cluster-l-1.1.0.sh;
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh;
 
 ahr-cluster-ctl template $CLUSTER_TEMPLATE > $CLUSTER_CONFIG;
 
 ahr-cluster-ctl create
 )
 
+After the clusters are created, your config-dual-dc has two DCs configured, dc1-cluster and dc2-cluster.
 
 
 
-# after cluster is created for a cluster, i.e., dc1 cluster
-source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
+
+?. Source kubectl configuration for a dc1 and check a cluster version
+source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
+kubectl version
 
-
-> **TIP:** Your session will expire. This is a set of statements to copy-and-paste it to your terminal to reset it again to point to a DC1 cluster:
+> **TIP:** Your session will expire. This is a set of statements to copy-and-paste it to your terminal to reset it again to point to a Project level [+ DC1 cluster [+ project directorty]]:
 > ``` 
-> export KUBECONFIG=$PWD/config-dual-dc
-> export HYBRID_INSTALL_HOME=~/apigee-hybrid/dual-dc-hybrid
-> cd $HYBRID_INSTALL_HOME
-> export PROJECT=emea-cs-hybrid-demo2
-> source ~/apigee-hybrid/ahr/bin/ahr-env
-> source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh
+> # for project level
+> export AHR_HOME=~/apigee-hybrid/ahr
+> export HYBRID_HOME=~/apigee-hybrid/dual-dc-hybrid-110
+> export KUBECONFIG=$HYBRID_HOME/config-dual-dc
+>
+> source $HYBRID_HOME/dc-all.sh
+> source $AHR_HOME/bin/ahr-env
+> ```
+> ```
+> # for DC-cluster level
+> source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh
 > source <(ahr-runtime-ctl home)
 > ```
+> ```
+> # go to project directory
+> cd $HYBRID_HOME
+> ```
 
+# Create Service Accounts
+
+In our case, we create a set of project SAs that are used for each cluster.
+```
+ahr-sa-ctl create all
+```
+
+
+### Validate runtime configuration
+
+```
+(
+source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh
+ahr-verify
+)
+
+(
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh
+ahr-verify
+)
+
+```
+
+> **TIP:** ahr-verify stops on error. User
+> ```
+> ahr-verify --stoponerror=false
+> ```
+> if you want to check all known violations.
 
 ## create dc1 cluster config json and the cluster
 (
-source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
+source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
 
 ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
@@ -173,8 +210,7 @@ ahr-verify
 ahr-runtime-ctl install
 )
 
-
-#  Cassandra EXPER
+# Cassandra Ring
 #-------------------------------------------------------
 ahr-runtime-ctl get
 
@@ -235,7 +271,7 @@ kubectl --context=dc1-cluster get secret apigee-ca --namespace=cert-manager --ex
 ## dc2 runtime config file
 ## create dc1 cluster config json and the cluster
 (
-source $HYBRID_INSTALL_HOME/dc2-cluster-l-1.1.0.sh
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh
 source <(ahr-runtime-ctl home)
 
 ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
@@ -251,7 +287,7 @@ cassandra:
 EOF
 
 # init
-source $HYBRID_INSTALL_HOME/dc2-cluster-l-1.1.0.sh;
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh;
 cd $APIGEECTL_HOME
 apigeectl init -f $RUNTIME_CONFIG
 
@@ -326,7 +362,7 @@ apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
 ### create service accounts
 
 (
-source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
+source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
 ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
 
@@ -338,7 +374,7 @@ ahr-runtime-ctl install
 
 ## apply runtime in dc-2
 (
-source $HYBRID_INSTALL_HOME/dc2-cluster-l-1.1.0.sh
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh
 source <(ahr-runtime-ctl home)
 ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
 
@@ -346,6 +382,14 @@ ahr-verify
 
 ahr-runtime-ctl install
 )
+
+
+# Delete Dual DC Cluster
+(
+source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh
+ahr-cluster-ctl delete
+)
+TODO: add others
 
 
 
