@@ -69,27 +69,57 @@ cp $AHR_HOME/examples/dc2-cluster-l-1.1.0.sh $HYBRID_HOME
 ```
 
 ?. Runtime Configuration
+
 ```
 vi $HYBRID_HOME/dc-all.sh
 ```
 
+Consider varibles common to every data centre. Put them inot dc-all.sh config file. Define differing elements in the each data centre file.
+
+Three main groups of variables are:
+
+* Hybrid version
+* Project definition
+* Cluster parameters
+* Runtime configuration
+
+TODO:? [ ] Expand??
+> Changes in this case:
+> ```
+> export HYBRID_HOME=~/apigee-hybrid/dual-dc-hybrid-110
+> export PROJECT=emea-cs-hybrid-demo6
+> 
+> # as we plan to use apigeeconnect, in this version mart ip and hostname must be defined but will not be used.
+> export MART_HOST_ALIAS=$ORG-mart.hybrid-apigee.net
+> export MART_IP=35.197.194.6
+> 
+> TODO: configure lb first!
+> for each DC
+>    regions and zones 
+>    runtime IPs 
+> ```
 
 
 
-## Configure environments
+### Define kubectl config
 
-# define kubectl config
+?. We keep things nice and tipy, we keep cluster credentials config file in the project directory.
+```
 export KUBECONFIG=$PWD/config-dual-dc
+```
 
 
-## setup session environment
+### setup session environment
 
+
+```
 export HYBRID_INSTALL_HOME=~/apigee-hybrid/dual-dc-hybrid
 cd $HYBRID_INSTALL_HOME
 
 export PROJECT=emea-cs-hybrid-demo2
 
 source ~/apigee-hybrid/ahr/bin/ahr-env
+```
 
 
 ## create dc1 cluster config json and the cluster
@@ -118,6 +148,17 @@ ahr-cluster-ctl create
 source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
 
+
+> **TIP:** Your session will expire. This is a set of statements to copy-and-paste it to your terminal to reset it again to point to a DC1 cluster:
+> ``` 
+> export KUBECONFIG=$PWD/config-dual-dc
+> export HYBRID_INSTALL_HOME=~/apigee-hybrid/dual-dc-hybrid
+> cd $HYBRID_INSTALL_HOME
+> export PROJECT=emea-cs-hybrid-demo2
+> source ~/apigee-hybrid/ahr/bin/ahr-env
+> source $HYBRID_INSTALL_HOME/dc1-cluster-l-1.1.0.sh
+> source <(ahr-runtime-ctl home)
+> ```
 
 
 ## create dc1 cluster config json and the cluster
