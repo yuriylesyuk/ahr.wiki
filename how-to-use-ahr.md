@@ -10,3 +10,9 @@
 * PROJECT - defined in and sourced from $HYBRID_HOME/<runtime-config-file>
 
 * KUBECONFIG -config file that kubectl uses to hold cluster credentials configuration
+
+
+# Ad-hoc cluster delete with subshell
+```
+(CLUSTER=emea-cs-hybrid-demo6-cluster; CLUSTER_ZONE=europe-west1-b; ahr-cluster-ctl delete)
+```
