@@ -12,16 +12,11 @@ The main tasks to create a dual data centre are:
 
 ## Topology and Configuration
 
-CloudShell directory: 
-```
-cd ~/apigee-hybrid/dual-dc-hybrid
-```
+?. Let's define configuration of the installation.
 
-Project: `emea-cs-hybrid-demo2`
+Project: `emea-cs-hybrid-demo6`
 
 Cluster Type: `Multi-Zonal`
-
-
 
 
 | | config | region/zones | data x 3 | runtime x 3 |
@@ -29,6 +24,41 @@ Cluster Type: `Multi-Zonal`
 | common | dc-all.sh |  | n1-standard-4  | n1-standard-4 |
 | dc1-cluster | dc1-cluster-s-1.1.0.sh | us-east1 b, c, d |   |  |
 | dc2-cluster | dc2-cluster-s-1.1.0.sh | asia-east1 a, b, c |  |  |
+
+> **NOTE:** Keep an eye on total core count as well as mem requirements. COMING: resource calculator...
+
+## Environment Configuration Bootstrap
+
+TODO: [ ] those are generic ahr usage instructions. move to a separate page.
+
+
+
+?. Clone ahr and source ahr environment
+
+```
+mkdir -p ~/apigee-hybrid
+cd ~/apigee-hybrid
+git clone https://github.com/yuriylesyuk/ahr
+
+export AHR_HOME=~/apigee-hybrid/ahr
+```
+
+
+
+?. Copy examples of dual dc environment variable files.
+
+```
+cp $AHR_HOME/examples/dc-all.sh 
+```
+
+
+?. Create a project directory: 
+```
+export HYBRID_HOME=~/apigee-hybrid/dual-dc-hybrid-110
+mkdir $HYBRID_INSTALL_HOME
+
+```
+
 
 
 

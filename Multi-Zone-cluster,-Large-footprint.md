@@ -38,7 +38,7 @@ vi hybrid-demo6-1.1.sh
 
 The key sections to customise are:
 * Hybrid release configuration;
-  * HYBRID_INSTALL_DIR -- your project directtory; this directory;
+  * HYBRID_HOME -- your project directtory; this directory;
 * GCP Project settings;
 * Runtime Cluster definitions;
   * CLUSTER_CONFIG -- this will be used as file name for generated template for runtime cluster.
