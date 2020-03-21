@@ -225,23 +225,12 @@ ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
 ahr-runtime-ctl get
 ```
 
-## Installing Supporting Components
+## Installing Supporting Components at dc1
 
 ```
 # dc1
 (
 source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
-source <(ahr-runtime-ctl home)
-
-# unfortunately, apigeectl is location-sensitive. We must run the command while 
-# in the $APIGEECTL_HOME
-cd $APIGEECTL_HOME
-apigeectl init -f $RUNTIME_CONFIG
-)
-
-# dc2
-(
-source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
 
 # unfortunately, apigeectl is location-sensitive. We must run the command while 
@@ -300,145 +289,236 @@ UN  10.44.3.3  94.15 KiB  256          100.0%            744e362b-d911-470d-8cd0
 UN  10.44.5.3  112.3 KiB  256          100.0%            43c8ed0a-bf87-44da-ac6d-fc5ece8298f5  ra-1
 ```
 
+# Adding dc2 to the Hybrid topology
 
-## dc2
+?. Configure dc2-cluster as active cluster
+```
+# dc2
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh;
+source <(ahr-runtime-ctl home)
+```
+
+## Root CA Sertificate from dc1 to dc2
 
 
-# seed
-kubectl get pods -o wide
-apigee-cassandra-0                      1/1     Running     0          25m   10.44.5.9   gke-dc1-cluster-apigee-data-6d0068bf-j3bb 
+?. To install dc1 cluster Root CA certificate and key to the dc2:
+
+1. create namespace cert-manager in dc2
+1. fetch certificates from dc1, apigee-ca
+1. put certificates to dc2
 
 
-kubectl -n apigee exec -it apigee-cassandra-0 -- nodetool status
+?. Create cert-manager namespace i dc2
+```
+kubectl create namespace cert-manager
+```
+?. Replicate apigee-ca key and certificate to dc2-cluster
+
+```
+kubectl --context=dc1-cluster get secret apigee-ca --namespace=cert-manager --export -o yaml | kubectl --context=dc2-cluster apply --namespace=cert-manager -f -
+```
+
+?. Installing Supporting Components at dc2
+```
+# unfortunately, apigeectl is location-sensitive. We must run the command while 
+# in the $APIGEECTL_HOME
+cd $APIGEECTL_HOME
+apigeectl init -f $RUNTIME_CONFIG
+```
+
+
+
+## Install Cassandra in dc2
+
+
+Seed hosts are local cluster members. To boot up a new region an external seed host is required. Once a region boots up you need to change the seed hosts back to their local clusters in your runtime config yaml and then reapply the configuration.
+
+```
+cassandra:
+  multiRegionSeedHost: <ip-address-of-first-cs-node-in-dc1>
+  datacenter: "dc-2"
+  rack: "ra-1"
+```
+
+
+
+> **IMPORTANT:** There is a bug in 1.1.x versions of Hybrid that pohibit correct processing of .cassandra.multiRegionSeedHost property. 
+> You hit this problem, if you see an error like: 
+> ```
+> Debug: Name does not resolve
+> ERROR io.apigee.common.format.ErrorMessages - getFormattedMessage() : Unable to locate a resource bundle for error code apigee-cassandra-0.apigee-cassandra.apigee.svc.cluster.local,10.44.5.9: Name does not resolve
+> apigee-cassandra-0: node: gke-dc2-cluster-apigee-data-999924fc-219f.
+> ```
+> 
+> We need to patch the 4_cps-cassandra-setup.yaml file
+
+?. 
+vi $APIGEECTL_HOME/templates/4_cps-cassandra-setup.yaml
+
+?. Edit line 6 from 
+```
+{{- $cassSeed = (printf "%s,%s" $cassSeed .cassandra.multiRegionSeedHost) }}
+```
+to
+```
+{{- $cassSeed = (printf "%s" .cassandra.multiRegionSeedHost) }}
+```
+
+?. Lookup the result of `nodetool status` command and note the IP address of first cassandra node. In our case, it's 10.44.0.5. We will use this node as an external seed node for dc1.
+
+```
+export DC1_CS_SEED_NODE=10.44.0.5
+```
+
+?. Add multiRegionSeedHost, datacenter, and rack properties into dc2-runtime.yaml config file. You should be in active dc2 environment.
+```
+echo $CLUSTER
+
+
+yq m -i $RUNTIME_CONFIG - <<EOF                                                          
+cassandra:
+  multiRegionSeedHost: $DC1_CS_SEED_NODE
+  datacenter: "dc-2"
+  rack: "ra-1"
+EOF
+```
+
+
+? Install cassandra component into dc2
+(cd $APIGEECTL_HOME
+apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
+
+You now can see 6 PVCs, in the Storage page of Kubernetes Engine.
+
+[[images/cs-pvcs.png]]
+
+?. Run nodetool status command at dc1 to see that Cassandra ring is now 3 nodes in each dc.
+```
+kubectl --context dc1-cluster -n apigee exec -it apigee-cassandra-0 -- nodetool status
+
 Datacenter: dc-1
 ================
 Status=Up/Down
 |/ State=Normal/Leaving/Joining/Moving
 --  Address    Load       Tokens       Owns (effective)  Host ID                               Rack
-UN  10.44.5.9  112.29 KiB  256          100.0%            c99f31f3-bb91-4824-9e04-bb959a45264c  ra-1
-UN  10.44.2.6  94.16 KiB  256          100.0%            e05488b8-267a-48d7-ac9f-681db8dd2189  ra-1
-UN  10.44.3.6  95.8 KiB   256          100.0%            b331a769-6859-4c1c-a3b2-2e69cd0d0d3c  ra-1
+UN  10.44.0.5  426.04 KiB  256          100.0%            bcbee035-2984-4e09-bec3-d117fbbbf80d  ra-1
+UN  10.44.3.3  427.08 KiB  256          100.0%            744e362b-d911-470d-8cd0-ff5dec0da4d8  ra-1
+UN  10.44.5.3  420.85 KiB  256          100.0%            43c8ed0a-bf87-44da-ac6d-fc5ece8298f5  ra-1
+Datacenter: dc-2
+================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address    Load       Tokens       Owns (effective)  Host ID                               Rack
+UN  10.32.5.3  79.04 KiB  256          0.0%              17376e22-12ba-4b67-9b26-e0772cad2276  ra-1
+UN  10.32.2.4  106.69 KiB  256          0.0%              8372f1a9-acae-418d-8b6f-abb37cd46dea  ra-1
+UN  10.32.0.4  79.04 KiB  256          0.0%              0f558429-f3ec-4cd7-ad34-b6e783e7d29a  ra-1
 
+```
 
-cassandra:
-  multiRegionSeedHost: 10.44.5.9
-  datacenter: "dc-2"
-  rack: "ra-1"
+# Adjust replication configuration and rebuild nodes in dc1
 
-# Seed hosts are local cluster members. To boot up a new region an external seed host is required. Once a region boots up you need to change the seed hosts back to their local clusters in overrides.yaml and then reapply the configuration.
-
-## dc2 cluster Root CA certificate and key
-# 1. create namespace cert-manager in dc2
-# 2. fetch certificates from dc1, apigee-ca
-# 3. put certificates to dc2
-kubectl --context=dc2-cluster create namespace cert-manager
-
-kubectl --context=dc1-cluster get secret apigee-ca --namespace=cert-manager --export -o yaml | kubectl --context=dc2-cluster apply --namespace=cert-manager -f -
-
-
-
-## dc2 runtime config file
-## create dc1 cluster config json and the cluster
-(
-source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh
-source <(ahr-runtime-ctl home)
-
-ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
-
-#ahr-runtime-ctl install
-)
-
-yq m -i dc2-runtime.yaml - <<EOF                                                          
-cassandra:
-  multiRegionSeedHost: 10.44.5.9
-  datacenter: "dc-2"
-  rack: "ra-1"
-EOF
-
-# init
-source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh;
-cd $APIGEECTL_HOME
-apigeectl init -f $RUNTIME_CONFIG
-
-
-## Cassandra: apply
-(cd $APIGEECTL_HOME
-apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
-
-## Debug: Name does not resolve
-ERROR io.apigee.common.format.ErrorMessages - getFormattedMessage() : Unable to locate a resource bundle for error code apigee-cassandra-0.apigee-cassandra.apigee.svc.cluster.local,10.44.5.9: Name does not resolve
-dc2:
-apigee-cassandra-0: node: gke-dc2-cluster-apigee-data-999924fc-219f
-ID=89c853733329be87ca69552b50a281bf3ca498b911b455dc49a4c1de6ad50a74
-
-
-## yq d -i dc2-runtime.yaml cassandra.multiRegionSeedHost
-# /apigee-hybrid/dual-dc-hybrid/apigeectl_1.1.0-3c87bc2_linux_64/templates/4_cps-cassandra-setup.yaml
-{{- if .cassandra.multiRegionSeedHost }}
-{{- $cassSeed = (printf "%s" .cassandra.multiRegionSeedHost) }}
-{{- end }}
-
-# Troubleshooting 'stale'/remnant cassandra nodes
-##!! kubectl get pods
-##!! nodetool status
-##!! nodetool removenode 
-NOTE: nodetool decommission to a live node, or nodetool removenode (to any other machine) to remove a dead one.
-
-## Cassandra Ring
+?. Create an interactive containter. The bash shell will start.
+```
 kubectl run -i --tty --restart=Never --rm --image google/apigee-hybrid-cassandra-client:1.0.0 cqlsh
+```
 
+?. At the container bash prompt, execute cqlsh utility. Use 
+```
+cqlsh apigee-cassandra-0.apigee-cassandra.apigee.svc.cluster.local -u ddl_user --ssl
+# Password: iloveapis123
+```
+?. At the cqlsh prompt, run following coomands to change replication and check state of before and after.
+Replace a project id in the keyspace name to yours.
 
-cqlsh apigee-cassandra-0.apigee-cassandra.apigee.svc.cluster.local -u 
-
-.
-ddl_user --ssl
-
-iloveapis123
-
-
+```
 SELECT * from system_schema.keyspaces;
 
-
-ALTER KEYSPACE cache_emea_cs_hybrid_demo2_hybrid WITH replication = {'class': 'NetworkTopologyStrategy', 'dc-1':3, 'dc-2':3};
-ALTER KEYSPACE kms_emea_cs_hybrid_demo2_hybrid WITH replication = {'class': 'NetworkTopologyStrategy', 'dc-1':3, 'dc-2':3};
-ALTER KEYSPACE kvm_emea_cs_hybrid_demo2_hybrid WITH replication = {'class': 'NetworkTopologyStrategy', 'dc-1':3, 'dc-2':3};
+ALTER KEYSPACE cache_emea_cs_hybrid_demo6_hybrid WITH replication = {'class': 'NetworkTopologyStrategy', 'dc-1':3, 'dc-2':3};
+ALTER KEYSPACE kms_emea_cs_hybrid_demo6_hybrid WITH replication = {'class': 'NetworkTopologyStrategy', 'dc-1':3, 'dc-2':3};
+ALTER KEYSPACE kvm_emea_cs_hybrid_demo6_hybrid WITH replication = {'class': 'NetworkTopologyStrategy', 'dc-1':3, 'dc-2':3};
 ALTER KEYSPACE perses WITH replication = {'class': 'NetworkTopologyStrategy', 'dc-1':3, 'dc-2':3};
-ALTER KEYSPACE quota_emea_cs_hybrid_demo2_hybrid  WITH replication = {'class': 'NetworkTopologyStrategy', 'dc-1':3, 'dc-2':3};
+ALTER KEYSPACE quota_emea_cs_hybrid_demo6_hybrid  WITH replication = {'class': 'NetworkTopologyStrategy', 'dc-1':3, 'dc-2':3};
+
+SELECT * from system_schema.keyspaces;
+```
+?. exit from cqlsh and cqlsh container.
+```
+exit
+exit
+```
+
+?. Rebuild nodes in dc1.
+
+```
+kubectl --context=dc2-cluster exec apigee-cassandra-0 -- nodetool rebuild dc-1
+kubectl --context=dc2-cluster exec apigee-cassandra-1 -- nodetool rebuild dc-1
+kubectl --context=dc2-cluster exec apigee-cassandra-2 -- nodetool rebuild dc-1
+```
+?. You can verify rebuild process using logs -f command. Example for the first CS node
+```
+kubectl --context=dc2-cluster logs apigee-cassandra-0 -f
+
+...
+INFO  22:54:33 rebuild from dc: dc-1, (All keyspaces), (All tokens)
+INFO  22:54:34 [Stream #ee33cbd0-6bc6-11ea-941f-81a83ed8b7d8] Executing streaming plan for Rebuild
+INFO  22:54:34 [Stream #ee33cbd0-6bc6-11ea-941f-81a83ed8b7d8] Starting streaming to /10.44.0.5
+INFO  22:54:36 [Stream #ee33cbd0-6bc6-11ea-941f-81a83ed8b7d8, ID#0] Beginning stream session with /10.44.0.5
+INFO  22:54:37 [Stream #ee33cbd0-6bc6-11ea-941f-81a83ed8b7d8 ID#0] Prepare completed. Receiving 6 files(5.122KiB), sending 0 files(0.000KiB)
+INFO  22:54:38 [Stream #ee33cbd0-6bc6-11ea-941f-81a83ed8b7d8] Session with /10.44.0.5 is complete
+INFO  22:54:38 [Stream #ee33cbd0-6bc6-11ea-941f-81a83ed8b7d8] All sessions completed
+```
 
 
 
-kubectl --context=dc2-cluster exec apigee-cassandra-0 -n apigee  -- nodetool rebuild dc-1
-kubectl --context=dc2-cluster exec apigee-cassandra-1 -n apigee  -- nodetool rebuild dc-1
-kubectl --context=dc2-cluster exec apigee-cassandra-2 -n apigee  -- nodetool rebuild dc-1
+?. Remove '  multiRegionSeedHost: 10.44.5.9' in dc2-runtime.yaml
 
-## Update the seed hosts. Remove multiRegionSeedHost:
 
-[ ] HACK remove seed section in 4_cps-cassandra-setup.yaml (see above)
-[ ] remove '  multiRegionSeedHost: 10.44.5.9' in dc2-runtime.yaml
 [ ] delete pod/apigee-cps-setup-emea-cs-hybrid-demo2
 [ ] re-apply; check: apigee-cps-setup-emea-cs-hybrid-demo2 in dc2-cluster
+
+
+?. Remove multiRegionSeedHost: property from .yaml file and delete/apply apigee-cps-setup* component to switch external seed node to the local datacentre seed node.
+
+```
+yq d -i $RUNTIME_CONFIG cassandra.multiRegionSeedHost
+
+kubectl delete pod apigee-cps-setup-emea-cs-hybrid-demo6
+
 (cd $APIGEECTL_HOME
 apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
+```
+
+?. Check status of the ring and observe that both datacenters have replicates data correctly.
+```
+kubectl --context dc1-cluster -n apigee exec -it apigee-cassandra-0 -- nodetool status
+
+Datacenter: dc-1
+================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address    Load       Tokens       Owns (effective)  Host ID                               Rack
+UN  10.44.0.5  466.28 KiB  256          100.0%            bcbee035-2984-4e09-bec3-d117fbbbf80d  ra-1
+UN  10.44.3.3  451.89 KiB  256          100.0%            744e362b-d911-470d-8cd0-ff5dec0da4d8  ra-1
+UN  10.44.5.3  430.05 KiB  256          100.0%            43c8ed0a-bf87-44da-ac6d-fc5ece8298f5  ra-1
+Datacenter: dc-2
+================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address    Load       Tokens       Owns (effective)  Host ID                               Rack
+UN  10.32.5.4  660.88 KiB  256          100.0%            17376e22-12ba-4b67-9b26-e0772cad2276  ra-1
+UN  10.32.2.5  677.26 KiB  256          100.0%            8372f1a9-acae-418d-8b6f-abb37cd46dea  ra-1
+UN  10.32.0.5  614.42 KiB  256          100.0%            0f558429-f3ec-4cd7-ad34-b6e783e7d29a  ra-1
+```
 
 
 
-
----
----
-
-
-## Create Runtimes
-
-### create service accounts
+## Create Other Hybrid Runtime Components in both DCs
 
 (
 source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
-ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
 
-ahr-verify
-
-ahr-runtime-ctl install
+apigeectl appy
 )
 
 
@@ -446,20 +526,26 @@ ahr-runtime-ctl install
 (
 source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh
 source <(ahr-runtime-ctl home)
-ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
-
-ahr-verify
 
 ahr-runtime-ctl install
 )
 
 
+
+## TODO second dC no need to setup syncronizer at the control plane or enable apigee connect!!!
+-- this is the reason to split operations in ahr-runtime-ctl install
+
+
+## TODO: GTM section.
+
+
 # Delete Dual DC Cluster
+## TODO: add others 
 (
 source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh
 ahr-cluster-ctl delete
 )
-TODO: add others
+
 
 
 
