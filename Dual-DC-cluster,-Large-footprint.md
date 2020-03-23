@@ -220,7 +220,7 @@ ahr-runtime-ctl template $RUNTIME_TEMPLATE > $RUNTIME_CONFIG;
 )
 ```
 
-## Get hybrid code
+## Get hybrid installation code and apigeectl.
 ```
 ahr-runtime-ctl get
 ```
@@ -235,7 +235,6 @@ source <(ahr-runtime-ctl home)
 
 # unfortunately, apigeectl is location-sensitive. We must run the command while 
 # in the $APIGEECTL_HOME
-cd $APIGEECTL_HOME
 apigeectl init -f $RUNTIME_CONFIG
 )
 ```
@@ -320,10 +319,8 @@ kubectl --context=dc1-cluster get secret apigee-ca --namespace=cert-manager --ex
 
 ?. Installing Supporting Components at dc2
 ```
-# unfortunately, apigeectl is location-sensitive. We must run the command while 
-# in the $APIGEECTL_HOME
-cd $APIGEECTL_HOME
-apigeectl init -f $RUNTIME_CONFIG
+ahr-runtime-ctl apigeectl init -f $RUNTIME_CONFIG
+ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 ```
 
 
@@ -385,8 +382,10 @@ EOF
 
 
 ? Install cassandra component into dc2
-(cd $APIGEECTL_HOME
-apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
+```
+ahr-runtime-ctl apigeectl -c cassandra apply -f $RUNTIME_CONFIG
+ahr-runtime-ctl apigeectl -c cassandra wait-for-ready -f $RUNTIME_CONFIG
+```
 
 You now can see 6 PVCs, in the Storage page of Kubernetes Engine.
 
@@ -484,8 +483,7 @@ yq d -i $RUNTIME_CONFIG cassandra.multiRegionSeedHost
 
 kubectl delete pod apigee-cps-setup-emea-cs-hybrid-demo6
 
-(cd $APIGEECTL_HOME
-apigeectl -c cassandra apply -f $RUNTIME_CONFIG)
+ahr-runtime-ctl apigeectl -c cassandra apply -f $RUNTIME_CONFIG
 ```
 
 ?. Check status of the ring and observe that both datacenters have replicates data correctly.
@@ -513,27 +511,14 @@ UN  10.32.0.5  614.42 KiB  256          100.0%            0f558429-f3ec-4cd7-ad3
 
 
 ## Create Other Hybrid Runtime Components in both DCs
-
-(
-source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
-source <(ahr-runtime-ctl home)
-
-apigeectl appy
-)
-
-
-## apply runtime in dc-2
-(
-source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh
-source <(ahr-runtime-ctl home)
-
-ahr-runtime-ctl install
-)
+```
+# apigeectl apply in dc2
+ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG
+```
 
 
 
-## TODO second dC no need to setup syncronizer at the control plane or enable apigee connect!!!
--- this is the reason to split operations in ahr-runtime-ctl install
+
 
 
 ## TODO: GTM section.
@@ -541,8 +526,19 @@ ahr-runtime-ctl install
 
 # Delete Dual DC Cluster
 ## TODO: add others 
+
+[ ] clear setsync
+[ ] remove SAs
+[ ] delete clusters
+[ ] remove PVCs
 (
 source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh
+source <(ahr-runtime-ctl home)
+ahr-cluster-ctl delete
+)
+(
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh
+source <(ahr-runtime-ctl home)
 ahr-cluster-ctl delete
 )
 
