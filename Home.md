@@ -10,6 +10,10 @@ The current goal is to
 
 # TODO:
 
+[ ] ahr-runtime-ctl -> wait-for-ready; rm install;
+> [ ] dual dc refactor
+
+
 [x] CLUSTER_CONFIG_FILE-->CLUSTER_CONFIG
 
 > [x] ahr
