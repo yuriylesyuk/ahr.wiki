@@ -233,9 +233,7 @@ ahr-runtime-ctl get
 source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
 
-# unfortunately, apigeectl is location-sensitive. We must run the command while 
-# in the $APIGEECTL_HOME
-apigeectl init -f $RUNTIME_CONFIG
+ahr-runtime-ctl apigeectl init -f $RUNTIME_CONFIG
 )
 ```
 
@@ -265,7 +263,7 @@ apigeectl -c cassandra apply -f $RUNTIME_CONFIG
 ```
 
 
-> **TIP:** If you need to delete Cassandra component, don't forget about PVCs.
+> **TIP:** If you need to delete Cassandra component completely, don't forget about PVCs.
 > ```
 > (cd $APIGEECTL_HOME
 > apigeectl -c cassandra delete -f $RUNTIME_CONFIG
@@ -520,10 +518,21 @@ UN  10.32.0.5  614.42 KiB  256          100.0%            0f558429-f3ec-4cd7-ad3
 
 
 
-## Create Other Hybrid Runtime Components in dc2
+## Create Other Hybrid Runtime Components in both DCs
 ```
+source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh;
+source <(ahr-runtime-ctl home)
+
+ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG
+ahr-runtime-ctl apigeectl wait-for-ready apply -f $RUNTIME_CONFIG
+
+
+source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh;
+source <(ahr-runtime-ctl home)
+
 # apigeectl apply in dc2
 ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG
+ahr-runtime-ctl apigeectl wait-for-ready apply -f $RUNTIME_CONFIG
 ```
 
 
