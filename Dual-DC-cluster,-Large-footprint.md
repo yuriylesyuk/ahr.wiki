@@ -467,6 +467,16 @@ INFO  22:54:38 [Stream #ee33cbd0-6bc6-11ea-941f-81a83ed8b7d8] Session with /10.4
 INFO  22:54:38 [Stream #ee33cbd0-6bc6-11ea-941f-81a83ed8b7d8] All sessions completed
 ```
 
+> **TIP:** Something wit your Cassandra install might get wrong and you'd need to rebuild second cluster. I know, because that's what happened with me. 
+> 
+> In this case, you would need to remove CS PVCs and repair Cassandra topology, remove nodes that correspond to deleted PVCS. 
+> 
+> For this, run nodetool status on dc1 and notice uuids of non-existant nodes.
+> 
+> Execute nodetool remove operation to clean the topology. I.e.:
+> ```
+> kubectl --context dc1-cluster exec -it apigee-cassandra-0 -- nodetool removenode > 0f558429-f3ec-4cd7-ad34-b6e783e7d29a
+> ```
 
 
 ?. Remove '  multiRegionSeedHost: 10.44.5.9' in dc2-runtime.yaml
@@ -510,7 +520,7 @@ UN  10.32.0.5  614.42 KiB  256          100.0%            0f558429-f3ec-4cd7-ad3
 
 
 
-## Create Other Hybrid Runtime Components in both DCs
+## Create Other Hybrid Runtime Components in dc2
 ```
 # apigeectl apply in dc2
 ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG
