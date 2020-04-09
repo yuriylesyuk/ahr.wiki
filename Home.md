@@ -44,7 +44,7 @@ The current goal is to
 
 
 \* AHR-the-utility logo alludes to another AHR, Aryl Hydrocarbon Receptor, protein that in humans is encoded by the AHR gene.
-See "You AhR What You Eat: Linking Diet and Immunity" [\[1\]](https://www.sciencedirect.com/science/article/pii/S0092867411012001); [](https://www.genecards.org/cgi-bin/carddisp.pl?gene=AHR)
+See "You AhR What You Eat: Linking Diet and Immunity" [\[1\]](https://www.sciencedirect.com/science/article/pii/S0092867411012001); [3](https://www.genecards.org/cgi-bin/carddisp.pl?gene=AHR)
 
 There is a number of traits that draw the parallel between ahr the utility and ahr the protein.
 
