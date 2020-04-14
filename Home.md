@@ -10,6 +10,20 @@ The current goal is to
 
 # TODO:
 
+[ ] private cluster
+
+[ ] add 1.2; swap 1.1.x <--> 1.2
+
+[ ] add create ORG
+
+[ ] add doco: ahr user guide: Idiom: use code as doco directly and with bash -x
+
+[ ] ahr-verify qualifies to ahr-verify-ctl; break down on operations;
+
+[ ] ahr-verify-ctl apis +enable if not flag
+
+
+
 [ ] ahr-runtime-ctl -> wait-for-ready; rm install;
 > [ ] dual dc refactor
 
