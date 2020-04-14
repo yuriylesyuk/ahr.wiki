@@ -5,7 +5,7 @@ The goal of this module is to set up a performance test rig with a Dual DC Hybri
 
 The test we are going to run will be to achive 600TPS peak load while generating traffic from 3 different regions and observing traffic flow based on geographic proximity.
 
-[[images/hybrid-perftest-distgatling.png|width=600px]]
+[[images/hybrid-perftest-distgatling.png|width=700px]]
 
 
 The instructions are authomation-friendly. Ie., we run them step-by-step, but they are expected to be used within CI/CD context. We are using ansible as main automation tool.
