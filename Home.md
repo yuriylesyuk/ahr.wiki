@@ -23,6 +23,10 @@ The current goal is to
 [ ] ahr-verify-ctl apis +enable if not flag
 
 
+[ ] ahr runtime: sizing requested; available;
+
+
+
 
 [ ] ahr-runtime-ctl -> wait-for-ready; rm install;
 > [ ] dual dc refactor
