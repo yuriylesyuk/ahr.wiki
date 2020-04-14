@@ -1,1 +1,1 @@
-[Feedback](https://github.com/yuriylesyuk/ahr/issues/new?title=%5bahr-wiki%5d:&labels%5b%5d)
+[Feedback](https://github.com/yuriylesyuk/ahr/issues/new?title=%5bahr-wiki%5d:&labels%5b%5d%20)
