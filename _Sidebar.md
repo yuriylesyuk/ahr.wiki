@@ -9,7 +9,7 @@
     * [Cassandra](Dual-DC-cluster,-Large-footprint#cassandra-ring) 
     * [Runtimes](Dual-DC-cluster,-Large-footprint#create-runtimes) 
     * [API Ingress Troubleshooting](API-Ingress-Troubleshooting)
-  * [[images/ico-new.png]] [Performance Testing: distGatling](Performance-Testing--distGatling)
+  * [[images/ico-new.png|width=30px]] [Performance Testing: distGatling](Performance-Testing--distGatling)
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
 
 ### Troubleshooting Flows
