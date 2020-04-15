@@ -7,6 +7,7 @@ cd ~/apigee-hybrid
 git clone https://github.com/yuriylesyuk/ahr
 
 export AHR_HOME=~/apigee-hybrid/ahr
+export PATH=$AHR_HOME/bin:$PATH
 ```
 
 ## Plan and configure your Hybrid project and cluster
