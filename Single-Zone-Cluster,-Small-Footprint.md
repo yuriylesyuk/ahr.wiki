@@ -1,5 +1,19 @@
 # Walkthrough: Single-Zone Cluster, Small Runtime
 
+> **TIP:** Eventually, your session expires. You would need to reset it. To initialise a working state every next time, copy and execute this collection of commands in your terminal. 
+> ```
+> export AHR_HOME=~/apigee-hybrid/ahr
+> export HYBRID_HOME=~/apigee-hybrid/apigee-hybrid110-demo2
+> export PATH=$AHR_HOME/bin:$PATH
+> 
+> export AHR_HOME=~/apigee-hybrid/ahr
+> source $AHR_HOME/bin/ahr-env
+> source $HYBRID_HOME/hybrid110-demo2.sh
+> source <(ahr-runtime-ctl home)
+> cd $HYBRID_HOME
+> ```
+
+
 # Clone ahr and bootstrap AHR_HOME
 ```
 mkdir -p ~/apigee-hybrid
