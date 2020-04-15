@@ -2,6 +2,7 @@
 [How to use AHR](how-to-use-ahr)
 
 ### Scenarios
+  * [Detailed Getting Started yada-yada](Detailed Getting Started yada-yada)
   * [Single-Zone cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
   * [Multi-Zone cluster, Large footprint](Multi-Zone-cluster,-Large-footprint)
   * [Dual DC cluster, Large footprint](Dual-DC-cluster,-Large-footprint)
