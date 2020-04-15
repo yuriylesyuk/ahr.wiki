@@ -26,6 +26,8 @@ The current goal is to
 [ ] ahr runtime: sizing requested; available;
 
 
+[ ]  curl -k https://localhost:8843/v1/classification/tree
+
 
 
 [ ] ahr-runtime-ctl -> wait-for-ready; rm install;
