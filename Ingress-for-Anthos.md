@@ -332,6 +332,8 @@ curl --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" https://$RUNTIME_HOST_ALIAS
 
 ```
 
+[[images/ifa-curl-request.png|width=700px]]
+
 
 > NOTES: 
 > * Have some patience. It takes minutes (5-7) for mcs/mci/bec objects to be created and become eventually consistent across regions. It happens... Eventually
