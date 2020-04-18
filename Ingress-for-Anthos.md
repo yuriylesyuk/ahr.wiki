@@ -311,8 +311,25 @@ kubectl -n apigee-mci describe mci apigee-hybrid-mci
 # Test requests originated from Different Regions
 
 ?. TODO:
+
 ```
-curl ...
+export RUNTIME_HOST_ALIAS=mc-demo6-test.hybrid-apigee.net
+export RUNTIME_IP=35.190.60.112
+
+curl --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" https://$RUNTIME_HOST_ALIAS/ping -v
+
+...
+> GET /ping HTTP/1.1
+> Host: mc-demo6.hybrid-apigee.net
+> User-Agent: curl/7.52.1
+> Accept: */*
+>
+* Connection state changed (MAX_CONCURRENT_STREAMS updated)!
+< HTTP/2 200
+< user-agent: curl/7.52.1
+< accept: */*
+...
+
 ```
 
 
