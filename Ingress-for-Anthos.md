@@ -335,14 +335,83 @@ curl --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" https://$RUNTIME_HOST_ALIAS
 ?. Trace view of the request above
 [[images/ifa-curl-request.png|width=700px]]
 
+## Derivative Objects Tour
+
+It helps to be able to identify manifests and devived resources to investigate and diagnose potential problems.
+
+[[images/ifa-mcs/mci-bec.png|width=700px]]
+
+?. MultiClusterService events
+
+```
+kubectl describe mcs apigee-runtime-emea-cs-hybrid-demo6-test-zone-svc
+
+...
+Events:
+  Type    Reason  Age                    From                              Message
+  ----    ------  ----                   ----                              -------
+  Normal  SYNC    22m (x1330 over 5d2h)  multi-cluster-ingress-controller  Derived Service was ensured in cluster us-east1-b/dc1-cluster
+  Normal  SYNC    57s (x1334 over 5d2h)  multi-cluster-ingress-controller  Derived Service was ensured in cluster asia-east1-b/dc2-cluster
+
+```
+
+
+
+?. MultiCluster Ingress Events and Status (I.e., references to Firewalls, Forwarding Rules, NEGs, etc.)
+```
+kubectl describe mci apigee-hybrid-mci
+
+
+...
+        Secret Name:  emea-cs-hybrid-demo6-test-dc1.hybrid-apigee.net-ingressgateway-certs
+Status:
+  Cloud Resources:
+    Backend Services:
+      mci-2dy6qj-8443--i6n413-apigee-apigee-runtime-emea
+    Firewalls:
+      mci-2dy6qj-default-l7
+    Forwarding Rules:
+      mci-2dy6qj-fw-apigee-apigee-hybrid-mci
+      mci-2dy6qj-fws-apigee-apigee-hybrid-mci
+    Health Checks:
+      mci-2dy6qj-8443--i6n413-apigee-apigee-runtime-emea
+    Network Endpoint Groups:
+      zones/us-east1-b/networkEndpointGroups/k8s1-3b2d76ce-apig-mci-apigee-runtime-emea-cs-hybri-84-2bb37757
+      zones/us-east1-c/networkEndpointGroups/k8s1-3b2d76ce-apig-mci-apigee-runtime-emea-cs-hybri-84-2bb37757
+      zones/us-east1-d/networkEndpointGroups/k8s1-3b2d76ce-apig-mci-apigee-runtime-emea-cs-hybri-84-2bb37757
+      zones/asia-east1-a/networkEndpointGroups/k8s1-7c3e1506-apig-mci-apigee-runtime-emea-cs-hybri-84-627b0d18
+      zones/asia-east1-b/networkEndpointGroups/k8s1-7c3e1506-apig-mci-apigee-runtime-emea-cs-hybri-84-627b0d18
+      zones/asia-east1-c/networkEndpointGroups/k8s1-7c3e1506-apig-mci-apigee-runtime-emea-cs-hybri-84-627b0d18
+    Target Proxies:
+      mci-2dy6qj-apigee-apigee-hybrid-mci
+      mci-2dy6qj-apigee-apigee-hybrid-mci
+    URL Map:  mci-2dy6qj-apigee-apigee-hybrid-mci
+  VIP:        35.190.60.112
+Events:       
+...
+```
+?. Backend services
+```
+gcloud compute backend-services list
+```
+
+?. Network Endpoint Groups
+```
+gcloud compute network-endpoint-groups list
+```
+
+
+
+
+
 ---
 
-> NOTES: 
+> **NOTES:**
 > * Have some patience. It takes minutes (5-7) for mcs/mci/bec objects to be created and become eventually consistent across regions. It happens... Eventually
 > * Current BEC manifest uses /ping proxy as the healthcheck. This is a temporary hack until IaF will add support for TCP probes (end-of-April). Right now you can use any existing http/https probes. 
 > * As of now, your mcs/mci/bec object need to be located in the same namespace as the pods you're exposing. 
 
-REFERENCES:
+**REFERENCES:**
 
 * Anycast introduction
 <https://www.usenix.org/legacy/events/lisa10/tech/full_papers/Weiden.pdf>
