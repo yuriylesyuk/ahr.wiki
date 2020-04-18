@@ -77,7 +77,7 @@ gcloud iam service-accounts keys create $GKEHUB_SA --iam-account=$GKEHUB_SA_ID -
 Each cluster must be registered as a member of a Hub.
 
 ?. Find the URIs for your clusters
-```
+```sh
 gcloud container clusters list --uri
 export CLUSTER_URI=$(gcloud container clusters list --uri --filter="name=$CLUSTER")
 export DC1_CLUSTER_URI=https://container.googleapis.com/v1/projects/emea-cs-hybrid-demo6/zones/us-east1-b/clusters/dc1-cluster
@@ -87,7 +87,7 @@ export DC2_CLUSTER_URI=https://container.googleapis.com/v1/projects/emea-cs-hybr
 
 ?. Register the dc1-cluster
 
-```
+```sh
 # dc1-cluster
 (
 export CLUSTER=dc1-cluster
@@ -98,7 +98,7 @@ gcloud container hub memberships register $CLUSTER --project=$PROJECT --gke-uri=
 ```
 
 ?. Register the dc2-cluster
-```
+```sh
 # dc2-cluster
 (
 export CLUSTER=dc2-cluster
@@ -110,7 +110,7 @@ gcloud container hub memberships register $CLUSTER --project=$PROJECT --gke-uri=
 
 
 ?. Verify membership list
-```
+```sh
 gcloud container hub memberships list
 
 NAME         EXTERNAL_ID
@@ -171,7 +171,7 @@ Created [https://www.googleapis.com/compute/v1/projects/emea-cs-hybrid-demo6/glo
 ```
 
 ?. Verify status of the IP address
-```
+```sh
 gcloud compute addresses describe apigee-mci  --global
 
 **address: 35.190.60.112**
@@ -234,18 +234,26 @@ EOT
 ```
 
 ?. Apply manifest
-```
+```sh
 kubectl apply -f apigee-mcs.yaml
 ```
 
 ?. Verify mcs
 The derived Service resource created by MCS are of Headless type. Therefore, None is an expected value of the ClusterIP property.
 
+```
+kubectl get svc
+
+NAME                                                            TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)             AGE
+...
+mci-apigee-runtime-emea-cs-hybrid-demo6--svc-ybxkj03wo8mpnbtu   ClusterIP   None          <none>        8443/TCP            5d2h
+```
+
 
 ### BackendConfig object
 
 ?. Define Manifest
-```
+```sh
 cat <<EOT > apigee-bec.yaml
 apiVersion: cloud.google.com/v1beta1
 kind: BackendConfig
@@ -269,7 +277,6 @@ EOT
 kubectl apply -f apigee-mcs.yaml
 ```
 
-?. TODO: verify
 
 
 ## MultiClusterIngress
@@ -310,7 +317,7 @@ kubectl -n apigee-mci describe mci apigee-hybrid-mci
 
 # Test requests originated from Different Regions
 
-?. TODO:
+?. Execute curl request to /ping API
 
 ```
 export RUNTIME_HOST_ALIAS=mc-demo6-test.hybrid-apigee.net
@@ -339,7 +346,7 @@ curl --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" https://$RUNTIME_HOST_ALIAS
 
 It helps to be able to identify manifests and devived resources to investigate and diagnose potential problems.
 
-[[images/ifa-mcs/mci-bec.png|width=700px]]
+[[images/ifa-mcs-mci-bec.png|width=700px]]
 
 ?. MultiClusterService events
 
