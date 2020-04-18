@@ -8,12 +8,12 @@
 
 ### Scenarios
   * [Detailed Getting Started yada-yada](Detailed-Getting-Started-yada-yada)
-  * [Single-Zone cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
-  * [Multi-Zone cluster, Large footprint](Multi-Zone-cluster,-Large-footprint)
-  * [Dual DC cluster, Large footprint](Dual-DC-cluster,-Large-footprint)
-    * [Create Clusters](Dual-DC-cluster,-Large-footprint#create-clusters)
-    * [Cassandra](Dual-DC-cluster,-Large-footprint#cassandra-ring) 
-    * [Runtimes](Dual-DC-cluster,-Large-footprint#create-runtimes) 
+  * [Single-Zone Cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
+  * [Multi-Zone Cluster, Large footprint](Multi-Zone-Cluster,-Large-footprint)
+  * [Multi-Region Cluster, Large footprint](Multi-Region-Cluster,-Large-footprint)
+    * [Create Clusters](Multi-Region-Cluster,-Large-footprint#create-clusters)
+    * [Cassandra](Multi-Region-Cluster,-Large-footprint#cassandra-ring) 
+    * [Runtimes](Multi-Region-Cluster,-Large-footprint#create-runtimes) 
     * [[images/ico-new.png|width=30px]] [Ingress for Anthos](ingress-for-anthos)
     * [API Ingress Troubleshooting](API-Ingress-Troubleshooting)
   * [[images/ico-new.png|width=30px]] [Performance Testing: distGatling](Performance-Testing--distGatling)

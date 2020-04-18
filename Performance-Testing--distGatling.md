@@ -1,7 +1,7 @@
 # Performance Testing Using Distributed Gatling
 
 
-The goal of this module is to set up a performance test rig with a Dual DC Hybrid installation and **distGatling** <https://github.com/Abiy/distGatling>project.
+The goal of this module is to set up a performance test rig with a Multi-Region Hybrid installation and **distGatling** <https://github.com/Abiy/distGatling>project.
 
 The test we are going to run will be to achive 600TPS peak load while generating traffic from 3 different regions and observing traffic flow based on geographic proximity.
 

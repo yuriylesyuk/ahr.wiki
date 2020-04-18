@@ -5,7 +5,7 @@ The main tasks to create a dual data centre are:
 
 - Plan your cluster, hybrid topology layout, and required infrastructure components;
 - Create clusters;
-- Create multi-DC Cassandra ring;
+- Create multi-Region Cassandra ring;
 - Install Runtimes in each data centre;
 - Configure GTM.
 
@@ -58,7 +58,7 @@ mkdir -p $HYBRID_HOME
 ```
 
 
-?. Copy examples of dual dc environment variable files.
+?. Copy examples of mult-region environment variable files.
 
 ```
 cp $AHR_HOME/examples/dc-all.sh $HYBRID_HOME
@@ -543,7 +543,7 @@ ahr-runtime-ctl apigeectl wait-for-ready apply -f $RUNTIME_CONFIG
 ## TODO: GTM section.
 
 
-# Delete Dual DC Cluster
+# Delete Multi Region Cluster
 ## TODO: add others 
 
 [ ] clear setsync

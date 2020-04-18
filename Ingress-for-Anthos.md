@@ -1,1 +1,1 @@
-Dual-Region: Ingress for Anthos
+Multi-Region: Ingress for Anthos

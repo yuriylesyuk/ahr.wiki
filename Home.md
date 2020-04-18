@@ -5,7 +5,7 @@
 The current goal is to 
 
 - do a couple of structural refactorings and stabilze ahr-*-ctl interfaces;
-- then proof-read and fine-tune dual-dc instructions;
+- then proof-read and fine-tune multi-region instructions;
 - then refactor singe-zone and multi-zone to the latest command syntax.
 
 ---

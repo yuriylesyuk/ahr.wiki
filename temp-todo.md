@@ -28,8 +28,11 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 
 [ ] ahr-runtime-ctl -> wait-for-ready; rm install;
-> [ ] dual dc refactor
+> [-] dual dc --> multi-region refactor
 
+>     [x] dual dc --> multi-region refactor [wiki]
+
+>     [-] dual dc --> multi-region refactor [code/config files]
 
 [x] CLUSTER_CONFIG_FILE-->CLUSTER_CONFIG
 
