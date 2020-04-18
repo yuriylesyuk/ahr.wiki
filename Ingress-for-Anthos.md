@@ -332,11 +332,17 @@ curl --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" https://$RUNTIME_HOST_ALIAS
 
 ```
 
+?. Trace view of the request above
 [[images/ifa-curl-request.png|width=700px]]
 
+---
 
 > NOTES: 
 > * Have some patience. It takes minutes (5-7) for mcs/mci/bec objects to be created and become eventually consistent across regions. It happens... Eventually
 > * Current BEC manifest uses /ping proxy as the healthcheck. This is a temporary hack until IaF will add support for TCP probes (end-of-April). Right now you can use any existing http/https probes. 
 > * As of now, your mcs/mci/bec object need to be located in the same namespace as the pods you're exposing. 
 
+REFERENCES:
+
+* Anycast introduction
+<https://www.usenix.org/legacy/events/lisa10/tech/full_papers/Weiden.pdf>
