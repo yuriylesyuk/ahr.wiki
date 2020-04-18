@@ -1,4 +1,4 @@
-**STATUS:** Draft; **TASK:** normalize to the AHR-* convensions;
+**STATUS:** Draft; **TASK:** normalize to the AHR-* conventions;
 
 # Multi-Region: Ingress for Anthos
 
