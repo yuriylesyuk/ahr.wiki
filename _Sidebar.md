@@ -14,6 +14,7 @@
     * [Create Clusters](Dual-DC-cluster,-Large-footprint#create-clusters)
     * [Cassandra](Dual-DC-cluster,-Large-footprint#cassandra-ring) 
     * [Runtimes](Dual-DC-cluster,-Large-footprint#create-runtimes) 
+    * [Ingress for Anthos](ingress-for-anthos)
     * [API Ingress Troubleshooting](API-Ingress-Troubleshooting)
   * [[images/ico-new.png|width=30px]] [Performance Testing: distGatling](Performance-Testing--distGatling)
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
