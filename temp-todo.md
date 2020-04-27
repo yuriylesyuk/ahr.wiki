@@ -7,6 +7,8 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 # TODO:
 
+[ ] refactor /default --> $NETWORK
+
 [ ] private cluster
 
 [ ] add 1.2; swap 1.1.x <--> 1.2
