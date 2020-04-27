@@ -7,7 +7,7 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 # TODO:
 
-[ ] refactor /default --> $NETWORK
+[x] refactor /default --> $NETWORK
 
 [ ] private cluster
 
