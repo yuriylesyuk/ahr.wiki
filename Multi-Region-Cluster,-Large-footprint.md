@@ -249,6 +249,12 @@ To setup Cassandra Ring, we follow those steps:
 * Change seed host in DC2 back to its local cluster
 * Reconfigure replication and rebuild nodes
 
+This time, we will execute manual steps from the official documentation. Besides being error-prone, these steps are also harder to automate for CI/CD inclusion. ahr-cs-ctl solves this problem. Ahr includes ahr-cs-ctl command, which converts those steps into three actions:
+```
+ahr-cs-ctl keyspaces-list
+ahr-cs-ctl keyspaces-expand
+ahr-cs-ctl nodetool <args>
+```
 
 ?. Install Cassandra in dc1
 
@@ -425,8 +431,10 @@ cqlsh apigee-cassandra-0.apigee-cassandra.apigee.svc.cluster.local -u ddl_user -
 # Password: iloveapis123
 ```
 ?. At the cqlsh prompt, run following coomands to change replication and check state of before and after.
-Replace a project id in the keyspace name to yours.
 
+> **NOTE:** Please note, that a keyspace name contains a project id with dashes transcribed to underscores. As we execute cql statements in the cqlsh, we cannot use shell environment expansion. Replace a project id in the keyspace name to yours manually.
+>
+> Example, for `kvm_$PROJECT_hybrid`, for `emea-cs-hybrid-demo6` project, use `kms_emea_cs_hybrid_demo6_hybrid`
 ```
 SELECT * from system_schema.keyspaces;
 
