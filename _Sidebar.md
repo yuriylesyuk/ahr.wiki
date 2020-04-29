@@ -16,6 +16,7 @@
     * [Runtimes](Multi-Region-Cluster,-Large-footprint#create-runtimes) 
     * [[images/ico-new.png|width=30px]] [Ingress for Anthos](ingress-for-anthos)
     * [API Ingress Troubleshooting](API-Ingress-Troubleshooting)
+  * [Private Cluster](Private-Cluster)
   * [[images/ico-new.png|width=30px]] [Performance Testing: distGatling](Performance-Testing--distGatling)
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
 
