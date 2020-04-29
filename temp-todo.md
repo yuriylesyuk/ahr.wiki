@@ -9,6 +9,8 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 [x] refactor /default --> $NETWORK
 
+[ ] ahr user guide: usability, autocomplete
+
 [ ] private cluster
 
 [ ] add 1.2; swap 1.1.x <--> 1.2
