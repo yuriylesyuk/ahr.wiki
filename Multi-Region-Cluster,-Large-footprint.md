@@ -424,7 +424,7 @@ kubectl run -i --tty --restart=Never --rm --image google/apigee-hybrid-cassandra
 cqlsh apigee-cassandra-0.apigee-cassandra.apigee.svc.cluster.local -u ddl_user --ssl
 # Password: iloveapis123
 ```
-?. At the cqlsh prompt, run following coomands to change replication and check state of before and after.
+?. At the cqlsh prompt, run following commands to change replication and check state of before and after.
 Replace a project id in the keyspace name to yours.
 
 ```
