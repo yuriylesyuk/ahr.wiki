@@ -1,9 +1,11 @@
 # Apigee Hybrid in Private Cluster
 
 
-Execution environment(s): **Vanilla GCP Project**; **Qwiklabs**
+Execution environment(s): 
+- **Vanilla GCP Project**; 
+- **Qwiklabs**
 
-> > Status: Draft2/3
+> > Status: Working Draft2/3
 > > 
 > > TODO: 
 > > * [ ] Certificates
