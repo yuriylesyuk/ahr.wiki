@@ -38,7 +38,7 @@
 > ```
 
 
-## Enable APIs: gkelib and multiclusteringress
+## Enable APIs: gkehub and multiclusteringress
 
 
 ?. Verify gkehub API status
