@@ -291,7 +291,7 @@ echo $ORG
 
 ?. Validate Hybrid Organization status
 ```
-ahr-runtime-ctl config
+ahr-runtime-ctl org-config
 ```
 Identify values for name, analyticsRegion, features.hybrid.enabled property.
 ```
@@ -447,7 +447,7 @@ ahr-runtime-ctl setproperty features.mart.apigee.connect.enabled true
 ```
 ?. Verify configuration
 ```
-ahr-runtime-ctl config
+ahr-runtime-ctl org-config
 ```
 
 

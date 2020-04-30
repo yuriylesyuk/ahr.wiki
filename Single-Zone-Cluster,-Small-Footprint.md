@@ -126,7 +126,7 @@ ahr-runtime-ctl setproperty features.mart.apigee.connect.enabled true
 
 ## Verify Hybrid Control Plane Configuration
 ```
-ahr-runtime-ctl config
+ahr-runtime-ctl org-config
 ```
 
 ## Install Hybrid runtime components
