@@ -6,6 +6,9 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 
 # TODO:
+
+[ ] ahr-verify --> ahr-verify-ctl
+
 [ ] refactor: ahr-runtime-ctl config --> ahr-runtime-ctl org-config
 
 [x] refactor /default --> $NETWORK
