@@ -8,6 +8,12 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 # TODO:
 [x] refactor: ahr-runtime-ctl config --> ahr-runtime-ctl org-config
 
+[ ] concepts: templating for cluster and runtime
+
+[ ] ahr-verify --> ahr-verify-ctl
+
+[ ] refactor: ahr-runtime-ctl config --> ahr-runtime-ctl org-config
+
 [x] refactor /default --> $NETWORK
 
 [ ] ahr user guide: usability, autocomplete
