@@ -5,6 +5,7 @@
   * Variables REF
   * Functions REF
   * Idioms
+  * Templating
 
 ### Scenarios
   * [Detailed Getting Started yada-yada](Detailed-Getting-Started-yada-yada)
