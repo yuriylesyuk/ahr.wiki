@@ -1,4 +1,4 @@
-# AHR User Manual
+# AHR User Guide
 
 
 # 'Bootstrap' Environment Variables
@@ -12,7 +12,7 @@
 * KUBECONFIG -config file that kubectl uses to hold cluster credentials configuration
 
 
-# Library functions
+# Functions
 
 `bin/ahr-lib.sh` contains source-able collection of useful bash functions.  Every ahr-*-ctl scripts sources it at the beginning of its execution. However, you can source it into your shell environment.
 ```
@@ -41,7 +41,8 @@ k get pods apigee-cassandra-0 -o yaml | vaml
 export PASSWORD=$(get_password)
 ```
 
-# Idioms: Ad-hoc cluster delete with subshell
+# Idioms
+## Idioms: Ad-hoc cluster delete with subshell
 ```
 (CLUSTER=emea-cs-hybrid-demo6-cluster; CLUSTER_ZONE=europe-west1-b; ahr-cluster-ctl delete)
 ```
