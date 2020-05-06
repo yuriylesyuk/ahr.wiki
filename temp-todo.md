@@ -9,11 +9,11 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 ## THEME: Code and Doc Quality 2020w19
 
-[ ] ahr user guide: usability, autocomplete
+[x] ahr user guide: usability, autocomplete
 
 [ ] UG: concepts: templating for cluster and runtime
 
-[ ] UG: add doco: ahr user guide: Idiom: use code as doco directly and with bash -x
+[x] UG: add doco: ahr user guide: Idiom: use code as doco directly and with bash -x
 
 [ ] UG: Variables
 
