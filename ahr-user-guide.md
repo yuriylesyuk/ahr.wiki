@@ -152,7 +152,7 @@ curl -X POST -H "Authorization: Bearer $(token)" -H "Content-Type:application/js
 ### Bash Tracing output with -x
 To troubleshoot ahr-*-ctl execution, we can prepend ahr command with `bash -z ` prefix. This way we can see bash tracing output for the executed script.
 
-?. Exectute ahr action in a tracing mode
+?. Execute ahr action in a tracing mode
 ```
 bash -x ahr-runtime-ctl org-config
 + set -e
@@ -164,11 +164,7 @@ bash -x ahr-runtime-ctl org-config
 + ACTION=org-config
 + '[' get == org-config ']'
 + '[' apigeectl == org-config ']'
-+ '[' setproperty == org-config ']'
-+ '[' home == org-config ']'
-+ '[' template == org-config ']'
-+ '[' setsync == org-config ']'
-+ '[' delete == org-config ']'
+...
 + '[' org-config == org-config ']'
 + check_envvars ORG
 + local varlist=ORG
