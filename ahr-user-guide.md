@@ -11,6 +11,13 @@
 
 * KUBECONFIG -config file that kubectl uses to hold cluster credentials configuration
 
+# Autocomplete
+
+Staying in the flow is important. One of the usability aspects, autocomplete functionality facilitate it. 
+
+ahr implements bash autocompletion. Two files, `ahr-completion.bash` and `apigeectl-completion.bash` are provided in the `$AHR_HOME/bin` directory. They are sourced via `$AHR_HOME/bin/ahr-env`. 
+
+In addition, `$AHR_HOME/bin/ahr-env` scripts configures `kubectl` completion and aliases it to `k`.
 
 # Functions
 
