@@ -6,39 +6,53 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 
 # TODO:
-[x] refactor: ahr-runtime-ctl config --> ahr-runtime-ctl org-config
 
-[ ] concepts: templating for cluster and runtime
-
-[ ] ahr-verify --> ahr-verify-ctl
-
-[ ] refactor: ahr-runtime-ctl config --> ahr-runtime-ctl org-config
-
-[x] refactor /default --> $NETWORK
+## THEME: Code and Doc Quality 2020w19
 
 [ ] ahr user guide: usability, autocomplete
 
-[ ] private cluster
+[ ] UG: concepts: templating for cluster and runtime
+
+[ ] UG: add doco: ahr user guide: Idiom: use code as doco directly and with bash -x
+
+[ ] UG: Variables
+
+[ ] REFACTOR: ahr-verify-ctl: across use cases
+
+## THEME: sizing
+
+[ ] ahr runtime: sizing requested; available;
+
+[ ] CASSANDRA_STORAGE_CAPACITY=15Gi :: Verify if node storage cap fits 
+
+## THEME: backlog
+
+[x] refactor: ahr-runtime-ctl config --> ahr-runtime-ctl org-config
+
+[x] ahr-verify --> ahr-verify-ctl
+
+[x] refactor: ahr-runtime-ctl config --> ahr-runtime-ctl org-config
+
+[x] refactor /default --> $NETWORK
+
+[x] private cluster 1/4
 
 [ ] add 1.2; swap 1.1.x <--> 1.2
 
-[ ] add create ORG
+[x] add create ORG
 
-[ ] add doco: ahr user guide: Idiom: use code as doco directly and with bash -x
-
-[ ] ahr-verify qualifies to ahr-verify-ctl; break down on operations;
+[x] ahr-verify qualifies to ahr-verify-ctl; break down on operations;
 
 [ ] ahr-verify-ctl apis +enable if not flag
 
 
-[ ] ahr runtime: sizing requested; available;
 
 
 [ ]  curl -k https://localhost:8843/v1/classification/tree
 
 
 
-[ ] ahr-runtime-ctl -> wait-for-ready; rm install;
+[x] ahr-runtime-ctl -> wait-for-ready; rm install;
 > [-] dual dc --> multi-region refactor
 
 >     [x] dual dc --> multi-region refactor [wiki]
@@ -54,8 +68,6 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 [x] WIP (yl): HYBRID_CONFIG_FILE-->RUNTIME_CONFIG
 
 [x] dc-all as common to dc#
-
-[ ] CASSANDRA_STORAGE_CAPACITY=15Gi :: Verify if node storage cap fits 
 
 [ ] ahr-runtime-ctl home --> ahr-runtime-ctl env
 
