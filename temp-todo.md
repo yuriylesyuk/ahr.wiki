@@ -14,6 +14,7 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 [ ] Automated Perf Test full e2e CI/CD setup
 
+[ ] Ops Manual bits and pieces: reaper, sec/audit...
 
 ## THEME: Code and Doc Quality 2020w19
 
