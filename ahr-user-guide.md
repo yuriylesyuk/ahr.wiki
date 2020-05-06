@@ -99,6 +99,9 @@ Sync Authorization:
 
 There are different ways to glimpse under the hood of ahr-*-ctl code.
 
+
+## Acton implementation
+
 If you want to re-use commands that ahr uses, look at the source code. It is copy-paste friendly. 
 
 For `org-runtime-ctl org-config command, we need to open the $AHR_HOME/bin/ahr-runtime-ctl file and search for "org-config" == "$ACTION"
@@ -112,7 +115,7 @@ less $AHR_HOME/bin/ahr-runtime-ctl
 /"org-config"
 ```
 
-The action implementation.
+?. Look around the action implementation
 ```
 elif [ "org-config" == "$ACTION" ]; then
 
@@ -130,15 +133,77 @@ curl -X POST -H "Authorization: Bearer $(token)" -H "Content-Type:application/js
 echo $ORG
 ```
 ?. Verify that token ahr bash function is available. 
-Two points to 
+```
+echo $(token)
 
+ya29.a0Ae4lvC0YyJtbd6y_...ip_0VOw9Z3FfQ
+```
+?. Copy-and-paste to execute the curl command directly
+```
+curl -X POST -H "Authorization: Bearer $(token)" -H "Content-Type:application/json" "https://apigee.googleapis.com/v1/organizations/$ORG:getSyncAuthorization"
+{
+  "identities": [
+    "serviceAccount:apigee-synchronizer@emea-cs-hybrid-demo6.iam.gserviceaccount.com"
+  ],
+  "etag": "BwWhZdJXjh4="
+}
+```
 
-WIP: xxxxxxx
----
+### Bash Tracing output with -x
+To troubleshoot ahr-*-ctl execution, we can prepend ahr command with `bash -z ` prefix. This way we can see bash tracing output for the executed script.
 
-
- Directly and with bash -x
-
+?. Exectute ahr action in a tracing mode
+```
+bash -x ahr-runtime-ctl org-config
++ set -e
++++ dirname ahr-runtime-ctl
+++ cd .
+++ pwd
++ BASEDIR=/home/yuriyl/apigee-hybrid/ahr/bin
++ . /home/yuriyl/apigee-hybrid/ahr/bin/ahr-lib.sh
++ ACTION=org-config
++ '[' get == org-config ']'
++ '[' apigeectl == org-config ']'
++ '[' setproperty == org-config ']'
++ '[' home == org-config ']'
++ '[' template == org-config ']'
++ '[' setsync == org-config ']'
++ '[' delete == org-config ']'
++ '[' org-config == org-config ']'
++ check_envvars ORG
++ local varlist=ORG
++ local varsnotset=F
++ for v in $varlist
++ '[' -z emea-cs-hybrid-demo6 ']'
++ '[' F = T ']'
++ echo 'Hybrid Organization emea-cs-hybrid-demo6  properties:'
+Hybrid Organization emea-cs-hybrid-demo6  properties:
+++ token
++++ grep access_token
++++ gcloud config config-helper --force-auth-refresh
++++ grep -o -E '[^ ]+$'
+++ echo -n ya29.a0Ae4...2aF2GZnyg
++ curl -H 'Authorization: Bearer ya29.a0Ae4...2aF2GZnyg' -H Content-Type:application/json https://apigee.googleapis.com/v1/organizations/emea-cs-hybrid-demo6
+{
+  "name": "emea-cs-hybrid-demo6",
+  "createdAt": "1569264223187",
+<snap-snap>
+}
++ echo 'Sync Authorization:'
+Sync Authorization:
+++ token
++++ grep access_token
++++ grep -o -E '[^ ]+$'
++++ gcloud config config-helper --force-auth-refresh
+++ echo -n ya29.a0Ae4...2aF2GZnyg
++ curl -X POST -H 'Authorization: Bearer ya29.a0Ae4...2aF2GZnyg' -H Content-Type:application/json https://apigee.googleapis.com/v1/organizations/emea-cs-hybrid-demo6:getSyncAuthorization
+{
+  "identities": [
+    "serviceAccount:apigee-synchronizer@emea-cs-hybrid-demo6.iam.gserviceaccount.com"
+  ],
+  "etag": "BwWhZdJXjh4="
+}
+```
 
 ## Idioms: Ad-hoc cluster delete with subshell
 ```
