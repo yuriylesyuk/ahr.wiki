@@ -7,6 +7,14 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 # TODO:
 
+## Coming Soon:
+[ ] mTLS
+
+[ ] Private Cloud sequel
+
+[ ] Automated Perf Test full e2e CI/CD setup
+
+
 ## THEME: Code and Doc Quality 2020w19
 
 [x] ahr user guide: usability, autocomplete
