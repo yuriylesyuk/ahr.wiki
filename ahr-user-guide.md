@@ -100,7 +100,7 @@ Sync Authorization:
 There are different ways to glimpse under the hood of ahr-*-ctl code.
 
 
-## Acton implementation
+## Action implementation
 
 If you want to re-use commands that ahr uses, look at the source code. It is copy-paste friendly. 
 
