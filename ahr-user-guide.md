@@ -49,6 +49,97 @@ export PASSWORD=$(get_password)
 ```
 
 # Idioms
+
+## Idiom: Using code as documentation
+
+Usually, you just run a command with an action. Job done.
+
+Sometime, you need to experiment, investigate, extend the tool or [it happans too] fix the bug.
+
+The `ahr-runtime-ctl org-config` command provides you with current property values of your Hybrid organisation. 
+```
+ahr-runtime-ctl org-config
+
+Hybrid Organization emea-cs-hybrid-demo6  properties:
+{
+  "name": "emea-cs-hybrid-demo6",
+  "createdAt": "1569264223187",
+  "lastModifiedAt": "1584993859021",
+  "environments": [
+    "test"
+  ],
+  "properties": {
+    "property": [
+      {
+        "name": "features.hybrid.enabled",
+        "value": "true"
+      },
+      {
+        "name": "features.mart.apigee.connect.enabled",
+        "value": "true"
+      },
+      {
+        "name": "features.mart.server.endpoint",
+        "value": "emea-cs-hybrid-demo6-mart.hybrid-apigee.net"
+      }
+    ]
+  },
+  "analyticsRegion": "europe-west1",
+  "runtimeType": "HYBRID",
+  "subscriptionType": "PAID"
+}
+Sync Authorization:
+{
+  "identities": [
+    "serviceAccount:apigee-synchronizer@emea-cs-hybrid-demo6.iam.gserviceaccount.com"
+  ],
+  "etag": "BwWhZdJXjh4="
+}
+```
+
+There are different ways to glimpse under the hood of ahr-*-ctl code.
+
+If you want to re-use commands that ahr uses, look at the source code. It is copy-paste friendly. 
+
+For `org-runtime-ctl org-config command, we need to open the $AHR_HOME/bin/ahr-runtime-ctl file and search for "org-config" == "$ACTION"
+
+?. Open the source file
+```
+less $AHR_HOME/bin/ahr-runtime-ctl
+```
+?. Enter the search regex
+```
+/"org-config"
+```
+
+The action implementation.
+```
+elif [ "org-config" == "$ACTION" ]; then
+
+    check_envvars "ORG"
+
+echo "Hybrid Organization $ORG  properties:"
+curl -H "Authorization: Bearer $(token)" -H "Content-Type:application/json" "https://apigee.googleapis.com/v1/organizations/$ORG"
+
+echo "Sync Authorization:"
+curl -X POST -H "Authorization: Bearer $(token)" -H "Content-Type:application/json" "https://apigee.googleapis.com/v1/organizations/$ORG:getSyncAuthorization"
+#-----------------------------------------------------------------------
+```
+?. Check that the required ORG environment variable is set:
+```
+echo $ORG
+```
+?. Verify that token ahr bash function is available. 
+Two points to 
+
+
+WIP: xxxxxxx
+---
+
+
+ Directly and with bash -x
+
+
 ## Idioms: Ad-hoc cluster delete with subshell
 ```
 (CLUSTER=emea-cs-hybrid-demo6-cluster; CLUSTER_ZONE=europe-west1-b; ahr-cluster-ctl delete)
