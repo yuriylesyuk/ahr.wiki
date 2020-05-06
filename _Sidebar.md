@@ -1,11 +1,11 @@
 ## [ [[images/ahr-logo.png|width=30px|alt=AHR Logo]] AHR-*-CTL ](Home)
   * [Temp: TODO](temp-todo)
 
-[How to use AHR](how-to-use-ahr)
-  * Variables REF
-  * Functions REF
-  * Idioms
-  * Templating
+[AHR: User Guide](ahr-user-guide)
+  * [Variables REF](ahr-user-guide#variables)
+  * [Functions REF](ahr-user-guide#functions)
+  * [Idioms](ahr-user-guide#idioms)
+  * [Templating](ahr-user-guide#templating)
 
 ### Scenarios
   * [Detailed Getting Started yada-yada](Detailed-Getting-Started-yada-yada)
