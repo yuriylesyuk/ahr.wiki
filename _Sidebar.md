@@ -3,6 +3,7 @@
 
 [AHR: User Guide](ahr-user-guide)
   * [Variables REF](ahr-user-guide#variables)
+  * [Autocomplete](ahr-user-guide#autocomplete)
   * [Functions REF](ahr-user-guide#functions)
   * [Idioms](ahr-user-guide#idioms)
   * [Templating](ahr-user-guide#templating)
