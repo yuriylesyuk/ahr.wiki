@@ -19,6 +19,11 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 [ ] REFACTOR: ahr-verify-ctl: across use cases
 
+## THEME: Verify (static and/or dynamic)
+
+[ ] spike: collect potential use cases (trawl through the tickets and rooms
+
+
 ## THEME: sizing
 
 [ ] ahr runtime: sizing requested; available;
