@@ -432,7 +432,8 @@ cqlsh apigee-cassandra-0.apigee-cassandra.apigee.svc.cluster.local -u ddl_user -
 ```
 ?. At the cqlsh prompt, run following commands to change replication and check state of before and after.
 Replace a project id in the keyspace name to yours.
-```
+
+
 > **NOTE:** Please note, that a keyspace name contains a project id with dashes transcribed to underscores. As we execute cql statements in the cqlsh, we cannot use shell environment expansion. Replace a project id in the keyspace name to yours manually.
 >
 > Example, for `kvm_$PROJECT_hybrid`, for `emea-cs-hybrid-demo6` project, use `kms_emea_cs_hybrid_demo6_hybrid`
@@ -555,6 +556,7 @@ ahr-runtime-ctl apigeectl wait-for-ready apply -f $RUNTIME_CONFIG
 # Delete Multi Region Cluster
 ## TODO: add others 
 
+```
 [ ] clear setsync
 [ ] remove SAs
 [ ] delete clusters
@@ -569,6 +571,7 @@ source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh
 source <(ahr-runtime-ctl home)
 ahr-cluster-ctl delete
 )
+```
 
 
 
