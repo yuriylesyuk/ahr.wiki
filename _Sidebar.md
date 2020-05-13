@@ -21,6 +21,7 @@
   * [[images/ico-wip.png|width=30px]] [Private Cluster](Private-Cluster)
   * [[images/ico-new.png|width=30px]] [Performance Testing: distGatling](Performance-Testing--distGatling)
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
+  * [[images/ico-new.png|width=30px]] [Hybrid mTLS Ingress](Hybrid-mTLS-Ingress)
 
 ### Troubleshooting Flows
   * [Synchronizer: re-create with different id](Synchronizer-re-create-with-different-id)
