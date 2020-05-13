@@ -1,5 +1,7 @@
 # Apigee Hybrid: mTLS Ingress with Self-Signed Certificates
 
+Status: Draft 1/2
+
 > NOTE: Prerequisites: cfssl utility is installed. 
 > How to install cfssl
 > ```
