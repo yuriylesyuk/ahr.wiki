@@ -4,7 +4,7 @@
 
 
 <p style="margin-left: 140px;">
-We don’t rise to the level of our expectations – we fall to the level of our training. 
+<span style="font-style: italic;">We don’t rise to the level of our expectations – we fall to the level of our training. </span>
 -- Archilochus
 </p>
 
