@@ -2,6 +2,12 @@
 [[images/ahr-logo.png|width=140px|alt=AHR Logo]]
 --
 
+
+<p style="margin-left: 140px;">
+We don’t rise to the level of our expectations – we fall to the level of our training. 
+-- Archilochus
+</p>
+
 The current goal is to 
 
 - do a couple of structural refactorings and stabilze ahr-*-ctl interfaces;
