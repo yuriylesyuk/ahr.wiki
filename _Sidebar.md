@@ -25,4 +25,5 @@
 
 ### Troubleshooting Flows
   * [Synchronizer: re-create with different id](Synchronizer-re-create-with-different-id)
+  * [UDCA: permission check](UDCA-permission-check)
   * [Pod-to-pod Connectivity](pod-to-pod-connectivity)
