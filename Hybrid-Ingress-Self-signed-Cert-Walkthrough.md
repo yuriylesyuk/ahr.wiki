@@ -16,3 +16,14 @@ If not configured correctly, your certificate will be rejected. Stackoverflow is
 
 The problem is that nowadays there are some security-related predicates and conditions that need to be satisfied before you can add --cafile option and drop -k option.
 
+## What makes certificate CA Authority-grade
+
+Originally, a simple openssl command was needed to create a certificate you were able to trust and use. As the time goes by, vulnerabilities, computational progress, and security best practices gradually introduce new requirements for a well-defined certificate. It happens in the form of checks that OSs, Browsers, and/or underlying libraries that PKI-related tools are using. If a check failed, the certificate is not accepted as valid.
+
+Only some examples: SANs are mandatory; basicConstrains and keyUsage declarations as appropriate are required. Minimal strength ciphers and key lengths are cryptographic properties that need to be considered. 
+
+
+
+
+
+
