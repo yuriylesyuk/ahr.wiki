@@ -399,7 +399,7 @@ curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$
 
 ### To check curl LibreSSL version
 ```
- curl --version | grep LibreSSL
+curl --version | grep -E 'OpenSSL|LibreSSL'
 ```
 
 ### Generate ca root and leaf certificates separately
