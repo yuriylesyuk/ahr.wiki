@@ -340,25 +340,15 @@ data:
 ---                                                                                                                                                               
 {{- end }} 
 ```
+## Recreate tls secret
 
+> **NOTE:** We are using SDS/credentialName to provide zero downtime for certificate rotation.
 
-TODO: but verify https://github.com/kubernetes-retired/contrib/issues/1396#issuecomment-255480373
-We can use the command to replicate same output
-
-TODO: add secret side-swap for a live certificate
 ```
+kubectl -n istio-system delete secret $ORG-$ENV-certs
 
-
-kubectl -n istio-system create secret tls $ORG-$ENV-certs --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT --dry-run=client -o yaml | kubectl apply -f -
+kubectl -n istio-system create secret tls $ORG-$ENV-certs --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT
 ```
-
-
-
-
-
-
-
-
 
 ## Curl request with --cafile option
 
@@ -367,8 +357,21 @@ curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$
 
 ```
 
+Tips:
 
+To check curl LibreSSL version
+```
+ curl --version | grep LibreSSL
+```
 
+Generate ca root and leaf certificates separately
+
+https://istio.io/docs/tasks/traffic-management/ingress/secure-ingress/#generate-client-and-server-certificates-and-keys
+
+For kubectl ad-hoc commands, use `--dry-run=client -o yaml` to capture a manifest output. Use `| kubectl apply -f -` to pipe it to apply.
+
+References:
+https://istio.io/docs/tasks/traffic-management/ingress/secure-ingress/
 
 
 
