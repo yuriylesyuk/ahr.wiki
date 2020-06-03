@@ -44,13 +44,126 @@ export RUNTIME_SSL_KEY=$HYBRID_HOME/exco-hybrid-key.pem
 gcloud config set project $PROJECT
 ```
 
-## Typical error for a certificate that cannot be trusted
+## Trouble: Typical error for a certificate that cannot be trusted
 ```
+curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+                                                                                   
+* Added api.exco.com:443:35.205.115.132 to DNS cache
+* Hostname api.exco.com was found in DNS cache
+*   Trying 35.205.115.132...
+* TCP_NODELAY set
+* Connected to api.exco.com (35.205.115.132) port 443 (#0)
+* ALPN, offering http/1.1
+* Cipher selection: ALL:!EXPORT:!EXPORT40:!EXPORT56:!aNULL:!LOW:!RC4:@STRENGTH
+* successfully set certificate verify locations:
+*   CAfile: /home/yuriyl/qwiklabs-hybrid-player-envs/apigee-sme-academy-emea-anthos/exco-hybrid-crt.pem
+  CApath: /etc/ssl/certs
 ...
 curl: (60) SSL certificate problem: unable to get local issuer certificate
 More details here: https://curl.haxx.se/docs/sslcerts.html
 ...
 ```
+
+## Capturing Certificate
+
+We now can save the certificate we want to look closer at using openssl s_client command.
+```
+openssl s_client -showcerts -connect $RUNTIME_IP:443 -servername $RUNTIME_HOST_ALIAS
+
+CONNECTED(00000003)
+depth=0 CN = api.exco.com
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 CN = api.exco.com
+verify error:num=21:unable to verify the first certificate
+verify return:1
+---
+Certificate chain
+ 0 s:/CN=api.exco.com
+   i:/CN=api.exco.com
+-----BEGIN CERTIFICATE-----
+MIIC7jCCAdagAwIBAgIJAOrQpN22klnHMA0GCSqGSIb3DQEBCwUAMBcxFTATBgNV
+BAMMDGFwaS5leGNvLmNvbTAeFw0yMDA1MjcxMjExNDdaFw0yMDA2MjYxMjExNDda
+MBcxFTATBgNVBAMMDGFwaS5leGNvLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEP
+ADCCAQoCggEBALMUfQw4LfOPNX0sNEgVOUUOOSp87ZMOx/O4CuwCFlLMYJz65YP/
+FiIzIdQYKjZz5sBkDZln+3hsGevQYs86AA+HyPwTrJh77wo96MTnGMWZEtSRgkzw
+Y8NkLKGARTX42pccAh0fSjTRYD67XCbW8krCS3jzEqWjKZCgmRSUTjq5N4VPoun6
+sa0cHVukDkkphl/uLm2TIh+jJWij21v4GrKu6nGfnGffoxYQsvs36fUw2j3e3oXv
+9hG+WEa7sQ0f0GhCsFx9qvDEU2IJPZV6peTME3/Q3hQ24UJoH2TvP2Kq9zELVRXL
+JXmxfK4qkwqt6qpDNa9A89rux2h/iY6MfvMCAwEAAaM9MDswFwYDVR0RBBAwDoIM
+YXBpLmV4Y28uY29tMAsGA1UdDwQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAN
+BgkqhkiG9w0BAQsFAAOCAQEAKnsikR1lxemiodzaxHM8Hpb+QptEM68fZCPJzM3W
+8WDyL+gWEyRF6hnYSs/2d7MV1NODpxlZf/JcZTDHlj7hhnrpccyiTaowkxoykHOM
+00sNlV4xUIb48JzDqokMulxnTlSfR0mNNRZiLZhnkrVxGFIjsh+q+KXrlXe/1laV
+VwyMJb492kVx8Wk0kmIbS4nujIoui9jmMnUp3+r72ee+bT+2H+799hF1AWFttDzC
+2+y6RF7DukYz/c13wAfDh2iH4BvB9JLi/ZR47sVi2SqUca6M/n/BpJO4DwKQrO9U
+4VoYs4OR1fb4MQgXIPbZd+hsNuyzbLzRSciNnby0Uwz+qg==
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=/CN=api.exco.com
+issuer=/CN=api.exco.com
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1244 bytes and written 394 bytes
+Verification error: unable to verify the first certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 2048 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID:
+    Session-ID-ctx:
+    Resumption PSK:
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1591188011
+    Timeout   : 7200 (sec)
+    Verify return code: 21 (unable to verify the first certificate)
+    Extended master secret: no
+    Max Early Data: 0
+---
+```
+
+We can spot same verification error, but a bit better worded:
+```
+Verification error: unable to verify the first certificate
+```
+
+?. Copy and save the certificate in the bad-cert.pem file.
+
+?. Look at the certificate contents
+```
+openssl x509 -in bad-cert.pem -text -noout
+
+                    62:cf:3a:00:0f:87:c8:fc:13:ac:98:7b:ef:0a:3d:
+                    <snip>
+                    7e:f3
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Alternative Name:
+                DNS:api.exco.com
+            X509v3 Key Usage:
+                Digital Signature
+            X509v3 Extended Key Usage:
+                TLS Web Server Authentication
+    Signature Algorithm: sha256WithRSAEncryption
+         2a:7b:22:91:1d:65:c5:e9:a2:a1:dc:da:c4:73:3c:1e:96:fe:
+         <snip>
+         53:0c:fe:aa
+```
+
+We can see that openssl ssl library cannot identify this certificate as CA authority one. There is no CA:TRUE basic constraint.
+
 
 ## Generate Self-signed trustable certificate
 
@@ -109,14 +222,6 @@ Certificate:
 ```
 
 
-## Curl request with --cafile option
-
-```
-curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
-
-```
-
-
 ## Hybrid Runtime Configuration Manifest virtualhost snippet
 
 ```
@@ -133,6 +238,22 @@ virtualhosts:
         - /
         env: $ENV
 ```
+
+
+
+
+
+
+
+
+
+## Curl request with --cafile option
+
+```
+curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+
+```
+
 
 
 
