@@ -239,6 +239,57 @@ virtualhosts:
         env: $ENV
 ```
 
+## apigeectl Generated Istio Manifect
+
+?. Get list of gateways
+```
+kubectl get gw -n apigee
+NAME                                         AGE
+apigee-mart-apigee-sme-academy-emea-anthos   7d
+apigee-sme-academy-emea-anthos-default       7d
+```
+Get details of api endpoint gateway
+```
+kubectl get gw apigee-sme-academy-emea-anthos-default -n apigee -o yaml
+
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  creationTimestamp: "2020-05-27T12:14:45Z"
+  generation: 1
+  name: apigee-sme-academy-emea-anthos-default
+  namespace: apigee
+  ownerReferences:
+  - apiVersion: apigee.cloud.google.com/v1alpha1
+    blockOwnerDeletion: true
+    kind: ApigeeRoute
+    name: apigee-sme-academy-emea-anthos-default
+    uid: a7113466-a013-11ea-a670-42010a84005e
+  resourceVersion: "13019"
+  selfLink: /apis/networking.istio.io/v1alpha3/namespaces/apigee/gateways/apigee-sme-academy-emea-anthos-default
+  uid: a72be4f9-a013-11ea-a670-42010a84005e
+spec:
+  selector:
+    app: istio-ingressgateway
+  servers:
+  - hosts:
+    - api.exco.com
+    port:
+      name: apigee-https-443
+      number: 443
+      protocol: HTTPS
+    tls:
+      credentialName: apigee-sme-academy-emea-anthos-default-certs
+      mode: SIMPLE
+  - hosts:
+    - api.exco.com
+    port:
+      name: apigee-http-80
+      number: 80
+      protocol: HTTP
+    tls:
+      httpsRedirect: true
+```
 
 
 
