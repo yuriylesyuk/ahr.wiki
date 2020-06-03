@@ -27,6 +27,13 @@ Only some examples:
 - Digital signature algorithms selection (RSA vs ECDSA).
 
 
+## Istio Ingress and Gateway object
+
+
+![Istio Ingress and Gateway objects](images/gke-istio-ingress-gateway.png)
+
+
+
 ## Set up environment variables for your project/organization/environment
 ```
 export PROJECT=apigee-sme-academy-emea-anthos
