@@ -12,7 +12,7 @@ If the sentence above sounds like a mouthful and feels complex, that because, wi
 
 In practice, in many cases it makes sense to cut some corners and generate a single self-signed certificate that would be used as both, ca root certificate, and the trust chain.
 
-If not configured correctly, your certificate will be rejected. Stackoverflow is full of [advice to use -k](https://serverfault.com/questions/121768/curl-or-ssl-problems-how-to-solve to 'solve' this problem. Don't! The ignorance is never a good solution, especially in matters of security.
+If not configured correctly, your certificate will be rejected. Stackoverflow is full of [advice to use -k](https://serverfault.com/questions/121768/curl-or-ssl-problems-how-to-solve) to 'solve' this problem. Don't! The ignorance is never a good solution, especially in matters of security.
 
 The problem is that nowadays there are some security-related predicates and conditions that need to be satisfied before you can add --cafile option and drop -k option.
 
