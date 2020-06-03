@@ -200,22 +200,24 @@ Certificate:
     Data:
         Version: 3 (0x2)
         Serial Number:
-            ea:d0:a4:dd:b6:92:59:c7
+            b9:ef:a2:0b:25:c4:b5:bb
         Signature Algorithm: sha256WithRSAEncryption
         Issuer: CN = api.exco.com
         Validity
-            Not Before: May 27 12:11:47 2020 GMT
-            Not After : Jun 26 12:11:47 2020 GMT
+            Not Before: Jun  3 13:47:14 2020 GMT
+            Not After : Jul  3 13:47:14 2020 GMT
         Subject: CN = api.exco.com
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
                 RSA Public-Key: (2048 bit)
-                    39:45:0e:39:2a:7c:ed:93:0e:c7:f3:b8:0a:ec:02:
+                Modulus:
+                    00:bc:4c:83:03:fc:af:31:a9:87:5c:0f:9c:18:50:
                     <snip>
-                    ea:aa:43:35:af:40:f3:da:ee:c7:68:7f:89:8e:8c:
-                    7e:f3
+                    7c:4b
                 Exponent: 65537 (0x10001)
         X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:TRUE, pathlen:1
             X509v3 Subject Alternative Name:
                 DNS:api.exco.com
             X509v3 Key Usage:
@@ -223,9 +225,9 @@ Certificate:
             X509v3 Extended Key Usage:
                 TLS Web Server Authentication
     Signature Algorithm: sha256WithRSAEncryption
-         2a:7b:22:91:1d:65:c5:e9:a2:a1:dc:da:c4:73:3c:1e:96:fe:
+         2d:c4:0b:11:cc:0d:a5:47:11:d2:37:4e:f4:f0:fd:99:3b:74:
          <snip>
-         53:0c:fe:aa
+         8a:38:6b:5e
 ```
 
 
