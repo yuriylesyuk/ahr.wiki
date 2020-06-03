@@ -26,6 +26,32 @@ Only some examples:
 - Minimal strength ciphers and key lengths are cryptographic properties need to be considered;
 - Digital signature algorithms selection (RSA vs ECDSA).
 
+
+## Set up environment variables for your project/organization/environment
+```
+export PROJECT=apigee-sme-academy-emea-anthos
+export REGION=europe-west1
+
+export HYBRID_HOME=~/qwiklabs-hybrid-player-envs/$PROJECT
+
+export ORG=$PROJECT
+export ENV=test
+
+export RUNTIME_HOST_ALIAS=api.exco.com
+export RUNTIME_SSL_CERT=$HYBRID_HOME/exco-hybrid-crt.pem
+export RUNTIME_SSL_KEY=$HYBRID_HOME/exco-hybrid-key.pem
+
+gcloud config set project $PROJECT
+```
+
+## Typical error for a certificate that cannot be trusted
+```
+...
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.haxx.se/docs/sslcerts.html
+...
+```
+
 ## Generate Self-signed trustable certificate
 
 We still can keep simple use cases simple. The one-liner of today looks like follows:
@@ -41,7 +67,7 @@ The key features to observe are:
 - keyUsage: digitalSignature;
 - SAN name is used;
 - extendedKeyUsage: serverAuth.
-- rsa 2048 key length
+- RSA 2048 key length
 - hash sha256
 
 ## openssl certificate details
@@ -86,14 +112,27 @@ Certificate:
 ## Curl request with --cafile option
 
 ```
-curl --resolve "emea-cs-hybrid-demo6-test.hybrid-apigee.net:443:35.190.60.112" https://emea-cs-hybrid-demo6-test.hybrid-apigee.net/ping -v
+curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+
 ```
 
 
-## 
+## Hybrid Runtime Configuration Manifest virtualhost snippet
 
+```
+org: $ORG
 
-
+virtualhosts:
+  - name: default
+    hostAliases:
+      - "$RUNTIME_HOST_ALIAS"
+    sslCertPath: $RUNTIME_SSL_CERT
+    sslKeyPath: $RUNTIME_SSL_KEY
+    routingRules:
+      - paths:
+        - /
+        env: $ENV
+```
 
 
 
