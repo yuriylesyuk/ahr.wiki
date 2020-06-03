@@ -169,7 +169,7 @@ openssl x509 -in bad-cert.pem -text -noout
          53:0c:fe:aa
 ```
 
-We can see that openssl ssl library cannot identify this certificate as CA authority one. There is no CA:TRUE basic constraint.
+We can see that openssl ssl library cannot identify this certificate as CA authority one. There is no CA:TRUE basic constraint. There is no keyCertSign keyUsage attribute.
 
 
 ## Generate Self-signed trustable certificate
@@ -177,14 +177,13 @@ We can see that openssl ssl library cannot identify this certificate as CA autho
 We still can keep simple use cases simple. The one-liner of today looks like follows:
 
 ```
-openssl req -x509 -out $RUNTIME_SSL_CERT -keyout $RUNTIME_SSL_KEY -newkey rsa:2048 -nodes -sha256 -subj '/CN=api.exco.com' -extensions EXT -config <( printf "[dn]\nCN=api.exco.com\n[req]\ndistinguished_name=dn\n[EXT]\nbasicConstraints=critical,CA:TRUE,pathlen:1\nsubjectAltName=DNS:api.exco.com\nkeyUsage=digitalSignature
-\nextendedKeyUsage=serverAuth")
+openssl req -x509 -out $RUNTIME_SSL_CERT -keyout $RUNTIME_SSL_KEY -newkey rsa:2048 -nodes -sha256 -subj '/CN=api.exco.com' -extensions EXT -config <( printf "[dn]\nCN=api.exco.com\n[req]\ndistinguished_name=dn\n[EXT]\nbasicConstraints=critical,CA:TRUE,pathlen:1\nsubjectAltName=DNS:api.exco.com\nkeyUsage=digitalSignature,keyCertSign\nextendedKeyUsage=serverAuth")
 ```
 
 The key features to observe are:
 - both, key and certificate are generated
 - critical, CA:TRUE basic constraint;
-- keyUsage: digitalSignature;
+- keyUsage: digitalSignature, keyCertSign;
 - SAN name is used;
 - extendedKeyUsage: serverAuth.
 - RSA 2048 key length
@@ -196,24 +195,26 @@ Please, take your time to locate all components of the certificate in the openss
 ```
 openssl x509 -in $RUNTIME_SSL_CERT -text -noout
 
+
+
 Certificate:
     Data:
         Version: 3 (0x2)
         Serial Number:
-            b9:ef:a2:0b:25:c4:b5:bb
+            ab:3e:0c:1e:65:6f:30:58
         Signature Algorithm: sha256WithRSAEncryption
         Issuer: CN = api.exco.com
         Validity
-            Not Before: Jun  3 13:47:14 2020 GMT
-            Not After : Jul  3 13:47:14 2020 GMT
+            Not Before: Jun  3 18:12:18 2020 GMT
+            Not After : Jul  3 18:12:18 2020 GMT
         Subject: CN = api.exco.com
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
                 RSA Public-Key: (2048 bit)
                 Modulus:
-                    00:bc:4c:83:03:fc:af:31:a9:87:5c:0f:9c:18:50:
+                    00:e5:51:16:66:5f:45:22:34:3f:32:17:76:f4:4d:
                     <snip>
-                    7c:4b
+                    de:a3
                 Exponent: 65537 (0x10001)
         X509v3 extensions:
             X509v3 Basic Constraints: critical
@@ -221,13 +222,13 @@ Certificate:
             X509v3 Subject Alternative Name:
                 DNS:api.exco.com
             X509v3 Key Usage:
-                Digital Signature
+                Digital Signature, Certificate Sign
             X509v3 Extended Key Usage:
                 TLS Web Server Authentication
     Signature Algorithm: sha256WithRSAEncryption
-         2d:c4:0b:11:cc:0d:a5:47:11:d2:37:4e:f4:f0:fd:99:3b:74:
+         ad:2d:0c:55:d1:63:2f:8a:f5:c3:2b:80:1c:51:d0:1c:0b:27:
          <snip>
-         8a:38:6b:5e
+         cb:e0:46:9d
 ```
 
 
@@ -323,7 +324,7 @@ metadata:
 type: Opaque
 ```
 
-Let's create a secret using our generated key and certificate.
+## Create Secret Using Generated Key and Certificate.
 
 apigectl generates secrete using following template from templates/virtualhosts.yaml
 ```
@@ -352,27 +353,64 @@ kubectl -n istio-system delete secret $ORG-$ENV-certs
 kubectl -n istio-system create secret tls $ORG-$ENV-certs --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT
 ```
 
+
+?. Notice some unique sequence in a .pem file and verify the correct certificate is provided by the server
+```
+openssl s_client -showcerts -connect $RUNTIME_IP:443 -servername $RUNTIME_HOST_ALIAS
+```
+
 ## Curl request with --cafile option
 
 ```
 curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
 
+* Added api.exco.com:443:35.205.115.132 to DNS cache
+* Hostname api.exco.com was found in DNS cache
+*   Trying 35.205.115.132...
+* TCP_NODELAY set
+* Connected to api.exco.com (35.205.115.132) port 443 (#0)
+* ALPN, offering http/1.1
+* Cipher selection: ALL:!EXPORT:!EXPORT40:!EXPORT56:!aNULL:!LOW:!RC4:@STRENGTH
+* successfully set certificate verify locations:
+*   CAfile: /home/yuriyl/qwiklabs-hybrid-player-envs/apigee-sme-academy-emea-anthos/exco-hybrid-crt.pem
+  CApath: /etc/ssl/certs
+<snip>
+* ALPN, server accepted to use http/1.1
+* Server certificate:
+*  subject: CN=api.exco.com
+*  start date: Jun  3 18:12:18 2020 GMT
+*  expire date: Jul  3 18:12:18 2020 GMT
+*  subjectAltName: host "api.exco.com" matched cert's "api.exco.com"
+*  issuer: CN=api.exco.com
+*  SSL certificate verify ok.
+> GET /ping HTTP/1.1
+> Host: api.exco.com
+> User-Agent: curl/7.52.1
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< host: api.exco.com
+<snip>
+* Curl_http_done: called premature == 0
+* Connection #0 to host api.exco.com left intact
 ```
 
-Tips:
+## Tips:
 
-To check curl LibreSSL version
+### To check curl LibreSSL version
 ```
  curl --version | grep LibreSSL
 ```
 
-Generate ca root and leaf certificates separately
+### Generate ca root and leaf certificates separately
 
 https://istio.io/docs/tasks/traffic-management/ingress/secure-ingress/#generate-client-and-server-certificates-and-keys
 
-For kubectl ad-hoc commands, use `--dry-run=client -o yaml` to capture a manifest output. Use `| kubectl apply -f -` to pipe it to apply.
+### For kubectl ad-hoc commands
 
-References:
+Use `--dry-run=client -o yaml` to capture a manifest output. Use `| kubectl apply -f -` to pipe it to apply.
+
+### References:
 https://istio.io/docs/tasks/traffic-management/ingress/secure-ingress/
 
 
