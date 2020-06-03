@@ -42,7 +42,7 @@ export REGION=europe-west1
 export HYBRID_HOME=~/qwiklabs-hybrid-player-envs/$PROJECT
 
 export ORG=$PROJECT
-export ENV=test
+export ENV=default
 
 export RUNTIME_HOST_ALIAS=api.exco.com
 export RUNTIME_SSL_CERT=$HYBRID_HOME/exco-hybrid-crt.pem
@@ -248,6 +248,8 @@ virtualhosts:
 
 ## apigeectl Generated Istio Manifect
 
+The Gateway manifest is generated during apigeectl apply command execution by processing templates/virtualhosts.yaml template for kind: ApigeeRoute CRD.
+
 ?. Get list of gateways
 ```
 kubectl get gw -n apigee
@@ -297,6 +299,59 @@ spec:
     tls:
       httpsRedirect: true
 ```
+# GKE Kubernetes Secret with Credendials
+```
+kubectl get secret $ORG-$ENV-certs -n istio-system -o yaml
+
+apiVersion: v1
+data:
+  cert: LS0tLS<snip>0tLS0tCg==
+  key: LS0tLS1C<snip>LS0tLS0K
+kind: Secret
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"cert":"LS0tLS1<snip>0tLS0K\n"},"kind":"Secret","metadata":{"annotations":{},"name":"apigee-sme-academy-emea-anthos-default-certs","namespace":"istio-system"},"type":"Opaque"}
+  creationTimestamp: "2020-05-27T12:14:45Z"
+  name: apigee-sme-academy-emea-anthos-default-certs
+  namespace: istio-system
+  resourceVersion: "13013"
+  selfLink: /api/v1/namespaces/istio-system/secrets/apigee-sme-academy-emea-anthos-default-certs
+  uid: a70635cf-a013-11ea-a670-42010a84005e
+type: Opaque
+```
+
+Let's create a secret using our generated key and certificate.
+
+apigectl generates secrete using following template from templates/virtualhosts.yaml
+```
+## tls certs secret for {{ $.org }}-{{ $vh.Name }}                                                                                                                
+apiVersion: v1                                                                                                                                                    
+kind: Secret                                                                                                                                                      
+metadata:                                                                                                                                                         
+  name: {{ $.org }}-{{ $vh.Name }}-certs                                                                                                                          
+  namespace: {{ $.istioNamespace }}                                                                                                                               
+type: Opaque                                                                                                                                                      
+data:                                                                                                                                                             
+  cert: |                                                                                                                                                         
+    {{ loadFileForSecret $vh.SSLCertPath }}                                                                                                                       
+  key: |                                                                                                                                                          
+    {{ loadFileForSecret $vh.SSLKeyPath }}                                                                                                                        
+---                                                                                                                                                               
+{{- end }} 
+```
+
+
+TODO: but verify https://github.com/kubernetes-retired/contrib/issues/1396#issuecomment-255480373
+We can use the command to replicate same output
+
+TODO: add secret side-swap for a live certificate
+```
+
+
+kubectl -n istio-system create secret tls $ORG-$ENV-certs --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT --dry-run=client -o yaml | kubectl apply -f -
+```
+
 
 
 
