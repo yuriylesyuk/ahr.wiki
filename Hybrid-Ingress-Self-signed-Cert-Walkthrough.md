@@ -1,6 +1,8 @@
 # Hybrid Ingress Self-Signed Certificates Walkthrough
 We are going to visit all stops on creating and configuring self-signed certificates for Istio Ingress configuration.
 
+TODO: apigeeroute
+
 As usual, we also will refresh and collect here useful troubleshooting commands. 
 
 
