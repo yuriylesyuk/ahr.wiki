@@ -465,11 +465,16 @@ ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 
 # ClusterIP of runtime service
 
-?. Identify service IP address
+?. Identify service IP address and port
 
 ```
-k get svc | grep apigee-runtime | awk '{print $3":"$5}' | sed 's/\/.*//'
+export CLUSTERIPPORT=$(k get svc | grep apigee-runtime | awk '{sub(/\/.*/,"",$5);print $3":"$5 }')
 ```
+> NOTE: The terse command above works because ahr sets up k as alias for kubectl and changes default namespace to apigee. The full form would be 
+> ```
+> kubectl get svc -n apigee | grep apigee-runtime | awk '{sub(/\/.*/,"",$5);print $3":"$5 }'
+> ```
+
 
 ?. Deploy busyboxplus:curl container
 
@@ -484,7 +489,7 @@ kubectl run curl --generator=run-pod/v1 -it --image=radial/busyboxplus:curl
 
 ?. Send request to the ping API
 ```
-curl https://10.10.11.89/ping -v -k
+curl https://$CLUSTERIPPORT/ping -v -k
 ```
 
 TODO: add <snapshots> and --resolve curl
