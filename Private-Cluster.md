@@ -229,14 +229,15 @@ Retry budget exhausted (80 attempts): Secondary range "pods" does not exist in n
 ```
 
 
-## Internet Connectivity for GKE Cluster
+# Internet Connectivity for GKE Cluster
 
 A private cluster cannot access Internet to download container images. To provide outbound Internet access, we can use Cloud NAT.
 
 ?. Create a router
-# Hybrid Connectivity/Cloud Routers
+### Hybrid Connectivity/Cloud Routers
+```
 gcloud compute routers create gke-nin-router --network=$NETWORK --project=$PROJECT --region=$REGION
-
+```
 
 
 ?. Create a NAT gateway
@@ -326,7 +327,7 @@ Sync Authorization:
 
 ?. apigeeconnect enable
 ```
-ahr-cluster-ctl  apigeeconnect.googleapis.coma
+ahr-cluster-ctl  apigeeconnect.googleapis.com
 ```
 
 TODO: WARNING: above will fail for the next two weeks (as of Apr, 27)
