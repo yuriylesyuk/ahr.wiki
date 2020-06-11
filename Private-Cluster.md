@@ -468,7 +468,7 @@ ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 ?. Identify service IP address
 
 ```
-k get svc|grep apigee-runtime|awk '{print $3}'
+k get svc | grep apigee-runtime | awk '{print $3":"$5}' | sed 's/\/.*//'
 ```
 
 ?. Deploy busyboxplus:curl container
