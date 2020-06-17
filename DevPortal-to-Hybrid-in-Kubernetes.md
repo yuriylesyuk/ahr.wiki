@@ -17,7 +17,7 @@ To build our devportal-fu, we are going through a number of different usage scen
 
 ## Options
 
-Backend:
+Storage:
 - sqlite;
 - mysql
 - postgresql
