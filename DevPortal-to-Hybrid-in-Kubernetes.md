@@ -15,6 +15,10 @@ To build our devportal-fu, we are going through a number of different usage scen
 [ ] Run DevPortal as horizontally-scalable component with Persistence storage as a separate container
 ```
 
+## Configuration Automation, CI/CD
+- Look&Feel
+- Specs as SmartDocs
+
 ## Options
 
 Storage:
