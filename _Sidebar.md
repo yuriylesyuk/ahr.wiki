@@ -21,9 +21,14 @@
   * [[images/ico-wip.png|width=30px]] [Private Cluster](Private-Cluster)
   * [[images/ico-new.png|width=30px]] [Performance Testing: distGatling](Performance-Testing--distGatling)
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
+
 ### Ingress and TLS
   * [Hybrid Ingress Self-signed Cert Walkthrough](Hybrid-Ingress-Self-signed-Cert-Walkthrough)
   * [[images/ico-new.png|width=30px]] [Hybrid mTLS Ingress](Hybrid-mTLS-Ingress)
+
+
+### DevPortal
+  * [DevPortal to Hybrid in Kubernetes](DevPortal-to-Hybrid-in-Kubernetes)
 
 ### Troubleshooting Flows
   * [Synchronizer: re-create with different id](Synchronizer-re-create-with-different-id)
