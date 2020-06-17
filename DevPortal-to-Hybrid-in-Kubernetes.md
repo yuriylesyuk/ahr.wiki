@@ -7,13 +7,13 @@ There is no go to live until Developer Portal is set up and running. Google main
 This project starts with an excellent docker image created by Sean Davis, https://github.com/apigee/docker-apigee-drupal-kickstart, which builds on https://www.drupal.org/project/apigee_devportal_kickstart.
 
 To build our devportal-fu, we are going through a number of different usage scenarios. Some of them are developer-friendly (devportal developer, that is), some of them are demo friendly and some will get us close to the production deployment state.
-
+```
 [ ] Run Docker images as is (custom folders inside the container)
 [ ] Run Docker images with volumes mapped to an external storage
 [ ] Run DevPortal in the Kubernetes Cluster as a single container (storage in the container)
 [ ] Run DevPortal in the Kubernetes Cluster as a single container (storage at a PVC)
 [ ] Run DevPortal as horizontally-scalable component with Persistence storage as a separate container
-
+```
 
 ## This page WIP taskset
 
