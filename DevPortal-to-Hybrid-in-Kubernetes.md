@@ -17,6 +17,8 @@ To build our devportal-fu, we are going through a number of different usage scen
 
 ## Configuration Automation, CI/CD
 - Look&Feel
+- Pre-populated contents
+- Pre-populated users
 - Specs as SmartDocs
 
 ## Options
