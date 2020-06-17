@@ -15,6 +15,17 @@ To build our devportal-fu, we are going through a number of different usage scen
 [ ] Run DevPortal as horizontally-scalable component with Persistence storage as a separate container
 ```
 
+## Options
+
+Backend:
+- sqlite;
+- mysql
+- postgresql
+
+Apigee Edge:
+- Saas/OPDK
+- Hybrid
+
 ## This page WIP taskset
 
 
