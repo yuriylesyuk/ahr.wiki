@@ -24,9 +24,13 @@ we are here ----^
 
 ## Options
 
+Web Server
+- apache2
+- nginx
+
 Storage:
 - sqlite;
-- mysql
+- mysql/mariadb (legal choice)
 - postgresql
 
 Apigee Edge:
