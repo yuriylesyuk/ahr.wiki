@@ -11,6 +11,7 @@ To build our devportal-fu, we are going through a number of different usage scen
 [ ] Run Docker images as is (custom folders inside the container)
 [ ] Run Docker images with volumes mapped to an external storage
 [ ] Run DevPortal in the Kubernetes Cluster as a single container (storage in the container)
+we are here ----^
 [ ] Run DevPortal in the Kubernetes Cluster as a single container (storage at a PVC)
 [ ] Run DevPortal as horizontally-scalable component with Persistence storage as a separate container
 ```
