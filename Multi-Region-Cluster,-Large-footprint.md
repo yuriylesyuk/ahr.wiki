@@ -185,7 +185,7 @@ ahr-sa-ctl create all
 source $HYBRID_HOME/dc1-cluster-l-1.1.0.sh
 source <(ahr-runtime-ctl home)
 
-ahr-verify
+ahr-verify-ctl sa-key all
 )
 
 (
