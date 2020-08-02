@@ -9,6 +9,7 @@
   * [Templating](ahr-user-guide#templating)
 
 ### Scenarios
+  * [Anthos On-Prem Apigee Hybrid 1.2 'Hard Way'](Anthos-On-Prem-Apigee-Hybrid-Hard-Way-1.2)
   * [Detailed Getting Started yada-yada](Detailed-Getting-Started-yada-yada)
   * [Single-Zone Cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
   * [Multi-Zone Cluster, Large footprint](Multi-Zone-Cluster,-Large-footprint)
