@@ -3,7 +3,7 @@ This is a highly volatile TODO list pre-"GA".
 
 Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
-HACKATHON: 20200811
+## HACKATHON: 20200811
 
 Goals: make it immediately useful
 -- for gcp/anthos CEs.
