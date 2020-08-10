@@ -3,14 +3,40 @@ This is a highly volatile TODO list pre-"GA".
 
 Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
+HACKATHON: 20200811
+
+Goals: make it immediately useful
+-- for gcp/anthos CEs.
+-- for us when troubleshooting real clusters
+-- for us when doing demos
+
+
+Themes: 
+- [ ] () NEW Walkthrough: anthos on-prem 1.4; hybrid 1.3
+
+- [ ] () upgrade to 1.3 [do not edit! clone and put original into 'archive'
+  - [ ] multi-region
+  - [ ] private cluster
+
+- [ ] () add private cluster private image repo
+
+- [-] (YL) ahr-sa-ctl: key expiration; key rotation
+
+- [ ] () ahr-runtime-ctl: reverse-engineer environment variables file
+
+- [ ] sizing; capacity: runtime; calculate; report (cpu/ram)
+
+- [ ] upgrade/illustrate Ingress walkthrough
+
+
 
 
 # TODO:
 
 ## Coming Soon:
-[ ] mTLS
+[x] mTLS
 
-[ ] Private Cloud sequel
+[x] Private Cloud sequel
 
 [ ] Automated Perf Test full e2e CI/CD setup
 
@@ -20,11 +46,11 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 
 [x] ahr user guide: usability, autocomplete
 
-[ ] UG: concepts: templating for cluster and runtime
+[x] UG: concepts: templating for cluster and runtime
 
 [x] UG: add doco: ahr user guide: Idiom: use code as doco directly and with bash -x
 
-[ ] UG: Variables
+[x] UG: Variables
 
 [ ] REFACTOR: ahr-verify-ctl: across use cases
 
