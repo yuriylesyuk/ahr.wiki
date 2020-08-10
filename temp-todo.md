@@ -20,7 +20,7 @@ Themes:
 
 - [ ] () add private cluster private image repo
 
-- [-] (YL) ahr-sa-ctl: key expiration; key rotation
+- [ ] (WIP: YL) ahr-sa-ctl: key expiration; key rotation
 
 - [ ] () ahr-runtime-ctl: reverse-engineer environment variables file
 
