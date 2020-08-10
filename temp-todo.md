@@ -9,10 +9,13 @@ Goals: make it immediately useful
 -- for gcp/anthos CEs.
 -- for us when troubleshooting real clusters
 -- for us when doing demos
+-- for TSC/Anthos?? to complement Terraform
 
 
 Themes: 
 - [ ] () NEW Walkthrough: anthos on-prem 1.4; hybrid 1.3
+
+- [ ] () one-cli command install (cluster-config runtime.yaml + ahr-runtime-ctl install)
 
 - [ ] () upgrade to 1.3 [do not edit! clone and put original into 'archive'
   - [ ] multi-region
