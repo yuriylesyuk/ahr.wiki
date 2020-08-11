@@ -6,10 +6,14 @@ Some items here will be dealt prompt and swiftly. Some will migrate to Issues.
 ## HACKATHON: 20200811
 
 Goals: make it immediately useful
--- for gcp/anthos CEs.
--- for us when troubleshooting real clusters
--- for us when doing demos
--- for TSC/Anthos?? to complement Terraform
+
+- for gcp/anthos CEs.
+
+- for us when troubleshooting real clusters
+
+- for us when doing demos
+
+- for TSC/Anthos?? to complement Terraform
 
 
 Themes: 
