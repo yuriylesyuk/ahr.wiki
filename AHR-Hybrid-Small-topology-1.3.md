@@ -5,7 +5,7 @@ This Walkthrough is BYOP-oriented [Bring-Your-Own-Project. It was tested in a Qw
 cd ~
 ```
 
-?. Clone ahr git repository. Confir
+?. Clone ahr git repository
 ```
 git clone https://github.com/yuriylesyuk/ahr.git
 ```
