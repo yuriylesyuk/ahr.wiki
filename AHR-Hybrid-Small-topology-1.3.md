@@ -264,15 +264,24 @@ ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 
  Create a test proxy
 ?. Open apigee.google.com
-?. Create
-?.
-
+?. Open Develop/API Proxies
+?. +Proxy
+?. No target
+?. Name: ping, Next
+?. Pass through, Next
+?. Tick Deployment into test, Create and Deploy
+?. Edit Proxy
+?. In an OVERVIEW tab, wait till deployed
+?. Activate TRACE Tab
+?. Select ping proxy version to test in combobox
+?. Start Trace Session
 
 ## Execute test request
 Test Request for Ping proxy
 ```
 curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
 ``
+?. Observe TRACE session results
 
 
 
