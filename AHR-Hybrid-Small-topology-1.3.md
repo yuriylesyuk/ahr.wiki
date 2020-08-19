@@ -77,6 +77,208 @@ gcloud compute addresses create runtime-ip --region $REGION
 source $HYBRID_ENV
 ```
 # Create GKE Cluster
-?. 
+?. Define cluster configuration file using provided small topology cluster template
+```
+ahr-cluster-ctl template $CLUSTER_TEMPLATE > $CLUSTER_CONFIG
+```
+?. Inspect the cluster that we are creating
+```
+vi $CLUSTER_CONFIG
+```
+ahr-cluster-ctl create
+```
+
+## Install Hybrid Prerequisite components
+
+
+```
+
+?. Install Certificate Manager
+```
+kubectl apply --validate=false -f $CERT_MANAGER_MANIFEST
+```
+
+## Install Anthos Service Mash
+TODO: convert into a single operation, ahr-*-ctl
+
+?. Fetch ASM installation files
+```
+ahr-cluster-ctl asm-get
+```
+?. Define ASM_HOME and add ASM bin directory to the path by copying and pasting provided export statements from the previous command output.
+```
+export ASM_HOME=/home/student_02_10807a61014f/apigee-hybrid-install/istio-1.5.8-asm.7
+export PATH=$ASM_HOME/bin:$PATH
+```
+
+
+
+?. Define a mesh_id label to the cluster in the format proj-PROJECT_NUMBER, where PROJECT_NUMBER is the project number of the project that the cluster will be created in. 
+
+The mesh_id label is required for metrics to get displayed on the Anthos Service Mesh dashboard in the Cloud Console. 
+```
+export PROJECT_NUMBER=$(gcloud projects describe ${PROJECT} --format="value(projectNumber)")
+
+export MESH_ID="proj-${PROJECT_NUMBER}"
+```
+?. We need to IstioOperator Manifest to customise ASM ingress gateway for Hybrid needs. Let's use provided template
+```
+ahr-cluster-ctl template $ASM_TEMPLATE > $ASM_CONFIG
+```
+?. Install ASM 
+```
+istioctl manifest apply -f $ASM_CONFIG
+```
+
+# Apigee Hybrid Runtime Installation
+?. Fetch Hybrid distribution code
+```
+ahr-runtime-ctl get
+```
+?. Define APIGEECTL_HOME and add its bin directory to the PATH
+```
+export APIGEECTL_HOME=/home/student_02_10807a61014f/apigee-hybrid-install/apigeectl_1.3.0-c9606a3_linux_64
+export PATH=$APIGEECTL_HOME:$PATH
+```
+
+
+## Create Organization, Environment, and Environment group
+
+?. We would need wait-for-ready() function defined in ahr-lib.sh. Let's instanciate it
+```
+source $AHR_HOME/bin/ahr-lib.sh
+``` 
+
+?. Verify if Organization name we are going to use passes validity checks
+```
+ahr-runtime-ctl org-validate-name $ORG
+```
+?. Create Organization and define Analytics region 
+```
+ahr-runtime-ctl org-create $ORG --ax-region $AX_REGION
+```
+?. Create Environment `$ENV`
+```
+ahr-runtime-ctl env-create $ENV
+```
+?. Define Environment Group and Host Name 
+```
+ahr-runtime-ctl env-group-create $ENV_GROUP $RUNTIME_HOST_ALIAS
+```
+?. Assign environment $ENV to the environment Group $ENV_GROUP
+```
+ahr-runtime-ctl env-group-assign $ORG $ENV_GROUP $ENV
+```
+
+## Create Service Account for Components Access
+
+?. Create all apigee component Services Accounts in directory `SA_DIR`
+```
+ahr-sa-ctl create all
+```
+?. Configure synchronizer and apigeeconnect component
+```
+ahr-runtime-ctl setsync $SYNCHRONIZER_SA_ID
+```
+?. Verify Hybrid Control Plane Configuration
+```
+ahr-runtime-ctl org-config
+```
+
+?. Observe:
+- check that the organizaton is hybrid-enabled
+- check that apigee connect is enabled
+- check is sync is correct
+
+
+## Create SSC Certificate and KEY
+?. Create Key and Self-signed Certificate for Istio Ingress Gateway
+```
+ahr-verify-ctl cert-create-ssc $RUNTIME_SSL_CERT $RUNTIME_SSL_KEY $RUNTIME_HOST_ALIAS
+```
+?. Inspect certificate contents
+```
+openssl x509 -in $RUNTIME_SSL_CERT -text -noout
+```
+?. check validity as of today
+```
+ahr-verify-ctl cert-is-valid $RUNTIME_SSL_CERT
+```
+
+## Apigee Organization Role for Current User Account
+
+
+
+?. Get an account in the email format for us as a currently run user
+> NOTE: It is hard to generalize, but for a qwiklabs account, the format would be `user:$USER@qwiklabs.net`. If we need it for a Service account, we would use `serviceAccount:' prefix.
+```
+export ACCOUNT=user:$(gcloud config list --format='value(core.account)')
+```
+?. Add Apigee Hybrid Admin role to the current user account. It is not assigned by default.
+```
+gcloud projects add-iam-policy-binding $PROJECT --member $ACCOUNT --role roles/apigee.admin
+```
+
+
+## Install Hybrid runtime components
+
+?. Generate Runtime Configuration yaml file
+```
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-130-template.yaml > $RUNTIME_CONFIG
+```
+?. Inspect generated runtime configuration file
+```
+vi $RUNTIME_CONFIG
+```
+
+?. Observe:
+- TODO:
+
+
+?. Verify prerequisites
+```
+TODO: ahr-verify
+```
+
+?. Install the runtime auxiliary components
+```
+ahr-runtime-ctl apigeectl init -f $RUNTIME_CONFIG
+```
+?. Wait till ready
+```
+ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
+```
+
+
+?. Install Hybrid runtime components
+```
+ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG
+```
+?. Wait till ready
+```
+ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
+```
+
+
+## Test Hybrid Installation
+
+ Create a test proxy
+?. Open apigee.google.com
+?. Create
+?.
+
+
+## Execute test request
+Test Request for Ping proxy
+```
+curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+``
+
+
+
+
+
+
+
 
 
