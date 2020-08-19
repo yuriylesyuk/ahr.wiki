@@ -291,7 +291,7 @@ ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 Test Request for Ping proxy
 ```
 curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
-``
+```
 ?. Observe TRACE session results
 
 
