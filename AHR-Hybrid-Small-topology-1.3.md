@@ -57,11 +57,10 @@ gcloud config set project $PROJECT
 ```
 
 ?. Enable required APIs
-
-# enable apis
 ```
 ahr-verify-ctl api-enable
 ```
+
 ?. Verify and observe list of APIs that are required to be enabled for Apigee Hybrid
 ```
 ahr-verify-ctl api-check
