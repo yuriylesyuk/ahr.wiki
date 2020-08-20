@@ -33,7 +33,8 @@ cp $AHR_HOME/examples/hybrid-demo6-sz-s-1.3.0.sh $HYBRID_ENV
 TODO: Add tour on HYBRID_ENV variables; or vi `$HYBRID_ENV`
 
 
-## Define working GCP Project
+## GCP Project Settings
+
 ?. Set up variable $PROJECT as appropriate. 
 
 > NOTE: If your gcloud config points at a correct project name, you can use
@@ -68,6 +69,8 @@ ahr-verify-ctl api-enable
 ```
 ahr-verify-ctl api-check
 ```
+
+## Provision Load Balancer for Istio Ingress Gateway
 
 ?. Create regional load balancer we will use for istio ingress gateway configuration.
 ```
