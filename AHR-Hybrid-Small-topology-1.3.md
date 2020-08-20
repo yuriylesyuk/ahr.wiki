@@ -54,7 +54,9 @@ echo $PROJECT
 ```
 gcloud config set project $PROJECT
 ```
-?. Configure REGION variable in current a current session. We are using contents of $HYBRID_END as a single source of truth.
+?. Configure REGION variable in current a current session. We are using contents of `$HYBRID_END` as a single source of truth.
+```
+source <(grep 'export REGION=' $HYBRID_ENV)
 ```
 
 ?. Enable required APIs
