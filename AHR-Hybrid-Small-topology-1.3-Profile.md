@@ -23,7 +23,7 @@ and create a proxy.
 
 ## To execute a test request
 
-?. If in a new session, populate environment variables
+?. If in a new session, to repopulate environment variables, execute
 ```
 export PROJECT=$GOOGLE_CLOUD_PROJECT
 gcloud config set project $PROJECT
