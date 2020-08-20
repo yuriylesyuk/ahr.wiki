@@ -4,7 +4,7 @@
 ```
 git clone https://github.com/yuriylesyuk/ahr.git
 ```
-?. Install hybrid profile
+?. Install a hybrid profile `small`
 ```
 ahr/bin/hr-runtime-ctl install-profile $GOOGLE_CLOUD_PROJECT small
 ```
