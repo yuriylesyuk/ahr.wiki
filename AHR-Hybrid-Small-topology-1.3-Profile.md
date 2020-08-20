@@ -12,9 +12,17 @@ export PATH=$AHR_HOME/bin:$PATH
 ahr-runtime-ctl install-profile $GOOGLE_CLOUD_PROJECT small
 ```
 
+## To create a proxy
+
+?. Open browser at
+```
+https://apigee.google.com
+```
+and create a proxy.
 
 
 ## To execute a test request
+
 
 ?. Run curl
 ```
