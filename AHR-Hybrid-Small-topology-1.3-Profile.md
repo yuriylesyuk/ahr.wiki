@@ -28,7 +28,7 @@ and create a proxy.
 export PROJECT=$GOOGLE_CLOUD_PROJECT
 gcloud config set project $PROJECT
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=~/apigee-hybrid-install/hybrid-130.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
 source $HYBRID_ENV
 ```
 
