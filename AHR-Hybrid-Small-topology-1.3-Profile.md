@@ -7,6 +7,13 @@ git clone https://github.com/yuriylesyuk/ahr.git
 export AHR_HOME=$PWD/ahr
 export PATH=$AHR_HOME/bin:$PATH
 ```
+?. If you want override default region and zone for a cluster location
+```
+export REGION=us-central
+export ZONE=us-central-f
+```
+
+
 ?. Install a hybrid profile `small`
 ```
 ahr-runtime-ctl install-profile $GOOGLE_CLOUD_PROJECT small
