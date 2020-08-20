@@ -1,6 +1,6 @@
 ## To install small, single-zone topology using profiles
 
-?. Get ahr and set up ARH_HOME and PATH for ahr bin/ directory
+?. Get ahr sources and set up AHR_HOME and PATH for ahr bin/ directory
 ```
 git clone https://github.com/yuriylesyuk/ahr.git
 
