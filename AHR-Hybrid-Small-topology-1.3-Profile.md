@@ -3,10 +3,13 @@
 ?. Get ahr and set up ARHR_HOMR
 ```
 git clone https://github.com/yuriylesyuk/ahr.git
+
+export AHR_HOME=$PWD/ahr
+export PATH=$AHR_HOME/bin:$PATH
 ```
 ?. Install a hybrid profile `small`
 ```
-ahr/bin/hr-runtime-ctl install-profile $GOOGLE_CLOUD_PROJECT small
+ahr-runtime-ctl install-profile $GOOGLE_CLOUD_PROJECT small
 ```
 
 
