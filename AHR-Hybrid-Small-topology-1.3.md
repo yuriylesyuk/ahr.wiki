@@ -48,6 +48,7 @@ export PROJECT=$(gcloud projects list --filter='project_id~qwiklabs-gcp' --forma
 ?. To verify environment variable,
 ```
 echo $PROJECT
+```
 
 ?. To configure gcloud config set
 ```
