@@ -78,7 +78,8 @@ gcloud compute addresses create runtime-ip --region $REGION
 ```
 source $HYBRID_ENV
 ```
-# Create GKE Cluster
+## Create GKE Cluster
+
 ?. Define cluster configuration file using provided small topology cluster template
 ```
 ahr-cluster-ctl template $CLUSTER_TEMPLATE > $CLUSTER_CONFIG
@@ -87,13 +88,12 @@ ahr-cluster-ctl template $CLUSTER_TEMPLATE > $CLUSTER_CONFIG
 ```
 vi $CLUSTER_CONFIG
 ```
+?. Create the cluster
+```
 ahr-cluster-ctl create
 ```
 
 ## Install Hybrid Prerequisite components
-
-
-```
 
 ?. Install Certificate Manager
 ```
