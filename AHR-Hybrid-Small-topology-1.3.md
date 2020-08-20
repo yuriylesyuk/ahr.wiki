@@ -142,7 +142,7 @@ ahr-runtime-ctl get
 ```
 ?. Define APIGEECTL_HOME and add its bin directory to the PATH
 ```
-export APIGEECTL_HOME=/home/student_02_10807a61014f/apigee-hybrid-install/apigeectl_1.3.0-c9606a3_linux_64
+export APIGEECTL_HOME=$HYBRID_HOME/apigeectl_1.3.0-c9606a3_linux_64
 export PATH=$APIGEECTL_HOME:$PATH
 ```
 
