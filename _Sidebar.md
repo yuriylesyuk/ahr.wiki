@@ -9,7 +9,8 @@
   * [Templating](ahr-user-guide#templating)
 
 ### Scenarios
-  * [AHR Hybrid Small topology 1.3](AHR-Hybrid-Small-topology-1.3)
+  * [AHR Hybrid Small topology 1.3 | Profile](AHR-Hybrid-Small-topology-1.3-Profile)
+  * [AHR Hybrid Small topology 1.3 | Manual](AHR-Hybrid-Small-topology-1.3)
   * [Anthos On-Prem Apigee Hybrid 1.2 'Hard Way'](Anthos-On-Prem-Apigee-Hybrid-Hard-Way-1.2)
   * [Detailed Getting Started yada-yada](Detailed-Getting-Started-yada-yada)
   * [Single-Zone Cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
