@@ -112,7 +112,7 @@ ahr-cluster-ctl asm-get
 ```
 ?. Define ASM_HOME and add ASM bin directory to the path by copying and pasting provided export statements from the previous command output.
 ```
-export ASM_HOME=/home/student_02_10807a61014f/apigee-hybrid-install/istio-1.5.8-asm.7
+export ASM_HOME=$HYBRID_HOME/istio-1.5.8-asm.7
 export PATH=$ASM_HOME/bin:$PATH
 ```
 
