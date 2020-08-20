@@ -23,6 +23,14 @@ and create a proxy.
 
 ## To execute a test request
 
+?. If in a new session, populate environment variables
+```
+export PROJECT=$GOOGLE_CLOUD_PROJECT
+gcloud config set project $PROJECT
+export HYBRID_HOME=~/apigee-hybrid-install
+export HYBRID_ENV=~/apigee-hybrid-install/hybrid-130.env
+source $HYBRID_ENV
+```
 
 ?. Run curl
 ```
