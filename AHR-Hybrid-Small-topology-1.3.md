@@ -122,8 +122,10 @@ export PATH=$ASM_HOME/bin:$PATH
 
 The mesh_id label is required for metrics to get displayed on the Anthos Service Mesh dashboard in the Cloud Console. 
 > NOTE: PROJECT_NUMBER and MESH_ID are defined in $HYBRID_ENV
+
+?. Inspect `$HYBRID_ENV`
 ```
-vi $HYBRID_ID
+vi $HYBRID_ENV
 ```
 ?. We need to IstioOperator Manifest to customise ASM ingress gateway for Hybrid needs. Let's use provided template
 ```
