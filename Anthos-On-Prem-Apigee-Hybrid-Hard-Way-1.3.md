@@ -1,4 +1,11 @@
+TL;DR:
+
 # WIP
+
+not fit for human consumption yet
+
+***
+
 
 # Install Apigee Hybrid 1.3 on Anthos GKE On-Prem 1.3
 
