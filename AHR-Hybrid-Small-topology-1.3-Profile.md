@@ -32,8 +32,7 @@ and create a proxy.
 
 ?. If in a new session, to repopulate environment variables, execute
 ```
-export PROJECT=$GOOGLE_CLOUD_PROJECT
-gcloud config set project $PROJECT
+export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
 export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
 source $HYBRID_ENV
