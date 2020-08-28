@@ -108,7 +108,7 @@ TODO: convert into a single operation, ahr-*-ctl
 
 ?. Fetch ASM installation files
 ```
-ahr-cluster-ctl asm-get
+ahr-cluster-ctl asm-get $ASM_VERSION
 ```
 ?. Define ASM_HOME and add ASM bin directory to the path by copying and pasting provided export statements from the previous command output.
 ```
