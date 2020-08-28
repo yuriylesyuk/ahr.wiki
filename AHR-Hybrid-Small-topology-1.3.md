@@ -129,7 +129,7 @@ vi $HYBRID_ENV
 ```
 ?. We need to IstioOperator Manifest to customise ASM ingress gateway for Hybrid needs. Let's use provided template
 ```
-ahr-cluster-ctl template $ASM_TEMPLATE > $ASM_CONFIG
+ahr-cluster-ctl asm-template $ASM_TEMPLATE > $ASM_CONFIG
 ```
 ?. Install ASM 
 ```
