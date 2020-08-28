@@ -112,7 +112,7 @@ ahr-cluster-ctl asm-get $ASM_VERSION
 ```
 ?. Define ASM_HOME and add ASM bin directory to the path by copying and pasting provided export statements from the previous command output.
 ```
-export ASM_HOME=$HYBRID_HOME/istio-1.5.8-asm.7
+export ASM_HOME=$HYBRID_HOME/istio-$ASM_VERSION
 export PATH=$ASM_HOME/bin:$PATH
 ```
 
