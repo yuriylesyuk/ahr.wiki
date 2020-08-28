@@ -106,6 +106,13 @@ kubectl apply --validate=false -f $CERT_MANAGER_MANIFEST
 ## Install Anthos Service Mash
 TODO: convert into a single operation, ahr-*-ctl
 
+?. asm-template operation requires yq to be present. Either you already have it, or install it using your preferred method or use opinionated minimally-intrusive ahr method
+```
+ahr-verify-ctl prereqs-install-yq
+export PATH=~/bin:$PATH
+```
+
+
 ?. Fetch ASM installation files
 ```
 ahr-cluster-ctl asm-get $ASM_VERSION
