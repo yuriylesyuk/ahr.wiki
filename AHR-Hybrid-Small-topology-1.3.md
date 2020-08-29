@@ -152,6 +152,30 @@ ahr-cluster-ctl template $AHR_HOME/templates/istio-operator-$ASM_RELEASE.yaml > 
 ```
 istioctl manifest apply -f $ASM_CONFIG
 ```
+Output:
+```
+! global.mtls.enabled is deprecated; use the PeerAuthentication resource instead
+✔ Istio core installed                
+✔ Istiod installed                
+✔ Ingress gateways installed                                                                         
+✔ Installation complete    
+```
+
+
+
+> NOTE: While troubleshooting, it is a good idea to use `asmctl validate` command
+> ```
+> $ asmctl validate
+> [asmctl version 0.4.1]
+> Using Kubernetes context: qwiklabs-gcp-01-f8b51a666891_europe-west1-b_hybrid-cluster
+> To change the context, use the --context flag
+> Validating enabled APIs
+> OK
+> Validating ingressgateway configuration
+> OK
+> Validating istio system
+> OK
+> ```
 
 > NOTE: If you need to delete asm installation:
 > ```
