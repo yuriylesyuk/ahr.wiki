@@ -143,6 +143,10 @@ ahr-cluster-ctl asm-template $ASM_TEMPLATE > $ASM_CONFIG
 istioctl manifest apply -f $ASM_CONFIG
 ```
 
+> NOTE: If you need to delete asm installation:
+> ```
+> kubectl delete namespace istio-system
+> ```
 # Apigee Hybrid Runtime Installation
 ?. Fetch Hybrid distribution code
 ```
