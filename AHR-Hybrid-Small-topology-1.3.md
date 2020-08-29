@@ -105,6 +105,7 @@ kubectl apply --validate=false -f $CERT_MANAGER_MANIFEST
 
 ## Install Anthos Service Mash
 TODO: convert into a single operation, ahr-*-ctl
+TODO: WIP: there are some differences in installing 1.5.x and 1.6.x 
 
 ?. Fetch ASM installation files
 ```
@@ -134,10 +135,19 @@ ahr-verify-ctl prereqs-install-yq
 export PATH=~/bin:$PATH
 ```
 
+## IstioOperator Manifest: from anthos-service-mesh-packages
+
 ?. We need to IstioOperator Manifest to customise ASM ingress gateway for Hybrid needs. Let's use provided template
 ```
 ahr-cluster-ctl asm-template $ASM_TEMPLATE > $ASM_CONFIG
 ```
+
+## IstioOperator Manifest: $AHR_HOME/templates
+```
+export ASM_RELEASE=${ASM_VERSION/.[[:digit:]]-asm.*/}-asm
+ahr-cluster-ctl template $AHR_HOME/templates/istio-operator-$ASM_RELEASE.yaml > $ASM_CONFIG
+```
+
 ?. Install ASM 
 ```
 istioctl manifest apply -f $ASM_CONFIG
