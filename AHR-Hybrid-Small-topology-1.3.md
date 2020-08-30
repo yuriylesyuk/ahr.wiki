@@ -258,7 +258,7 @@ ahr-verify-ctl cert-is-valid $RUNTIME_SSL_CERT
 
 ## Apigee Organization Role for Current User Account
 
-
+If you are not a Project Owner or if you are automating Hybrid installation and use a Service Account, you or that SA needs to have an Apigee Organization Admin role
 
 ?. Get an account in the email format for us as a currently run user
 > NOTE: It is hard to generalize, but for a qwiklabs account, the format would be `user:$USER@qwiklabs.net`. If we need it for a Service account, we would use `serviceAccount:' prefix.
