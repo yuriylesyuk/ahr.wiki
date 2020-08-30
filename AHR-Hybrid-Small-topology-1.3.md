@@ -323,7 +323,7 @@ ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 ```
 
 
-## Test Hybrid Installation
+## Test Hybrid Installation: Manual
 
  Create a test proxy
 ?. Open apigee.google.com
@@ -349,6 +349,11 @@ ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 ?. Select ping proxy version to test in combobox
 
 ?. Start Trace Session
+
+## Test Hybrid Installation: provided example proxy bundle
+```
+$AHR_HOME/proxies/deploy.sh
+```
 
 ## Execute test request
 Test Request for Ping proxy
