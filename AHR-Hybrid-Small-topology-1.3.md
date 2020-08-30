@@ -172,7 +172,12 @@ Output:
 
 > NOTE: While troubleshooting, it is a good idea to use `asmctl validate` command
 > ```
-> $ asmctl validate
+> gcloud container clusters get-credentials $CLUSTER --zone=$CLUSTER_ZONE
+> ```
+> asmctl validate
+>
+> Output:
+> ```
 > [asmctl version 0.4.1]
 > Using Kubernetes context: qwiklabs-gcp-01-f8b51a666891_europe-west1-b_hybrid-cluster
 > To change the context, use the --context flag
