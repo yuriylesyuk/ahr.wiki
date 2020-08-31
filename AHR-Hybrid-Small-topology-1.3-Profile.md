@@ -29,8 +29,11 @@ ahr-runtime-ctl install-profile $PROJECT small
 ## To create a proxy
 
 ```
+export HYBRID_HOME=~/apigee-hybrid-install
+export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
+source $HYBRID_ENV
 $AHR_HOME/proxies/deploy.sh
-``
+```
 
 
 ## To execute a test request
