@@ -28,11 +28,9 @@ ahr-runtime-ctl install-profile $PROJECT small
 
 ## To create a proxy
 
-?. Open browser at
 ```
-https://apigee.google.com
-```
-and create a proxy.
+$AHR_HOME/proxies/deploy.sh
+``
 
 
 ## To execute a test request
