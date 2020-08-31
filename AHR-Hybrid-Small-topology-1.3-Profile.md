@@ -13,10 +13,17 @@ export REGION=us-central
 export ZONE=us-central-f
 ```
 
+?. Set up PROJECT environment variable. 
+> NOTE: Depending on which console session you're running and how, you may use different ways to set it up.
+> `$GOOGLE_CLOUD_PROJECT` is populated when you open Terminal inside GCP Console window.
+>
+```
+export PROJECT=$(gcloud config get-value project)
+```
 
 ?. Install a hybrid profile `small`
 ```
-ahr-runtime-ctl install-profile $GOOGLE_CLOUD_PROJECT small
+ahr-runtime-ctl install-profile $PROJECT small
 ```
 
 ## To create a proxy
