@@ -33,6 +33,7 @@ ahr-runtime-ctl install-profile $PROJECT small
 ## To create a proxy
 
 ```
+export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
 export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
 source $HYBRID_ENV
