@@ -9,8 +9,8 @@ export PATH=$AHR_HOME/bin:$PATH
 ```
 ?. If you want override default region and zone for a cluster location
 ```
-export REGION=us-central
-export ZONE=us-central-f
+export REGION=us-central1
+export ZONE=us-central1-f
 ```
 
 ?. Set up PROJECT environment variable. 
