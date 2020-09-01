@@ -16,7 +16,11 @@ export ZONE=us-central-f
 ?. Set up PROJECT environment variable. 
 > NOTE: Depending on which console session you're running and how, you may use different ways to set it up.
 > `$GOOGLE_CLOUD_PROJECT` is populated when you open Terminal inside GCP Console window.
->
+> Fro Qwiklabs project, you can use:
+> ```
+> export PROJECT=$(gcloud projects list --filter='project_id~qwiklabs-gcp' --format=value'(project_id)')
+> ```
+
 ```
 export PROJECT=$(gcloud config get-value project)
 ```
