@@ -7,10 +7,14 @@ git clone https://github.com/yuriylesyuk/ahr.git
 export AHR_HOME=$PWD/ahr
 export PATH=$AHR_HOME/bin:$PATH
 ```
-?. If you want override default region and zone for a cluster location
+?. If you want override default region and zone for a cluster location, as well as ASM version, define appropriate variable.
+
+> NOTE: Don't forget to either incorporate those values in the $HYBRID_ENV or re-apply them at the beginning of every new session.
 ```
 export REGION=us-central1
 export ZONE=us-central1-f
+
+export ASM_VERSION=1.5.9-asm.0
 ```
 
 ?. Set up PROJECT environment variable. 
