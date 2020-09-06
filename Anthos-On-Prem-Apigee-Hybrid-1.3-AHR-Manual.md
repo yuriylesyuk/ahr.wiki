@@ -212,6 +212,174 @@ NAME                   TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)      
 istio-ingressgateway   LoadBalancer   10.100.45.80   10.0.10.8     15020:32714/TCP,80:30387/TCP,443:30060/TCP,15030:32632/TCP,31400:32352/TCP,15443:30783/TCP   4m
 ```
 
+> NOTE: Make sure that for cert-manager-cainjector function correctly and doesn't crash. 
+> 
+> Adjust its yaml if required to turn off leader election for 1/1 pod only
+> ```
+> - --leader-elect=false
+> ```
+
+
+# Apigee Hybrid Runtime Installation
+
+?. Get apigeectl distibutive
+```
+ahr-runtime-ctl get
+```
+
+?. Configure APIGEECTL_HOME and add bin directory to your session PATH
+```
+export APIGEECTL_HOME=$HYBRID_HOME/apigeectl_1.3.0-c9606a3_linux_64
+export PATH=$APIGEECTL_HOME:$PATH
+```
+
+## Create Organization, Environment, and Environment group
+
+?. We would need wait-for-ready() function defined in ahr-lib.sh to make sure that an asynchronous apigeectl init|apply commands successfully provisioned all components. Let's instantiate it
+```
+source $AHR_HOME/bin/ahr-lib.sh
+```
+
+?. Verify if Organization name we are going to use passes validity checks
+```
+ahr-runtime-ctl org-validate-name $ORG
+```
+?. Create Organization and define Analytics region
+```
+ahr-runtime-ctl org-create $ORG --ax-region $AX_REGION
+```
+
+?. Create Environment $ENV
+```
+ahr-runtime-ctl env-create $ENV
+```
+?. Create Environment Group $ENV_GROUP
+
+```
+ahr-runtime-ctl env-group-create $ENV_GROUP $RUNTIME_HOST_ALIAS
+```
+?. Assign environment $ENV to the environment Group $ENV_GROUP
+```
+ahr-runtime-ctl env-group-assign $ORG $ENV_GROUP $ENV
+```
+
+
+## Create SAs, bind their Roles an Create JSON Keys 
+```
+ahr-sa-ctl create-sa all
+ahr-sa-ctl create-key all
+```
+
+## Configure Synchronizer
+
+?. Check that apigeeconnect is enabled
+```
+ahr-runtime-ctl org-config
+```
+?. Set the synchronizer service account
+```
+ahr-runtime-ctl setsync $SYNCHRONIZER_SA_ID
+```
+?. Check organisation configuration again to verify that synchroniser SA is configured correctly
+```
+ahr-runtime-ctl org-config
+```
+
+## Create SSC Certificate and KEY
+?. OPTIONAL: Unless you already provisioned ingress gateway certificate and key, you can create a self-signed certificate. ?. If you did, make sure you set up correct variables: RUNTIME_SSL_CERT and RUNTIME_SSL_KEY
+```
+ahr-verify-ctl cert-create-ssc $RUNTIME_SSL_CERT $RUNTIME_SSL_KEY $RUNTIME_HOST_ALIAS
+```
+?. Check certificate correctness
+```
+openssl x509 -in $RUNTIME_SSL_CERT -text -noout
+```
+
+## Install Apigee Hybrid Runtime
+
+?. Install required hybrid auxiliary components
+```
+ahr-runtime-ctl apigeectl init -f $RUNTIME_CONFIG
+```
+
+?. Wait it they are fully ready
+```
+ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
+```
+
+?. Install hybrid runtime components
+```
+ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG
+```
+?. Wait it they are fully ready
+```
+ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
+```
+## Create and deploy a test proxy
+```
+$AHR_HOME/proxies/deploy.sh
+```
+
+## Send Trace Request
+```
+curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+```
+
+
+# Resource Rebalancing
+In case you're working with a demo or dev cluster constrained with resources (vCPUs and/or RAM), you can adjust resource requirements.
+
+
+?. ASM Components
+```
+vi $ASM_CONFIG
+```
+istio-operator.yaml:
+```
+          hpaSpec:
+            minReplicas: 1
+            maxReplicas: 1
+```
+
+?. Apigee Hybrid Runtime components
+```
+vi $HYBRID_ENV
+```
+```
+authz:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+
+runtime:
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+
+cassandra:
+  resources:
+    requests:
+      cpu: 200m
+      memory: 300Mi
+
+udca:
+  resources:
+    requests:
+      cpu: 150m
+      memory: 128Mi
+  fluentd:
+    resources:
+      requests:
+        cpu: 200m
+        memory: 128Mi
+```
+
+
+
+
+
 
 
 
