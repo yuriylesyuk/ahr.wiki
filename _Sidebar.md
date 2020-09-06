@@ -18,7 +18,6 @@
   * [List of Components for Air-gapped Deployments](List-of-Components-for-Air-gapped-Deployments)
 
 ### Archive
-  * [Detailed Getting Started yada-yada](Detailed-Getting-Started-yada-yada)
   * [Single-Zone Cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
   * [Multi-Zone Cluster, Large footprint](Multi-Zone-Cluster,-Large-footprint)
   * [Multi-Region Cluster, Large footprint](Multi-Region-Cluster,-Large-footprint)
