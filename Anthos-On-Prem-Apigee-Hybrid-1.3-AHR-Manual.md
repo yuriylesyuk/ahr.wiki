@@ -10,7 +10,9 @@ not fit for human consumption yet
 # Install Apigee Hybrid 1.3 on Anthos GKE On-Prem 1.3
 
 
-After you have prepared your Anthos on-prem environment, you can install Apigee hybrid the-hard-way(tm).
+After you have prepared your Anthos on-prem environment, you can install Apigee hybrid using AHR. in a nutshell, AHR is a wrapper on 'manual' gcloud, kubectl, and curl commands form Apigee Hybrid documentation steps [](https://cloud.google.com/apigee/docs/hybrid/v1.3/install-create-cluster-anthos). 
+
+Apigee hybrid the-hard-way(tm).
 
 ## Task 1. Prepare working environment
 We are going to define environment variables that will help us manage the installation process and reuse copy-and-paste commands with minimal editing.
