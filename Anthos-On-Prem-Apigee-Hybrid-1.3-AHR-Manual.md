@@ -47,8 +47,22 @@ sudo apt install -y jq
 
 ## Task ?. Configure Environment Variable that control Apigee Hybrid installation process
 
-?.
+?. Configure HYBRID_HOME directory location and HYBRID_ENV environment variables configuration file
+```
+export HYBRID_HOME=~/apigee-hybrid-install
+export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
+```
 
+?. Create $HYBRID_HOME directory and clone single zone small hybrid 1.3 template
+```
+mkdir -p $HYBRID_HOME
+cp $AHR_HOME/examples/hybrid-sz-s-1.3.sh $HYBRID_ENV
+```
+?. Populate $PROJECT variable and verify it
+```
+export PROJECT=$(gcloud config get-value project)
+echo $PROJECT
+```
 
 
 
