@@ -14,6 +14,9 @@
   * [AHR Hybrid Small topology 1.3 | Manual](AHR-Hybrid-Small-topology-1.3)
   * [Anthos On-Prem Apigee Hybrid 1.3 | AHR Manual](Anthos-On-Prem-Apigee-Hybrid-1.3-AHR-Manual)
   * [Anthos On-Prem Apigee Hybrid 1.2 'Hard Way'](Anthos-On-Prem-Apigee-Hybrid-Hard-Way-1.2)
+
+  * [List of Components for Air-gapped Deployments](List-of-Components-for-Air-gapped-Deployments)
+
 ### Archive
   * [Detailed Getting Started yada-yada](Detailed-Getting-Started-yada-yada)
   * [Single-Zone Cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
