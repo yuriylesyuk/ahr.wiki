@@ -288,6 +288,15 @@ openssl x509 -in $RUNTIME_SSL_CERT -text -noout
 
 ## Install Apigee Hybrid Runtime
 
+?. Generate Runtime Configuration yaml file
+```
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-130-template.yaml > $RUNTIME_CONFIG
+```
+?. Inspect generated runtime configuration file
+```
+vi $RUNTIME_CONFIG
+```
+
 ?. Install required hybrid auxiliary components
 ```
 ahr-runtime-ctl apigeectl init -f $RUNTIME_CONFIG
