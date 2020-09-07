@@ -14,6 +14,7 @@ export PATH=$AHR_HOME/bin:$PATH
 export REGION=us-central1
 export ZONE=us-central1-f
 
+# export ASM_VERSION=1.6.8-asm.9
 export ASM_VERSION=1.5.9-asm.0
 ```
 
