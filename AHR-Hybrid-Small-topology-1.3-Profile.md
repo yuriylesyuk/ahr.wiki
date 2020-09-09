@@ -40,6 +40,8 @@ ahr-runtime-ctl install-profile $PROJECT small
 export AHR_HOME=~/ahr
 export PATH=$AHR_HOME/bin:$PATH
 
+source $AHR_HOME/bin/ahr-completion.bash
+
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
 export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
@@ -49,6 +51,8 @@ source <(kubectl completion bash)
 
 export ASM_HOME=$HYBRID_HOME/istio-$ASM_VERSION
 export PATH=$ASM_HOME/bin:$PATH
+
+source $ASM_HOME/tools/istioctl.bash
 
 export APIGEECTL_HOME=$HYBRID_HOME/$(tar tf $HYBRID_HOME/$HYBRID_TARBALL | grep VERSION.txt | cut -d "/" -f 1)
 export PATH=$APIGEECTL_HOME:$PATH
