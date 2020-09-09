@@ -14,8 +14,8 @@ export PATH=$AHR_HOME/bin:$PATH
 export REGION=us-central1
 export ZONE=us-central1-f
 
-# export ASM_VERSION=1.6.8-asm.9
-export ASM_VERSION=1.5.9-asm.0
+# export ASM_VERSION=1.5.9-asm.0
+export ASM_VERSION=1.6.8-asm.9
 ```
 
 ?. Set up PROJECT environment variable. 
@@ -34,6 +34,26 @@ export PROJECT=$(gcloud config get-value project)
 ```
 ahr-runtime-ctl install-profile $PROJECT small
 ```
+
+## To reset environment in a new session
+```
+export AHR_HOME=~/ahr
+export PATH=$AHR_HOME/bin:$PATH
+
+export PROJECT=$(gcloud config get-value project)
+export HYBRID_HOME=~/apigee-hybrid-install
+export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
+source $HYBRID_ENV
+
+
+export ASM_HOME=$HYBRID_HOME/istio-$ASM_VERSION
+export PATH=$ASM_HOME/bin:$PATH
+
+export APIGEECTL_HOME=$HYBRID_HOME/$(tar tf $HYBRID_HOME/$HYBRID_TARBALL | grep VERSION.txt | cut -d "/" -f 1)
+export PATH=$APIGEECTL_HOME:$PATH
+```
+
+
 
 ## To create a proxy
 
