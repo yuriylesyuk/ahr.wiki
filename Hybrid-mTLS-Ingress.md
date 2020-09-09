@@ -14,11 +14,12 @@ Status: Draft 1/2
 > ```
 
 ## Create Certificate Authority home directory
-
+```
 export CA_HOME=$HYBRID_HOME/ca
 
 mkdir $CA_HOME
 cd $CA_HOME
+```
 
 ## Provide CA default configuration
 
