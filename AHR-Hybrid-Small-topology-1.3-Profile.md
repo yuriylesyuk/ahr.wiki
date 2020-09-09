@@ -45,6 +45,7 @@ export HYBRID_HOME=~/apigee-hybrid-install
 export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
 source $HYBRID_ENV
 
+source <(kubectl completion bash)
 
 export ASM_HOME=$HYBRID_HOME/istio-$ASM_VERSION
 export PATH=$ASM_HOME/bin:$PATH
