@@ -654,19 +654,75 @@ openssl rsa -modulus -noout -in secret-key.pem | openssl md5
 
 # New SSL Configuration
 
+[WIP: 50%, workable but with caveats] 
+
+We are going to create a set of root CA and leaf certificate, as well as their keys. We deliberatly will chose different hostname for our ingress. Then we will reconfigure our ingress to the new configuration.
+
+?. clone the environment so we have to ingress configurations in the same session
+```
+export RUNTIME_CONFIG_DEMO=/home/$USER/apigee-hybrid-install/runtime-sz-demo.yaml
+
+export RUNTIME_HOST_ALIAS_DEMO=mtls-emea-cs-hybrid-demo6-test.hybrid-apigee.net
+
+export RUNTIME_SSL_CERT_DEMO=$HYBRID_HOME/server-demo6-chain.pem
+```
+
+
 ?.
-
-?. 
 ```
-curl edit hostnames
+[clone command from the 
+https://github.com/yuriylesyuk/ahr/wiki/Hybrid-mTLS-Ingress
+
+Create Certificate Authority home directory
+Provide CA default configuration
+Generate Server Certificate only
+]
 ```
 
-?. 
+?. Patch hostnames property of the environment group $ENV_GROUP
+
 ```
- apigeectl apply -f $RUNTIME_CONFIG_SEC --settings virtualhosts --org $ORG --env $ENV
+curl -X PATCH -H "Authorization: Bearer $(token)" -H "Content-Type: application/json" https://apigee.googleapis.com/v1/organizations/$ORG/envgroups/$ENV_GROUP --data-binary @- <<EOT
+{
+  "name": "$ENV_GROUP",
+  "hostnames": [ $HOSTNAMES ]
+}
+EOT
+```
+
+?. You can open Edge ui at apigee.google.com to verify the change visually
+
+TODO [  ] snapshot
+
+
+?. get ready LOG
+
+
+?. apply changes to the vertualhost logical Apigee object
+```
+ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG_DEMO --settings virtualhosts --org $ORG --env $ENV
 ```
 
 
+?. observe log entries
+```
+<>
+```
+
+
+?.  verify certificates served by Envoy
+```
+echo | openssl s_client -showcerts -connect $RUNTIME_IP:443 -servername $RUNTIME_HOST_ALIAS_DEMO
+```
+
+?. Send a test request
+```
+curl --cacert $RUNTIME_SSL_CERT_DEMO https://$RUNTIME_HOST_ALIAS_DEMO/ping -v --resolve "$RUNTIME_HOST_ALIAS_DEMO:443:$RUNTIME_IP" --http1.1
+```
+
+
+
+---
 
 # When things go wrong
 
