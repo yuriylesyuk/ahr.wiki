@@ -42,11 +42,6 @@ export RUNTIME_HOST_ALIAS=
 export RUNTIME_IP=
 ```
 
-# IIGW_POD -- Istio Ingress Gateway Pod
-```
-export IIGW_POD=$(istioctl proxy-status | awk '/^istio-ingressgateway-/{print $1}')
-```
-
 # helper functions to manage token auto-refresh, etc.
 ```
 function token { echo -n "$(gcloud config config-helper --force-auth-refresh | grep access_token | grep -o -E '[^ ]+$')" ; }
@@ -132,7 +127,7 @@ Session ended, resume using 'kubectl attach curl -c curl -i -t' command when the
 ```
 Notice the command you can use to attach to the container again
 
-### Send request to nodePort
+### Send request to nodeIP:nodePort
 
 ?. Display list of your cluster nodes and pick any external IP access
 ```
@@ -157,7 +152,7 @@ spec:
   ports:
   ...
   - name: https
-    nodePort: 31100
+    nodePort: 32596
     port: 443
     protocol: TCP
     targetPort: 443
@@ -169,6 +164,8 @@ Make a note of a node port value
 ?. Copy certificate file into busyboxplus:curl containter
 ```
 kubectl cp $RUNTIME_SSL_CERT default/curl:/tmp
+kubectl exec -n default curl -- tar cf - hybrid-cert.pem | tar xf - -C /tmp/hybrid-cert.pem
+tar cf - $RUNTIME_SSL_CERT | kubectl exec -i -n default curl -- tar xf - -C /tmp
 ```
 
 
@@ -179,23 +176,27 @@ kubectl attach curl -c curl -i -t
 
 ?. Define env variables
 ```
-export RUNTIME_HOST_ALIAS=qwiklabs-gcp-02-f5f593f8fad0-test.hybrid-apigee.net
+export RUNTIME_SSL_CERT=/tmp/hybrid-cert.pem
+export RUNTIME_HOST_ALIAS=qwiklabs-gcp-02-ff5058b7dea6-test.hybrid-apigee.net
 export RUNTIME_IP=10.132.0.3
-export NODE_PORT=31100
+export NODE_PORT=32596
 ```
 
 
 ?. Use a node address and nodePort to call the /ping proxy
 ```
-curl https://$RUNTIME_HOST_ALIAS:$NODE_PORT/ping -v --resolve "$RUNTIME_HOST_ALIAS:$NODE_PORT:$RUNTIME_IP" --http1.1
+curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS:$NODE_PORT/ping -v --resolve "$RUNTIME_HOST_ALIAS:$NODE_PORT:$RUNTI
+ME_IP" --http1.1
 
 * SSLv3, TLS handshake, Client hello (1):
 ...
-> Host: qwiklabs-gcp-02-f5f593f8fad0-test.hybrid-apigee.net:31100
+> Host: qwiklabs-gcp-02-ff5058b7dea6-test.hybrid-apigee.net:32596
 > Accept: */*
 >
 < HTTP/1.1 200 OK
+< host: qwiklabs-gcp-02-ff5058b7dea6-test.hybrid-apigee.net:32596
 ...
+< date: Tue, 15 Sep 2020 20:07:55 GMT
 < server: apigee
 <
 pong
@@ -203,9 +204,74 @@ pong
 
 
 
-
-
 ### Send request to istioingress cluster IP
+
+?. Get istio-ingressgateway.istio-system service cluster IP address and port
+```
+kubectl get svc -n istio-system istio-ingressgateway
+NAME                   TYPE           CLUSTER-IP   EXTERNAL-IP    PORT(S)                                                                                      AGE
+istio-ingressgateway   LoadBalancer   10.4.6.183   35.233.39.57   15020:31463/TCP,80:30881/TCP,443:32596/TCP,15030:30952/TCP,31400:30780/TCP,15443:31380/TCP   42m
+```
+Make a note of the CLUSTER_IP address
+
+?. In the busyboxplus:curl container, configure environment variables
+```
+export RUNTIME_HOST_ALIAS=qwiklabs-gcp-02-ff5058b7dea6-test.hybrid-apigee.net
+export RUNTIME_IP=10.4.6.183
+```
+
+?. Execute curl request
+```
+curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+
+* SSLv3, TLS handshake, Client hello (1):
+...
+> GET /ping HTTP/1.1
+> User-Agent: curl/7.35.0
+> Host: qwiklabs-gcp-02-ff5058b7dea6-test.hybrid-apigee.net
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< host: qwiklabs-gcp-02-ff5058b7dea6-test.hybrid-apigee.net
+...
+< content-length: 4
+< date: Tue, 15 Sep 2020 20:15:31 GMT
+< server: apigee
+<
+pong
+```
+
+
+## Check Envoy access log
+
+
+?. Get ingress gateway pod name. IIGW_POD stands for Istio Ingress Gateway Pod
+
+```
+
+export IIGW_POD=$(kubectl get pod -n istio-system| awk '/^istio-ingressgateway-/{print $1}')
+```
+
+
+?. In one ssh terminal, start envoy log in a tail mode
+```
+kubectl logs -n istio-system $IIGW_POD -f
+```
+
+?. Send a request using any method from the previous section. For example,
+```
+curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+```
+
+
+Observe an access log record in the envoy log output
+
+```
+{"request_time":"5","user_agent":"curl/7.64.0","request":"GET /ping HTTP/1.1","start_time":"2020-09-15T20:59:59.744Z","request_id":"626028ca-ed1c-4aff-af9a-dadf9d34a639","x_forwarded_for":"10.0.0.1","tls_protocol":"TLSv1.3","bytes_received":"0","request_path":"/ping","request_protocol":"HTTP/1.1","upstream_address":"10.0.2.4:8443","upstream_response_flags":"-","status":"200","bytes_sent":"4","upstream_response_time":"5","status_details":"via_upstream","request_method":"GET","upstream_cluster":"outbound|8443|v132-gdnyx|apigee-runtime-qwiklabs-gcp-02-test-92dfb9c.apigee.svc.cluster.local","host":"qwiklabs-gcp-02-ff5058b7dea6-test.hybrid-apigee.net","sni_host":"qwiklabs-gcp-02-ff5058b7dea6-test.hybrid-apigee.net","remote_address":"10.0.0.1:10135","upstream_service_time":"-","apigee_dynamic_data":"{\"x_apigee_proxy\":\"/organizations/qwiklabs-gcp-02-ff5058b7dea6/environments/test/apiproxies/ping/revisions/1\",\"x_apigee_proxy_basepath\":\"/ping\",\"x_apigee_tls_cipher\":\"TLS_AES_256_GCM_SHA384\",\"x_apigee_tls_protocol\":\"TLSv1.3\",\"x_apigee_environment\":\"test\",\"x_apigee_message_id\":\"626028ca-ed1c-4aff-af9a-dadf9d34a639\",\"x_envoy_expected_rq_timeout_ms\":\"300000\",\"x_apigee_region\":\"europe-west1\",\"x_envoy_upstream_service_time\":\"4\",\"x_apigee_dp_color\":\"v132\",\"x_apigee_tls_server_name\":\"qwiklabs-gcp-02-ff5058b7dea6-test.hybrid-apigee.net\",\"x_apigee_organization\":\"qwiklabs-gcp-02-ff5058b7dea6\"}"}
+```
+
+
+
 
 
 
@@ -349,7 +415,7 @@ metadata:
 type: Opaque
 ```
 
-## Istio Ingress Gateway 
+### Envoy Listener configuration
 ?. Display istio ingress gateway pod name
 
 ```
@@ -469,11 +535,10 @@ Output
 ...
 ````
 
+### istio-ingressgateway Service configuration
 
-
-## 
-
-?. Service: istio-ingressgateway <-- generated by istioctl install -f <IstioOperator>
+?. Service: istio-ingressgateway 
+> NOTE: This service is generated by istioctl install -f <IstioOperator>
 
 * Observe: clusterIP
 * Observe: nodePort
@@ -558,36 +623,36 @@ status:
 
 ## Download certificate and key and validate if they match
 
+We are going to troubleshoot a certificate chain and a key configured in our secret and served by SDS to the Envoy configuration.
 
 ?. 
 
 ```
-
-```
-?. Validate key and cert digests match
-```
-openssl rsa -check -noout -in hybrid-key.pem | openssl md5
-openssl rsa -modulus -noout -in hybrid-key.pem | openssl md5
+kubectl get secret -n istio-system $ORG-$ENV_GROUP -o jsonpath='{.data.cert}' |base64 -d > secret-cert.pem
+kubectl get secret -n istio-system $ORG-$ENV_GROUP -o jsonpath='{.data.key}' |base64 -d > secret-key.pem
 ```
 
+?. Get cert digests
+```
+openssl x509 -modulus -noout -in secret-cert.pem | openssl md5
+
+(stdin)= 53b05fea3bd7b2b2c6f40256696f29a3
+```
+
+?. Get key digest
+```
+openssl rsa -modulus -noout -in secret-key.pem | openssl md5
+
+(stdin)= 53b05fea3bd7b2b2c6f40256696f29a3
+```
+
+?. Compare them. If they are wrong, sort the cert and key first. It happens. No worries.
 
 
 
 
 
-
-
-
-
-
-
-
-??? Logs
-kubectl logs -n istio-system istio-ingressgateway-7595b4879d-pw589
-
-
-
-## New SSL Configuration
+# New SSL Configuration
 
 ?.
 
@@ -602,11 +667,16 @@ curl edit hostnames
 ```
 
 
-## Wrong Key
 
+# When things go wrong
 
 
 ## Wrong Trust Chain Certificate Order
+
+
+
+## Wrong Key
+
 
 
 
