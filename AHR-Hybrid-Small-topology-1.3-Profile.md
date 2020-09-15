@@ -24,6 +24,7 @@ export ASM_VERSION=1.6.8-asm.9
 > Fro Qwiklabs project, you can use:
 > ```
 > export PROJECT=$(gcloud projects list --filter='project_id~qwiklabs-gcp' --format=value'(project_id)')
+> gcloud config set project $PROJECT
 > ```
 
 ```
