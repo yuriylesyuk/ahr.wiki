@@ -42,7 +42,7 @@ export RUNTIME_HOST_ALIAS=
 export RUNTIME_IP=
 ```
 
-# helper functions to manage token auto-refresh, etc.
+?. Define a helper function to manage token auto-refresh
 ```
 function token { echo -n "$(gcloud config config-helper --force-auth-refresh | grep access_token | grep -o -E '[^ ]+$')" ; }
 ```
