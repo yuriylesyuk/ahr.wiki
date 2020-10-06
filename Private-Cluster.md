@@ -400,7 +400,7 @@ Interrupt it by pressing `Ctrl+C`.
 ```
 export SHELL_IP=$(dig +short myip.opendns.com @resolver1.opendns.com)
 ```
-?. Whitelist this IP address
+?. Allowlist this IP address
 ```
 gcloud container clusters update $CLUSTER \
     --zone=$CLUSTER_ZONE \
