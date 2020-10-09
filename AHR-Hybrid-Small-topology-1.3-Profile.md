@@ -1,13 +1,13 @@
 ## To install small, single-zone topology using profiles
 
-?. Get ahr sources and set up AHR_HOME and PATH for ahr bin/ directory
+1. Get ahr sources and set up AHR_HOME and PATH for ahr bin/ directory
 ```
 git clone https://github.com/yuriylesyuk/ahr.git
 
 export AHR_HOME=$PWD/ahr
 export PATH=$AHR_HOME/bin:$PATH
 ```
-?. If you want override an installation platform, default region and zone for a cluster location, as well as ASM version, define appropriate variable.
+2. [OPTIONAL] If you want override an installation platform, default region and zone for a cluster location, as well as ASM version, define appropriate variable.
 
 > NOTE: Don't forget to either incorporate those values in the $HYBRID_ENV or re-apply them at the beginning of every new session.
 ```
@@ -20,7 +20,7 @@ export ZONE=us-central1-f
 export ASM_VERSION=1.6.11-asm.1
 ```
 
-?. Set up PROJECT environment variable. 
+3. Set up PROJECT environment variable. 
 > NOTE: Depending on which console session you're running and how, you may use different ways to set it up.
 > `$GOOGLE_CLOUD_PROJECT` is populated when you open Terminal inside GCP Console window.
 > Fro Qwiklabs project, you can use:
@@ -31,9 +31,10 @@ export ASM_VERSION=1.6.11-asm.1
 
 ```
 export PROJECT=$(gcloud config get-value project)
+echo $PROJECT
 ```
 
-?. Install a hybrid profile `small`
+4. Install a hybrid profile `small`
 ```
 ahr-runtime-ctl install-profile $PROJECT small
 ```
