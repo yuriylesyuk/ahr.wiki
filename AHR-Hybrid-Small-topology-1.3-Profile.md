@@ -1,4 +1,4 @@
-## To install small, single-zone topology using profiles
+## To install small, single-zone topology and asm-gcp, using profiles
 
 1. Get ahr sources and set up AHR_HOME and PATH for ahr bin/ directory
 ```
@@ -36,7 +36,7 @@ echo $PROJECT
 
 4. Install a hybrid profile `small`
 ```
-ahr-runtime-ctl install-profile $PROJECT small
+ahr-runtime-ctl install-profile $PROJECT small asm-gcp
 ```
 
 ## To reset environment in a new session
