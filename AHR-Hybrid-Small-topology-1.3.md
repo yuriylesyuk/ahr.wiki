@@ -147,15 +147,18 @@ ahr-cluster-ctl asm-template $ASM_TEMPLATE > $ASM_CONFIG
 > NOTE: in this case, we need to define PROJECT_NUMBER. MESH_ID is a `proj-$PROJECT_NUMBER` value. We use $ref to preserve original istio-operator.yaml comments intact. They are useless for kpt, as the markers are broken. They still are a good reference.
 
 ```
+export ASM_PROFILE=asm-gcp
+
 export PROJECT_NUMBER=$(gcloud projects describe ${PROJECT} --format="value(projectNumber)")
 export ref=\$ref
 
-export ASM_RELEASE=${ASM_VERSION/.[[:digit:]]-asm.*/}-asm
-ahr-cluster-ctl template $AHR_HOME/templates/istio-operator-$ASM_RELEASE.yaml > $ASM_CONFIG
+export ASM_RELEASE=$(echo "$ASM_VERSION"|awk '{sub(/\.[0-9]+-asm\.[0-9]+/,"");print}')
+
+ahr-cluster-ctl template $AHR_HOME/templates/istio-operator-$ASM_RELEASE-$ASM_PROFILE.yaml > $ASM_CONFIG
 ```
 
 ?. Install ASM
-NOTE: notice that we are using asm-gcp profile hardcoded in the istio-operator.yaml `spec.profile` field.
+NOTE: notice that we are using asm-gcp profile hardcoded in the istio-operator.yaml `spec.profile` field, that's why we don't need to use explicit profile command-line option
 ```
 istioctl manifest apply -f $ASM_CONFIG
 ```
