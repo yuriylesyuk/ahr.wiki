@@ -240,7 +240,8 @@ ahr-runtime-ctl env-group-assign $ORG $ENV_GROUP $ENV
 
 ?. Create all apigee component Services Accounts in directory `SA_DIR`
 ```
-ahr-sa-ctl create all
+ahr-sa-ctl create-sa all
+ahr-sa-ctl create-key all
 ```
 ?. Configure synchronizer and apigeeconnect component
 ```
