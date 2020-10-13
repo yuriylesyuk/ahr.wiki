@@ -27,7 +27,7 @@ mkdir -p $HYBRID_HOME
 ```
 ?. Use provided example configuraton for a small footprint hybrid runtime cluster.
 ```
-cp $AHR_HOME/examples/hybrid-sz-s-1.3.0.sh $HYBRID_ENV
+cp $AHR_HOME/examples/hybrid-sz-s-1.3.sh $HYBRID_ENV
 ```
 
 TODO: Add tour on HYBRID_ENV variables; or vi `$HYBRID_ENV`
