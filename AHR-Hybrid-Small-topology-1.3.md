@@ -107,7 +107,7 @@ kubectl apply --validate=false -f $CERT_MANAGER_MANIFEST
 TODO: convert into a single operation, ahr-*-ctl
 TODO: WIP: there are some differences in installing 1.5.x and 1.6.x 
 
-?. Fetch ASM installation files
+?. Get ASM installation files
 ```
 ahr-cluster-ctl asm-get $ASM_VERSION
 ```
@@ -197,7 +197,7 @@ Output:
 > kubectl delete namespace istio-system
 > ```
 # Apigee Hybrid Runtime Installation
-?. Fetch Hybrid distribution code
+?. Get Hybrid distribution code
 ```
 ahr-runtime-ctl get
 ```
@@ -291,7 +291,7 @@ gcloud projects add-iam-policy-binding $PROJECT --member $ACCOUNT --role roles/a
 
 ?. Generate Runtime Configuration yaml file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-130-template.yaml > $RUNTIME_CONFIG
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-13-template.yaml > $RUNTIME_CONFIG
 ```
 ?. Inspect generated runtime configuration file
 ```
