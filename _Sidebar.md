@@ -10,8 +10,11 @@
   * [Templating](ahr-user-guide#templating)
 
 ### Scenarios
-  * [AHR Hybrid Small topology 1.3 | Profile](AHR-Hybrid-Small-topology-1.3-Profile)
-  * [AHR Hybrid Small topology 1.3 | Manual](AHR-Hybrid-Small-topology-1.3)
+  * [GKE Hybrid Small topology 1.3 | AHR Profile](AHR-Hybrid-Small-topology-1.3-Profile)
+  * [GKE Hybrid Small topology 1.3 | AHR Manual](AHR-Hybrid-Small-topology-1.3)
+
+  * [AKS Hybrid Small Topology 1.3 | AHR Manual](AKS-Hybrid-Small-topology-1.3-AHR-Manual)
+
   * [Anthos On-Prem Apigee Hybrid 1.3 | AHR Manual](Anthos-On-Prem-Apigee-Hybrid-1.3-AHR-Manual)
   * [Anthos On-Prem Apigee Hybrid 1.2 'Hard Way'](Anthos-On-Prem-Apigee-Hybrid-Hard-Way-1.2)
 ---
