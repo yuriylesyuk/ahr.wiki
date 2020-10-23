@@ -11,7 +11,7 @@ __What to expect:__
 
 __Duration:__ 60m
 
-__Prerequisites:++
+__Prerequisites:__
 * Azure project and a resource group;
 * GCP project
 
