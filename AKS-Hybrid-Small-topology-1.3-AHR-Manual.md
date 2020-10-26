@@ -542,12 +542,7 @@ The result should look like this:
 > WARNING: If you are using Azure DNS for your service, you need to apply a DNS label to the service.
 
 
-?. Process the template to obtain $ASM_CONFIG file.
-```
-$AHR_HOME/templates/istio-operator-$ASM_RELEASE-$ASM_PROFILE.yaml > $ASM_CONFIG
-```
-
-Process provided template file suitable for on-prem ASM installation
+?. Process the template to obtain $ASM_CONFIG file suitable for on-prem ASM installation
 ```
 ahr-cluster-ctl template $HYBRID_HOME/istio-operator-aks-template.yaml > $ASM_CONFIG
 ```
