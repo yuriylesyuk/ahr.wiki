@@ -23,6 +23,9 @@ This is the must enterprise security requirement. There is number of hardening o
 * private container repository
 * explicit egress control
 * no external access (via jumpbox) (overrides master authorized networks)
+* network proxies from k8s components to the Internet https://cloud.google.com/solutions/creating-kubernetes-engine-private-clusters-with-net-proxies
+
+
 
 We will revisit them in turn, but let's start with the first two.
 
