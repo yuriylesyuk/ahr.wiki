@@ -1365,13 +1365,14 @@ TODO: output
 
 
 
-## GCP Remove resources
+## GCP Delete resources
+
+TODO: add
 
 
-
+```
 # vm-gke
 gcloud compute instances delete vm-gcp --zone=$GCP_ZONE
-
 
 
 
@@ -1382,12 +1383,12 @@ gcloud compute addresses delete $xxx \
     --region $GCP_REGION \
     --project $PROJECT
 
+...
+```
 
-
-## GCP Delete resources
 ## Azure Delete resources
 
-
+```
 # vm at gcp
 
 
@@ -1400,13 +1401,8 @@ az vm delete -n vm-az -g $RESOURCE_GROUP
 # vm: nsg
 az network nsg list
 # vm: disks
+TODO: 
 az disk list
-
-
-
-
-
-
 
 # 
 az network vpn-connection delete --name VNetToVPC --resource-group $RESOURCE_GROUP 
@@ -1426,7 +1422,7 @@ az network local-gateway delete --name $GCP_VPC --resource-group $RESOURCE_GROUP
 az network vnet delete \
  --name $AZ_VNET \
  --resource-group $RESOURCE_GROUP 
-
+```
 
 
 
