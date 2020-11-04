@@ -14,9 +14,10 @@ We are assuming no default networks or default range allocations. We are going t
 ## GCP and Azure network planning
 
 ?. Let's be organized and tidy and put all installation files into one directory.
-
+```
 export HYBRID_HOME=~/mch-hybrid-install
 mkdir -p $HYBRID_HOME
+```
 
 ?. The `multicloud-gke-ask.env` file contains variables we need to set up networking in and across GCP and Azure clouds.
 
@@ -134,13 +135,19 @@ gcloud compute firewall-rules create fr-$GCP_VPC-icmp --network $GCP_VPC --allow
 We are going to follow Azure instructions on creation of VPN Gateway using CLI. You can refer to this page for more detailed explanations: 
 https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-site-to-site-resource-manager-cli
 
-?. Install az command; accept defaults by "pressing" Enter 4 times.
+?. Install az command with default settings:
+
+> NOTE: Use this if you wish to run an interactive version:
+> ```
+> curl -L https://aka.ms/InstallAzureCli | bash
+> ```
+
 ```
-echo -e "\n\n\n\n" | curl -L https://aka.ms/InstallAzureCli | bash
+ pip3 install azure-cli
 ```
-?. Install script configures PATH for az command as well as bash completion. Let's open a new shell to initialise those.
+?. Install script configures PATH for az command as well as bash completion. Re-init your PATH variable to add ~/.local/bin directory, where the az is installed.
 ```
-bash 
+source ~/.profile
 ```
 ?. Authenticate into your az account
 ```
@@ -316,8 +323,7 @@ gcloud compute routes create $GCP_VPC_VPN_ROUTE \
 az network vpn-connection create --name VNetToVPC --resource-group $RESOURCE_GROUP --vnet-gateway1 $AZ_VNET_GW --location $AZ_REGION --shared-key $PSK --local-gateway2 $GCP_VPC
 ```
 
-It takes 5 to 10 minutes to establish the connection.
-
+It might take some time to establish connection. 
 
 
 
@@ -336,9 +342,9 @@ detailedStatus: Tunnel is up and running.
 status:         ESTABLISHED
 ```
 
-?. Console
+?. Console: NETWORKING, Hybrid Connectivity, VPN
 
-TODO: snapshot
+![GKE VPN Connection Status](images/gke-aks-h1.3-mc-gke-vpn-status.png)
 
 ## Azure: Check VPN Tunnel Status
 
@@ -352,19 +358,17 @@ az network vpn-connection show --name VNetToVPC --resource-group $RESOURCE_GROUP
 ```
 
 
-?. Portal
+?. Portal: All Services, Other, Virtual network gateways. Open $AZ_VNET_GW; Connections:
 
 
-TODO: snapshop
-
-
+![Az VNET Gateway Connection Status](images/gke-aks-h1.3-mc-az-vnet-gw-conn.png)
 
 
 ## Testing the tunnel
 
 ### Azure: create vm
 ```
-az vm create -n vm-az -g $RESOURCE_GROUP --location $AZ_REGION --subnet $AZ_VNET_SUBNET_ID --image ubuntults --data-disk-sizes-gb 10 20 --size Standard_DS2_v2 --generate-ssh-keys
+az vm create -n vm-az -g $RESOURCE_GROUP --location $AZ_REGION --vnet-name $AZ_VNET --subnet $AZ_VNET_SUBNET --image ubuntults --data-disk-sizes-gb 10 20 --size Standard_DS2_v2 --generate-ssh-keys
 
 # --ssh-dest-key-path
 # --ssh-key-values
@@ -393,7 +397,7 @@ ssh 20.71.109.28 -i ~/.ssh/id_rsa
 
 ?. In the terminal,
 ```
-ping 10.132.0.2
+ping 10.0.0.2
 
 PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
 64 bytes from 10.0.0.2: icmp_seq=1 ttl=63 time=13.1 ms
@@ -426,39 +430,13 @@ PING 10.4.0.4 (10.4.0.4) 56(84) bytes of data.
 rtt min/avg/max/mdev = 13.429/13.793/14.244/0.364 ms
 ```
 
-
-
-## Opening Cassandra Ports: 7000, 7001
-
-?. Create VPC firewall rule
-```
-gcloud compute firewall-rules create fr-$GCP_VPC-cs-inc --network $GCP_VPC --allow tcp:7000,tcp:7001
-```
-
-?. at vm-az
-```
-# to start an nc server in a listening mode
-nc -v -l 0.0.0.0 -p 7000
-
-# to establish/check connectivity
-nc -v 10.0.0.2 7000
-```
-
-?. at vm-gcp
-```
-sudo apt install -y netcat
-
-
-nc -v 10.4.0.4 7000
-```
-
 # Apigee Hybrid Multi-Cloud Install
 
 
 
 # Config files layout
 
-For a convenince, we have all additional config files defined here. We instanciate them by running following cat commands. 
+For a convenince, we have all additional config files defined here. We instantiate them by running following cat commands. 
 
 The environment config files are related in a way to modularise/optimise settings location.  
 ![config files structure](images/gke-aks-h1.3-mc-env-config.png)
@@ -632,23 +610,6 @@ export RUNTIME_IP=203.0.113.10
 EOF
 ```
 
-?. Configure a new session. For any new shell you open, this set of commands configures starting environment
-
-```
-export PROJECT=$(gcloud projects list --filter='project_id~qwiklabs-gcp' --format=value'(project_id)')
-gcloud config set project $PROJECT
-
-export HYBRID_HOME=~/mch-hybrid-install
-
-export AHR_HOME=$HYBRID_HOME/ahr
-export PATH=$AHR_HOME/bin:$PATH
-
-
-export APIGEECTL_HOME=$HYBRID_HOME/$(tar tf $HYBRID_HOME/$HYBRID_TARBALL | grep VERSION.txt | cut -d "/" -f 1)
-export PATH=$APIGEECTL_HOME:$PATH
-
-```
-
 
 
 ### AHR: Install
@@ -664,7 +625,7 @@ export PATH=$AHR_HOME/bin:$PATH
 
 ```
 
-?. Enable required APIs
+?. Enable required GCP APIs
 
 ```
 ahr-verify-ctl api-enable
@@ -672,8 +633,28 @@ ahr-verify-ctl api-enable
 
 ### GKE Session: Create a cluster
 
+Again, open two extra tabs in the Cloud Shell (two ssh sessions), 'nominate' them as "GCP Terminal" and "Azure Terminal" and switch between them, when executing following commands.
 
-?. gke environment
+> __TIP:__ Configure a new session. For any new shell you open, this set of commands configures your environment
+
+?. Use this command snippet to initialise your session state in each new terminal
+```
+export PROJECT=$(gcloud projects list --filter='project_id~qwiklabs-gcp' --format=value'(project_id)')
+gcloud config set project $PROJECT
+
+export HYBRID_HOME=~/mch-hybrid-install
+
+export AHR_HOME=$HYBRID_HOME/ahr
+export PATH=$AHR_HOME/bin:$PATH
+
+
+export APIGEECTL_HOME=$HYBRID_HOME/$(tar tf $HYBRID_HOME/$HYBRID_TARBALL | grep VERSION.txt | cut -d "/" -f 1)
+export PATH=$APIGEECTL_HOME:$PATH
+
+```
+### GCP: Create GKE Cluster
+
+?. GCP: source GKE cluster environment
 ```
 source $HYBRID_HOME/mch-gke-r1.env 
 ```
@@ -718,9 +699,9 @@ ahr-cluster-ctl create
 ```
 ?. Being native GKE cluster, we can straight away administrate and manage it.
 
-Console: KUBERNETES /  Clusters
+Console: COMPUTE, Kubernetes Engine,  Clusters
 
-TODO: snapshot
+![GKE Cluster in Console](images/gke-aks-h1.3-mc-gke-cluster-created.png)
 
 
 ### Azure: Create cluster
@@ -772,7 +753,7 @@ az aks create \
 az aks get-credentials --resource-group $RESOURCE_GROUP --name $CLUSTER
 ```
 
-## GCP: Attach AKS Cluster to Anthos
+## Azure 'terminal', GCP task: Attach AKS Cluster to Anthos
 ?. AKS Cluster membership (see ahr/aks single region for detailed information).
 
 ```
@@ -816,7 +797,7 @@ kubectl get secret ${CLUSTER_SECRET} -o jsonpath='{$.data.token}' | base64 --dec
 
 ?. At this point, both clusters should be accessible from our GCP Console
 
-TODO: snapshot
+![AKS Cluster Attached to Anthos](images/gke-aks-h1.3-mc-aks-cluster-attached.png)
 
 
 
@@ -840,7 +821,12 @@ kubectl --context $R1_CLUSTER run -i --tty busybox --image=busybox --restart=Nev
 ```
 kubectl --context $R2_CLUSTER run -i --tty busybox --image=busybox --restart=Never -- sh 
 ```
-?. In a 'control' session, 
+?. In a 'control' session, source env variables
+```
+source $HYBRID_HOME/mch-all.env
+```
+
+?. Get IP addreses of busybox pods
 ```
 kubectl --context $R1_CLUSTER describe pod busybox | grep ^IP:
 
@@ -911,6 +897,9 @@ kubectl --context $R2_CLUSTER delete pod busybox
 ```
 kubectl --context $CLUSTER apply --validate=false -f $CERT_MANAGER_MANIFEST
 ```
+?. Feel free to use GCP Console Kuberenetes Engine/Workloads page to watch pods and their statuses
+
+![GKE Cert Manager Deployed](images/gke-aks-h1.3-mc-gke-cert-manager.png)
 
 
 ## GCP: Create Public IP for ASM Ingress Load Balancer
@@ -930,6 +919,11 @@ export RUNTIME_IP=$(gcloud compute addresses describe runtime-ip --region $REGIO
 sed -i -E "s/^(export RUNTIME_IP=).*/\1$RUNTIME_IP/g"  $HYBRID_HOME/mch-gke-r1.env 
 ```
 
+?. The $mch-gke-r1.evn file now has a value of RUNTIME_IP address set to just provisioned static IP address.
+
+```
+vi $HYBRID_HOME/mch-gke-r1.env 
+```
 
 ## GCP: Configure IstioOperator for GKE and Install ASM
 
@@ -970,8 +964,10 @@ export PATH=$ASM_HOME/bin:$PATH
 istioctl --context $CLUSTER install -f $ASM_CONFIG
 ```
 
+![GKE Plus ASM](images/gke-aks-h1.3-mc-gke-plus-asm.png)
 
-## Apigee Hybrid Organization Configuration
+
+## GCP: Apigee Hybrid Organization Configuration
 
 ? Create a hybrid organization, environment, and environment group.
 ```
@@ -1030,19 +1026,54 @@ ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG
 ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 ```
 
+![GKE Plus Hybrid Runtime](images/gke-aks-h1.3-mc-gke-plus-hybrid.png)
+
 ## Deploy ping Proxy and Execute Test Request to it
 
 ?. Deploy provided ping proxy
 ```
 $AHR_HOME/proxies/deploy.sh
+
+Deploying  Proxy: ping Revision: 1...
+{
+  "environment": "test",
+  "apiProxy": "ping",
+  "revision": "1",
+  "deployStartTime": "1604519878830"
+}
+Checking Deployment Status........
+Proxy ping is deployed.
 ```
 
 ?. GCP: Execute a test request
 ```
 curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+
+...
+* Hostname qwiklabs-gcp-02-a95097ba358c-test.hybrid-apigee.net was found in DNS cache
+*   Trying 35.195.154.10...
+...
+*   CAfile: /home/student_02_1e227e9add01/mch-hybrid-install/hybrid-cert.pem
+  CApath: /etc/ssl/certs
+...
+* Server certificate:
+*  subject: CN=api.exco.com
+*  start date: Nov  4 19:50:12 2020 GMT
+*  expire date: Dec  4 19:50:12 2020 GMT
+...
+> GET /ping HTTP/1.1
+> Host: qwiklabs-gcp-02-a95097ba358c-test.hybrid-apigee.net
+> User-Agent: curl/7.64.0
+> Accept: */*
+>
+...
+< HTTP/1.1 200 OK
+< host: qwiklabs-gcp-02-a95097ba358c-test.hybrid-apigee.net
+...
 ```
 
-## Azure, R2: Cassandra Ring Expansion
+## Azure Terminal, R2: Cassandra Ring Expansion
+
 ?. Copy and paste the apigee-ca secret from R1 to R2
 
 ```
@@ -1108,7 +1139,7 @@ serviceAnnotations:
 ```
 The result should look something like:
 
-
+![AKS IstioOperator service annotation](images/gke-aks-h1.3-mc-az-istio-operator.png)
 
 ?. Process the template to obtain $ASM_CONFIG file suitable for on-prem ASM installation
 ```
@@ -1136,22 +1167,18 @@ ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-13-template.yaml > 
 ### Configure the multi-region seed host
 ?. Install yq
 ```
+mkdir -p ~/bin
+source ~/.profile
+
 curl -L https://github.com/mikefarah/yq/releases/download/3.2.1/yq_linux_amd64 -o ~/bin/yq
+
 chmod +x ~/bin/yq
-
-
 ```
 
 
 ?. Display Cassandra ring status
 ```
 kubectl --context $R1_CLUSTER -n apigee exec -it apigee-cassandra-default-0 -- nodetool status
-```
-
-?. Identify a seed host address for Cassandra in the current region
-```
-kubectl get pods -o wide -n apigee | grep apigee-cassandra
-
 
 Datacenter: dc-1
 ================
@@ -1159,18 +1186,17 @@ Status=Up/Down
 |/ State=Normal/Leaving/Joining/Moving
 --  Address    Load       Tokens       Owns (effective)  Host ID                               Rack
 UN  10.1.1.35  405.91 KiB  256          100.0%            bbf099ab-cf9a-477d-857a-f97e7de9e9ff  ra-1
+
 ```
 
-?. identify an IP for a seed node, in our case, it's 10.1.1.35.
-
-Define it in a convenience variable:
+?. Identify a seed host address for Cassandra in the current region. Not a brainer for our single node. In case of multiples nodes, picks any.
+```
+10.1.1.35
+```
+?. Define it in a convenience variable:
 ```
 export DC1_CS_SEED_NODE=10.1.1.35
 ```
-
-
-# TODO: CHECK IF WE NEED HOSTNETWORK
-#  hostNetwork: true
 
 
 ?. Patch the RUNTIME_CONFIG file with the Cassandra seed node information
@@ -1204,6 +1230,8 @@ ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG
 ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 ```
+![AKS Plus Hybrid](images/gke-aks-h1.3-mc-az-plus-hybrid.png)
+
 
 ?. Check ring status
 ```
@@ -1224,7 +1252,7 @@ UN  10.4.0.35  113.08 KiB  256          100.0%            3ccb9924-f895-45a2-8ce
 
 ```
 
-?. Validate spaces configuration
+?. Validate spaces configuration. Deploy cassandra client container that has cqlsh utility
 ```
 kubectl --context $R2_CLUSTER run -i --tty --restart=Never --rm --image google/apigee-hybrid-cassandra-client:1.0.0 cqlsh
 ```
@@ -1242,7 +1270,7 @@ cqlsh apigee-cassandra-default-0.apigee-cassandra-default.apigee.svc.cluster.loc
 SELECT * from system_schema.keyspaces;
 ```
 
-
+![AZ cqlsh keyspaces](images/gke-aks-h1.3-mc-az-cqlsh-keyspaces.png)
 
 ?. Exit from the cqlsh and from the cassandra client container.
 ```
@@ -1259,13 +1287,43 @@ kubectl --context $R2_CLUSTER exec apigee-cassandra-default-0 -n apigee  -- node
 ?. Verify rebuild operation status via cassandra log
 ```
 kubectl --context $R2_CLUSTER logs apigee-cassandra-default-0 -n apigee 
+
+INFO  [RMI TCP Connection(80)-10.4.0.25] 2020-11-04 20:41:33,351 StorageService.java:1179 - rebuild from dc: dc-1, (All keyspaces), (All tokens)
+INFO  [RMI TCP Connection(80)-10.4.0.25] 2020-11-04 20:41:33,502 StreamResultFuture.java:90 - [Stream #200280a0-1ede-11eb-8b6f-a7a4108aa8d1] Executing streaming plan for Rebuild
+INFO  [StreamConnectionEstablisher:1] 2020-11-04 20:41:33,504 StreamSession.java:266 - [Stream #200280a0-1ede-11eb-8b6f-a7a4108aa8d1] Starting streaming to /10.1.2.18
+INFO  [StreamConnectionEstablisher:1] 2020-11-04 20:41:33,995 StreamCoordinator.java:264 - [Stream #200280a0-1ede-11eb-8b6f-a7a4108aa8d1, ID#0] Beginning stream session with /10.1.2.18
+INFO  [STREAM-IN-/10.1.2.18:7001] 2020-11-04 20:41:34,227 StreamResultFuture.java:173 - [Stream #200280a0-1ede-11eb-8b6f-a7a4108aa8d1 ID#0] Prepare completed. Receiving 5 files(4.852KiB), sending 0 files(0.000KiB)
+INFO  [StreamReceiveTask:1] 2020-11-04 20:41:34,488 StreamResultFuture.java:187 - [Stream #200280a0-1ede-11eb-8b6f-a7a4108aa8d1] Session with /10.1.2.18 is complete
+INFO  [StreamReceiveTask:1] 2020-11-04 20:41:34,508 StreamResultFuture.java:219 - [Stream #200280a0-1ede-11eb-8b6f-a7a4108aa8d1] All sessions completed
 ```
 
 
 ?. Azure: Execute a test request
 ```
 curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+
+
+*   Trying 51.124.60.15...
+...
+> GET /ping HTTP/1.1
+> Host: qwiklabs-gcp-02-a95097ba358c-test.hybrid-apigee.net
+> User-Agent: curl/7.64.0
+> Accept: */*
+...
+< HTTP/1.1 200 OK
 ```
+
+?. Remove Seed Host key from the AKS $RUNTIME_CONFIG yaml file to replace remote node source to a local one.
+
+```
+yq d -i $RUNTIME_CONFIG cassandra.multiRegionSeedHost
+```
+?. Update datastore containters
+
+```
+ahr-runtime-ctl apigeectl apply --datastore -f $RUNTIME_CONFIG
+```
+
 
 > NOTE: if you need to start hybrid installation from scratch, you can remove all components using following command:
 > ```
@@ -1279,14 +1337,24 @@ curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$
 ## Cassandra Replication Walkthrough
 
 TODO: use apigee.google.com to create a developer
+?. Go to `apigee.google.com` in your browser.
+
+?. In the left-hand menu pane, open Publish/Developers item
+
+?. User +Developer button to create a new developer. For example:
+
+![Apigee Create Developer](images/gke-aks-h1.3-mc-apigee-create-developer.png)
+
+?. Press Create button.
+
 
 Let's again use two terminals to prove that data replication is working correctly.
 
-?. In GKE terminal, start cassandra client containser
+?. In GKE terminal, log into a cassandra client container, as we still have it running
 ```
-kubectl --context $R1_CLUSTER run -i --tty --restart=Never --rm --image google/apigee-hybrid-cassandra-client:1.0.0 cqlsh
+kubectl --context $R1_CLUSTER exec -it cqlsh -- sh
 ```
-?. 
+?. Log into csqlsh utility
 
 ```
 cqlsh apigee-cassandra-default-0.apigee-cassandra-default.apigee.svc.cluster.local -u ddl_user --ssl
@@ -1294,45 +1362,33 @@ cqlsh apigee-cassandra-default-0.apigee-cassandra-default.apigee.svc.cluster.loc
 
 ?. Identify keyspace name that contains your org name and the developer table
 ```
-SELECT * from tables;
-
-
-SELECT * FROM system_schema.tables WHERE keyspace_name = 'rtc_qwiklabs_gcp_01_d5230277b58c_hybrid';
-
-select * from kms_qwiklabs_gcp_01_d5230277b58c_hybrid.developer;
-
-cat <<EOF > ~/.cassandra/cqlshrc 
-[authentication]
-username = ddl
-password = iloveapis123
-EOF
-```
-
-?. 
-```
-kubectl --context $R2_CLUSTER run -i --tty --restart=Never --rm --image google/apigee-hybrid-cassandra-client:1.0.0 cqlsh
-```
-
-?. At the cqlsh prompt
-```
 describe tables;
 
 ...
-Keyspace kms_qwiklabs_gcp_01_d5230277b58c_hybrid
+Keyspace kms_qwiklabs_gcp_02_a95097ba358c_hybrid
 ------------------------------------------------
 ...
 developer
 ...
 ```
 
+?. Select data from developer table in the kms_$ORG_hybrid keyspace
+
 WARNING: Replace my organization name with your organization name!!
-```
-select * from kms_qwiklabs_gcp_01_d5230277b58c_hybrid.developer;
 
-TODO: output
+```
+select * from kms_qwiklabs_gcp_02_a95097ba358c_hybrid.developer;
+```
+![csqlsh Add Dev developer](images/gke-aks-h1.3-mc-cqlsh-appdev.png)
+
+
+
+?. Now, query same table by contacting Cassandra client and cassandra node in Region 2
+```
+kubectl --context $R2_CLUSTER run -i --tty --restart=Never --rm --image google/apigee-hybrid-cassandra-client:1.0.0 cqlsh
 ```
 
-?. Observe the developer record, create in a one region then replicated into another one.
+Observe the developer record, create in a one region then replicated into another one.
 
 
 
@@ -1389,9 +1445,6 @@ gcloud compute addresses delete $xxx \
 ## Azure Delete resources
 
 ```
-# vm at gcp
-
-
 # vm at azure
 az vm delete -n vm-az -g $RESOURCE_GROUP
 
