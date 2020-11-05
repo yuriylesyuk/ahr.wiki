@@ -9,7 +9,7 @@
 > -- Archilochus
 
 ## Mission 
-This wiki and the ahr code repository are a collection of materials developed by GCP/BAP Customer Success team. 
+This wiki and the ahr code repository are a collection of materials developed by GCP/BAP Customer Success team. It reflects team's experience acquired during hybrid engagements.
 
 Its goal is to facilitate knowledge transfer and best practices around installation, operations, and troubleshooting of Apigee Hybrid product. 
 
