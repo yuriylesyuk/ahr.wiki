@@ -67,6 +67,15 @@ By introducing a layer of abstraction over apigeectl overrides .yaml config file
 * Copy-Paste-friendly commands -- via usage of environment variables
 
 
+## How to Start
+
+* Look at the right-hand contents pane and chose a deployment scenario closest to your environment. 
+
+* Follow the walkthrough. 
+
+* Look under-the-hood: open ahr-*-ctl commands and libraries and see how things are implements; compare and contrast it with hybrid documentation.
+
+* Explore Troubleshooting and Concept sections to dig deeper.
 
 
 
