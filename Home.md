@@ -37,13 +37,13 @@ The expected target audiences of the ahr and ahr wiki are:
 
 # Use Cases
 
-Does this world really need another abstraction laver over apigeectl/.yaml config files?!
+By introducing a layer of abstraction over apigeectl overrides .yaml config files, we can simplify:
 
-Apparently, yes.
+* DevOps Automation: Create a single-command CD/CD for Performance Test that would a) install Runtime; b) deploy proxies; c) execute tests d) collect outputs e) destroy test environment;
 
-* The automation. Create a single-command CD/CD for Performance Test that would a) install Runtime; b) deploy proxies; c) execute tests d) collect outputs e) destroy test environment
+* Configuration Complexity: non-trivial multi-region, multi-cloud installations;
 
-* Study tool. 
+* Study tool: Capture best practices, as well as tips and tricks 
 
 
 # Design Principles
