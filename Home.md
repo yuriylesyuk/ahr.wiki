@@ -35,7 +35,36 @@ The expected target audiences of the ahr and ahr wiki are:
 
 
 
+# Use Cases
 
+Does this world really need another abstraction laver over apigeectl/.yaml config files?!
+
+Apparently, yes.
+
+* The automation. Create a single-command CD/CD for Performance Test that would a) install Runtime; b) deploy proxies; c) execute tests d) collect outputs e) destroy test environment
+
+* Study tool. 
+
+
+# Design Principles
+
+* Executable documentation
+
+  The scripts are meant to be read and consulted to observe how to implement required steps. You will need them for your authomation (ie, CI/CD scripts)
+
+* Be intuitively compatible with a manual installation process
+
+  The collection of ahr-* scripts and their options are tasks that are the high-level process of Hybrid installation process.
+
+* Templating
+
+  For cluster config and runtime config file we cannot provide generic enough file to cater for all eventualities. Therefore we provide a templating mechanism that lets you create any desired configuration.
+
+# Scripting Best Practices
+
+* Full explicit paths -- removes a current-directory ambiguity
+
+* Copy-Paste-friendly commands -- via usage of environment variables
 
 
 
