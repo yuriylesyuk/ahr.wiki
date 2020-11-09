@@ -1,4 +1,4 @@
-# GKE/ASK Multi-cloud Small Topology 1.3 | AHR Manual
+# GKE/AKS Multi-cloud Small Topology 1.3 | AHR Manual
 
 This mission of this collection of workthroughs is to provide end-to-end experiences of designing and/or setting up topologies of Apigee Hybrid. From a single region to multi-region on a single cloud to multi-cloud deployment. 
 
