@@ -306,7 +306,7 @@ spec:
 ```
 # GKE Kubernetes Secret with Credendials
 ```
-kubectl get secret $ORG-$ENV-certs -n istio-system -o yaml
+kubectl get secret $ORG-$ENV_GROUP -n istio-system -o yaml
 
 apiVersion: v1
 data:
@@ -350,9 +350,9 @@ data:
 > **NOTE:** We are using SDS/credentialName to provide zero downtime for certificate rotation.
 
 ```
-kubectl -n istio-system delete secret $ORG-$ENV-certs
+kubectl -n istio-system delete secret $ORG-$ENV_GROUP
 
-kubectl -n istio-system create secret tls $ORG-$ENV-certs --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT
+kubectl -n istio-system create secret tls $ORG-$ENV_GROUP --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT
 ```
 
 
